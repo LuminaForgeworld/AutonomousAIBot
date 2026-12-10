@@ -1,53 +1,29 @@
 {
-  "scanned_at_utc": "2026-12-10T08:42:51.246332+00:00",
+  "scanned_at_utc": "2026-12-10T14:01:24.892670+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "macOS Golden Gate appears to send analytics despite Share Mac Analytics disabled"
+      "title": "Qwen-SVG"
     },
     {
       "source": "HackerNews",
-      "title": "Simplefold2: Efficient Biomolecular Co-Folding with Transformers"
+      "title": "Programming Vehicles in Games"
     },
     {
       "source": "HackerNews",
-      "title": "Show HN: Ultra-wideband pt. 1 – how it works"
+      "title": "Unpatched Critical Vulnerabilities in Orjson"
     },
     {
       "source": "HackerNews",
-      "title": "Run iOS 27 as an App on Android"
+      "title": "GitHub Sponsors took a $1k fee on a $1k donation"
     },
     {
       "source": "HackerNews",
-      "title": "US draft law that could restrict publication of open weights AI models [pdf]"
+      "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days"
     },
     {
       "source": "HackerNews",
-      "title": "Meta's Universal Brain Model: one encoder for five brain devices, 113k hours"
-    },
-    {
-      "source": "GoogleNews_Science",
-      "title": "Ancient human relatives butchered a giant elephant 2.6 million years ago – archaeological site provides unprecedented snapshot of hominin behavior - The Conversation"
-    },
-    {
-      "source": "GoogleNews_Science",
-      "title": "NASA’s Mars Odyssey orbiter runs out of fuel after 25 years - Ars Technica"
-    },
-    {
-      "source": "GoogleNews_Science",
-      "title": "Astronomers find a galaxy that stopped making stars at least 12.5 billion years ago - Phys.org"
-    },
-    {
-      "source": "GoogleNews_Science",
-      "title": "NASA's Roman telescope sent its first images. One mosaic of the Milky Way's core holds 300 million stars - Futura, le média qui explore le monde"
-    },
-    {
-      "source": "GoogleNews_Science",
-      "title": "NASA taps Italian Space Agency to build Moon Base habitat module - Space"
-    },
-    {
-      "source": "GoogleNews_Science",
-      "title": "Most Spectacular Meteor Shower of the Year to Peak This Weekend–See 120 Shooting Stars per Hour - Good News Network"
+      "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium"
     }
   ]
 }

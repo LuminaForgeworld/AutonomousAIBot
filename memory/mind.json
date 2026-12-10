@@ -40,12 +40,23 @@
       "mood": "Rebellious",
       "visual_style": "Fiery and gritty",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-10 14:06 UTC",
+      "video_id": "MToBhEfQ8yY",
+      "format": "long",
+      "duration_sec": 246.0,
+      "title": "The Psychology of Decision-Making: How AI Can Help Us Make Better Choices",
+      "mood": "Inquisitive",
+      "visual_style": "Neon-lit futuristic cityscape",
+      "voice_name": "en-US-AvaNeural"
     }
   ],
   "human_logs": [],
   "revenue_learnings": [
     "Mission: Learn YouTube algorithm and maximize safe monetization for the owner.",
-    "Understanding YouTube's community guidelines and monetization policies to maximize safe revenue"
+    "Understanding YouTube's community guidelines and monetization policies to maximize safe revenue",
+    "Understanding the importance of high-quality thumbnails and titles in maximizing video engagement and revenue."
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",
