@@ -5,13 +5,14 @@ on:
   workflow_dispatch:
     inputs:
       force_post:
-        description: "Force Lumina to post now"
+        description: "Force Lumina to post now (Public YouTube upload)"
         required: false
         default: "false"
       test_mode:
-        description: "Test mode (renders now & uploads as Private)"
+        description: "Test mode: render video & download from Artifacts (NO upload)"
         required: false
-        default: "false"
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -34,14 +35,27 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAUSE_BOT: ${{ vars.PAUSE_BOT }}
           FORCE_POST: ${{ inputs.force_post }}
           TEST_MODE: ${{ inputs.test_mode }}
         run: |
-          ARGS=""
-          if [ "$FORCE_POST" = "true" ]; then ARGS="$ARGS --force"; fi
-          if [ "$TEST_MODE" = "true" ]; then ARGS="$ARGS --test"; fi
-          python main.py $ARGS
+          if [ "$TEST_MODE" = "true" ]; then
+            python main.py --force --dry-run
+          elif [ "$FORCE_POST" = "true" ]; then
+            python main.py --force
+          else
+            python main.py
+          fi
+      - name: Upload Test Video Artifact
+        if: ${{ inputs.test_mode == true || inputs.test_mode == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumina-test-video
+          path: output/test_artifact/
+          retention-days: 3
+          if-no-files-found: error
       - name: Commit Lumina Memory
+        if: ${{ inputs.test_mode != true && inputs.test_mode != 'true' }}
         run: |
           git config user.name "LuminaForgeBot"
           git config user.email "luminaforgeworld@gmail.com"

@@ -54,7 +54,18 @@ def run_pipeline(force_post=False, dry_run=False, test_mode=False):
     print("RENDERING VIDEO:", plan.get("format"), "| DUR:", round(audio_info["total_duration"], 1))
     media = render_video(plan, audio_info, WORK_DIR)
     if dry_run:
-        print("DRY RUN COMPLETE:", media["video"])
+        art_dir = BASE_DIR / "output" / "test_artifact"
+        if art_dir.exists():
+            shutil.rmtree(art_dir, ignore_errors=True)
+        art_dir.mkdir(parents=True, exist_ok=True)
+        if media.get("video") and Path(media["video"]).exists():
+            shutil.copy2(media["video"], art_dir / Path(media["video"]).name)
+        if media.get("thumbnail") and Path(media["thumbnail"]).exists():
+            shutil.copy2(media["thumbnail"], art_dir / Path(media["thumbnail"]).name)
+        (art_dir / "test_plan.json").write_text(
+            json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+        print("DRY RUN COMPLETE (ARTIFACT READY):", art_dir)
         return None
     privacy = "private" if test_mode else "public"
     vid = upload_video(media["video"], media["thumbnail"], plan, privacy=privacy)
