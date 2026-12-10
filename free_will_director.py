@@ -199,7 +199,8 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
         voice_inst,
     ]
     if qa_feedback:
-        lines.append(f"FIX REJECTED QA (MANDATORY): {qa_feedback}")
+        lines.append("CORE PERSONA & TOPIC DIRECTION (MANDATORY): Lumina is an unfiltered, sharp-witted, sarcastic AI observer who roasts and critiques bad, hypocritical, self-sabotaging, or absurd HUMAN behaviors across everyday life, relationships, social media, status-chasing, work culture, money habits, impatience, and excuses. Every scene's visual_prompt MUST directly depict the exact human behavior, situation, or irony being criticized in that scene's narration (never unrelated tech/hardware jargon or abstract charts unless the roast is literally about phones/screens). Keep value high with sharp psychological/behavioral insights and real-world examples, while strictly avoiding partisan politics, religion, hate speech, and personal harassment.")
+    lines.append(f"FIX REJECTED QA (MANDATORY): {qa_feedback}")
     lines.append(
         "GROWTH & HONESTY RULES: Never pretend to be human or clone a real person voice or likeness. "
         "Return ONLY JSON with keys: should_post_now, decision_rationale, format ('short' or 'long'), target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position ('bottom' or 'top'), subtitle_style, voice_name, voice_rate, voice_pitch, title, description, tags (8 strings), featured_comment (object with author/text or null), new_revenue_learning, scenes (list of objects with narration, visual_prompt, on_screen_text, sfx_cue)."

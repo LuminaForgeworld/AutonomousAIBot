@@ -1,6 +1,6 @@
 import json, base64, textwrap, subprocess, urllib.request
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter
 from free_will_director import load_env, MIND_FILE
 from sound_engine import get_duration
 
@@ -19,16 +19,60 @@ def parse_hex(h, default=(255, 138, 28)):
         pass
     return default
 
+def _is_blank_or_dark(img):
+    small = img.resize((32, 32)).convert("RGB")
+    pixels = list(small.getdata())
+    avg_luma = sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b in pixels) / len(pixels)
+    return avg_luma < 8.0
+
+def _fallback_scene_image(prompt, style, size):
+    w, h = size
+    im = Image.new("RGB", (w, h), (26, 20, 34))
+    dr = ImageDraw.Draw(im)
+    for y in range(0, h, 8):
+        t = y / max(1, h)
+        r = int(28 + 38 * t)
+        g = int(20 + 24 * (1 - abs(t - 0.5) * 2))
+        b = int(42 + 45 * (1 - t))
+        dr.line([(0, y), (w, y)], fill=(r, g, b), width=8)
+    cx, cy = w // 2, int(h * 0.45)
+    rad = min(w, h) // 3
+    for k in range(4, 0, -1):
+        dr.ellipse(
+            [cx - rad * k // 2, cy - rad * k // 2, cx + rad * k // 2, cy + rad * k // 2],
+            outline=(255, 138, 28),
+            width=3,
+        )
+    return im.filter(ImageFilter.GaussianBlur(radius=2))
+
 def gen_scene_image(prompt, style, out_path, size):
     creds = load_env()
     acc, tok = creds["CLOUDFLARE_ACCOUNT_ID"], creds["CLOUDFLARE_API_TOKEN"]
-    anchor = "" if not MIND_FILE.exists() else json.loads(MIND_FILE.read_text(encoding="utf-8")).get("signature_visual_anchor", "")
-    full_prompt = f"{anchor}. {prompt}. Style: {style}. Dramatic lighting, NO text, NO letters, NO words, NO watermark"
+    anchor = ""
+    if MIND_FILE.exists():
+        try:
+            anchor = json.loads(MIND_FILE.read_text(encoding="utf-8")).get("signature_visual_anchor", "")
+        except Exception:
+            anchor = ""
+    clean_prompt = str(prompt or "").strip()
+    full_prompt = (
+        f"{anchor}. Scene depicting: {clean_prompt}. Visual mood/style: {style}. "
+        "Cinematic lighting, expressive human body language or ironic situation, clean visual composition, "
+        "STRICTLY NO text, NO letters, NO words, NO numbers, NO charts, NO diagrams, NO watermark"
+    )
     raw_img = None
-    for model, payload in [("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}), ("@cf/stabilityai/stable-diffusion-xl-base-1.0", {"prompt": full_prompt})]:
+    for model, payload in [
+        ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}),
+        ("@cf/stabilityai/stable-diffusion-xl-base-1.0", {"prompt": full_prompt}),
+    ]:
         try:
             url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
-            req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}, method="POST")
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                method="POST",
+            )
             with urllib.request.urlopen(req, timeout=120) as resp:
                 raw = resp.read()
             try:
@@ -37,13 +81,15 @@ def gen_scene_image(prompt, style, out_path, size):
                 img_bytes = raw
             tmp = out_path.with_suffix(".raw.png")
             tmp.write_bytes(img_bytes)
-            raw_img = Image.open(tmp).convert("RGB")
+            cand = Image.open(tmp).convert("RGB")
             tmp.unlink(missing_ok=True)
-            break
+            if not _is_blank_or_dark(cand):
+                raw_img = cand
+                break
         except Exception:
             continue
     if raw_img is None:
-        raw_img = Image.new("RGB", size, (22, 18, 28))
+        raw_img = _fallback_scene_image(clean_prompt, style, size)
     ImageOps.fit(raw_img, size, Image.LANCZOS).save(out_path)
     return out_path
 
@@ -53,7 +99,6 @@ def make_overlay(size, text, accent_rgb, out_path, comment=None, pos="bottom", s
     ov = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     dr = ImageDraw.Draw(ov)
     pos_key = str(pos or "bottom").lower().strip()
-    # Never allow center text to block the character's face
     if pos_key not in ("top", "bottom"):
         pos_key = "bottom"
 
@@ -119,7 +164,7 @@ def render_video(plan, audio_info, work_dir):
     w, h = (1080, 1920) if is_short else (1920, 1080)
     accent = parse_hex(plan.get("subtitle_hex_color", "#FF8A1C"))
     sub_pos, sub_style = plan.get("subtitle_position", "bottom"), plan.get("subtitle_style", "box")
-    style = str(plan.get("visual_style", "Fiery Metallic Cyberpunk"))
+    style = str(plan.get("visual_style", "Sharp Editorial Satire"))
     motions = [
         f"z={q}min(zoom+0.0012,1.12){q}:x={q}iw/2-(iw/zoom/2){q}:y={q}ih/2-(ih/zoom/2){q}",
         f"z={q}if(eq(on,1),1.12,max(1.0,zoom-0.0012)){q}:x={q}iw/2-(iw/zoom/2){q}:y={q}ih/2-(ih/zoom/2){q}",
@@ -128,7 +173,7 @@ def render_video(plan, audio_info, work_dir):
     ]
     clips, first_bg = [], None
     for i, sc in enumerate(plan.get("scenes", [])):
-        bg = gen_scene_image(sc.get("visual_prompt", "futuristic AI debater in glowing amber studio"), style, work_dir / f"bg_{i}.png", (w, h))
+        bg = gen_scene_image(sc.get("visual_prompt", "ironic human behavior observed from outside"), style, work_dir / f"bg_{i}.png", (w, h))
         if first_bg is None:
             first_bg = bg
         ov = make_overlay((w, h), sc.get("on_screen_text", ""), accent, work_dir / f"ov_{i}.png", comment=(plan.get("featured_comment") if i == 1 else None), pos=sub_pos, sub_style=sub_style)
