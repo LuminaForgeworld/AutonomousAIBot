@@ -93,10 +93,27 @@ def get_quota_status(mind, now=None):
         "summary": summary,
     }
 
+
+def _discover_gemini_models(api_key):
+    try:
+        import urllib.request, json
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
+        with urllib.request.urlopen(url, timeout=15) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        out = []
+        for m in data.get("models", []):
+            name = m.get("name", "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods", [])
+            if "generateContent" in methods and "flash" in name and not any(x in name for x in ("image", "tts", "audio")):
+                out.append(name)
+        return out[:3]
+    except Exception:
+        return []
+
 def ask_llm_json(prompt, creds):
     gem_key = creds.get("GEMINI_API_KEY", "")
     if gem_key:
-        for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        for model in (_discover_gemini_models(gem_key) or ["gemini-2.5-flash", "gemini-2.0-flash"]):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gem_key}"
                 payload = {
