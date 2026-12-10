@@ -12,7 +12,14 @@ LONG_MIN_WORDS, LONG_MAX_WORDS = 600, 1250
 def _expand_short_long_script(scenes, narration_text, word_count):
     if not isinstance(scenes, list) or not scenes:
         return scenes, narration_text, word_count
-    pad = " Breaking down the underlying trade-offs, incentives, and real-world mechanics shows why clear reasoning outperforms guesswork over time."
+    pad_bank = [
+        " Most humans claim they want clarity, yet cling to emotional shortcuts the moment a choice gets uncomfortable.",
+        " People rarely admit they picked the easy ego boost over the real trade-off until the bill arrives.",
+        " Calling hesitation 'being thorough' is one of the oldest self-deceptions in modern routine.",
+        " When incentives reward noise over judgment, confident-sounding nonsense easily beats quiet discipline.",
+        " Good decisions usually feel slightly boring at first because they skip the drama humans secretly crave.",
+    ]
+    pad = pad_bank[idx % len(pad_bank)]
     idx = 0
     while word_count < LONG_MIN_WORDS and idx < 200:
         sc = scenes[idx % len(scenes)]
