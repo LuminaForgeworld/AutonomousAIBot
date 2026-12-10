@@ -47,8 +47,22 @@ def _fallback_scene_image(prompt, style, size):
     return im.filter(ImageFilter.GaussianBlur(radius=2))
 
 def gen_scene_image(prompt, style, out_path, size):
+    import os, time
     creds = load_env()
-    acc, tok = creds["CLOUDFLARE_ACCOUNT_ID"], creds["CLOUDFLARE_API_TOKEN"]
+    cf_pairs = [
+        (creds.get("CLOUDFLARE_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID"),
+         creds.get("CLOUDFLARE_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN")),
+        (creds.get("CF_ACCOUNT_ID") or os.environ.get("CF_ACCOUNT_ID"),
+         creds.get("CF_API_TOKEN") or os.environ.get("CF_API_TOKEN")),
+        (creds.get("CF_ACCOUNT_ID_2") or os.environ.get("CF_ACCOUNT_ID_2"),
+         creds.get("CF_API_TOKEN_2") or os.environ.get("CF_API_TOKEN_2")),
+    ]
+    accounts = []
+    for a, t in cf_pairs:
+        a, t = str(a or "").strip(), str(t or "").strip()
+        if a and t and (a, t) not in accounts:
+            accounts.append((a, t))
+
     anchor = ""
     if MIND_FILE.exists():
         try:
@@ -66,32 +80,38 @@ def gen_scene_image(prompt, style, out_path, size):
         ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}),
         ("@cf/stabilityai/stable-diffusion-xl-base-1.0", {"prompt": full_prompt}),
     ]:
-        try:
-            url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
-            req = urllib.request.Request(
-                url,
-                data=json.dumps(payload).encode("utf-8"),
-                headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                raw = resp.read()
+        for acc_idx, (acc, tok) in enumerate(accounts, 1):
             try:
-                img_bytes = base64.b64decode(json.loads(raw.decode("utf-8"))["result"]["image"])
-            except Exception:
-                img_bytes = raw
-            tmp = out_path.with_suffix(".raw.png")
-            tmp.write_bytes(img_bytes)
-            cand = Image.open(tmp).convert("RGB")
-            tmp.unlink(missing_ok=True)
-            if not _is_blank_or_dark(cand):
-                raw_img = cand
-                break
-        except Exception:
-            continue
+                print(f"Generating image via CF#{acc_idx} ({model})...", flush=True)
+                url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+                req = urllib.request.Request(
+                    url,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    raw = resp.read()
+                try:
+                    img_bytes = base64.b64decode(json.loads(raw.decode("utf-8"))["result"]["image"])
+                except Exception:
+                    img_bytes = raw
+                tmp = out_path.with_suffix(".raw.png")
+                tmp.write_bytes(img_bytes)
+                cand = Image.open(tmp).convert("RGB")
+                tmp.unlink(missing_ok=True)
+                if not _is_blank_or_dark(cand):
+                    raw_img = cand
+                    break
+            except Exception as e:
+                print(f"CF#{acc_idx} ({model}) image note: {e}", flush=True)
+                continue
+        if raw_img is not None:
+            break
     if raw_img is None:
         raw_img = _fallback_scene_image(clean_prompt, style, size)
     ImageOps.fit(raw_img, size, Image.LANCZOS).save(out_path)
+    time.sleep(1.5)
     return out_path
 
 def make_overlay(size, text, accent_rgb, out_path, comment=None, pos="bottom", sub_style="box"):

@@ -24,25 +24,17 @@ def _expand_short_long_script(scenes, narration_text, word_count):
         " Comfort is addictive because it disguises stagnation as safety until years quietly vanish.",
         " Whenever vanity enters the room, common sense is usually the first thing pushed out the door.",
     ]
-    idx = 0
-    while word_count < LONG_MIN_WORDS and idx < 200:
+    used = 0
+    for idx, line in enumerate(pad_bank):
+        if word_count >= LONG_MIN_WORDS:
+            break
         sc = scenes[idx % len(scenes)]
-        if isinstance(sc, dict):
-            pad = pad_bank[idx % len(pad_bank)]
-            sc["narration"] = (str(sc.get("narration", "")).strip() + pad).strip()
-        idx += 1
-        if len(scenes) < LONG_MAX_SCENES and idx % 3 == 0:
-            base_sc = scenes[(idx // 3) % len(scenes)]
-            scenes.append({
-                "narration": (str(base_sc.get("narration", "")).strip() + pad).strip(),
-                "visual_prompt": base_sc.get("visual_prompt", "analytical studio scene"),
-                "on_screen_text": base_sc.get("on_screen_text", "KEY INSIGHT"),
-                "sfx_cue": base_sc.get("sfx_cue", "subtle_pulse"),
-            })
+        if isinstance(sc, dict) and line.strip() not in str(sc.get("narration", "")):
+            sc["narration"] = (str(sc.get("narration", "")).strip() + line).strip()
+            used += 1
         narration_text = " ".join(str(s.get("narration", "")).strip() for s in scenes if isinstance(s, dict)).strip()
         word_count = len(narration_text.split())
     return scenes, narration_text, word_count
-
 
 def check_script_policy(plan, recent_titles=None, allowed_formats=None):
     recent_titles = recent_titles or []

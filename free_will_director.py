@@ -95,9 +95,36 @@ def get_quota_status(mind, now=None):
     }
 
 
+def _get_gemini_keys(creds):
+    raw_pool = str(creds.get("GEMINI_API_KEYS") or os.environ.get("GEMINI_API_KEYS") or "")
+    single = str(creds.get("GEMINI_API_KEY") or os.environ.get("GEMINI_API_KEY") or "")
+    keys = []
+    for chunk in (raw_pool.replace("\n", ",").split(",") + [single]):
+        k = chunk.strip()
+        if k and k not in keys:
+            keys.append(k)
+    return keys
+
+
+def _get_cf_accounts(creds):
+    pairs = [
+        (creds.get("CLOUDFLARE_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID"),
+         creds.get("CLOUDFLARE_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN")),
+        (creds.get("CF_ACCOUNT_ID") or os.environ.get("CF_ACCOUNT_ID"),
+         creds.get("CF_API_TOKEN") or os.environ.get("CF_API_TOKEN")),
+        (creds.get("CF_ACCOUNT_ID_2") or os.environ.get("CF_ACCOUNT_ID_2"),
+         creds.get("CF_API_TOKEN_2") or os.environ.get("CF_API_TOKEN_2")),
+    ]
+    out = []
+    for a, t in pairs:
+        a, t = str(a or "").strip(), str(t or "").strip()
+        if a and t and (a, t) not in out:
+            out.append((a, t))
+    return out
+
+
 def _discover_gemini_models(api_key):
     try:
-        import urllib.request, json
         url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
         with urllib.request.urlopen(url, timeout=15) as r:
             data = json.loads(r.read().decode("utf-8"))
@@ -105,16 +132,19 @@ def _discover_gemini_models(api_key):
         for m in data.get("models", []):
             name = m.get("name", "").replace("models/", "")
             methods = m.get("supportedGenerationMethods", [])
-            if "generateContent" in methods and "flash" in name and not any(x in name for x in ("image", "tts", "audio")):
+            if "generateContent" in methods and "flash" in name and not any(x in name for x in ("image", "tts", "audio", "embedding")):
                 out.append(name)
         return out[:3]
     except Exception:
         return []
 
+
 def ask_llm_json(prompt, creds):
-    gem_key = creds.get("GEMINI_API_KEY", "")
-    if gem_key:
-        for model in (_discover_gemini_models(gem_key) or ["gemini-2.5-flash", "gemini-2.0-flash"]):
+    gem_keys = _get_gemini_keys(creds)
+    discovered = _discover_gemini_models(gem_keys[0]) if gem_keys else []
+    models = discovered or ["gemini-2.5-flash", "gemini-2.0-flash"]
+    for idx, gem_key in enumerate(gem_keys, 1):
+        for model in models:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gem_key}"
                 payload = {
@@ -122,25 +152,36 @@ def ask_llm_json(prompt, creds):
                     "generationConfig": {"temperature": 0.85, "maxOutputTokens": 8192, "responseMimeType": "application/json"},
                 }
                 req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=120) as resp:
+                with urllib.request.urlopen(req, timeout=60) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 return extract_json(data["candidates"][0]["content"]["parts"][0]["text"])
             except Exception as e:
-                print("Gemini fallback:", model, e)
-    acc, tok = creds.get("CLOUDFLARE_ACCOUNT_ID", ""), creds.get("CLOUDFLARE_API_TOKEN", "")
-    url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-    payload = {
-        "messages": [
-            {"role": "system", "content": "Return ONLY a valid JSON object. No markdown."},
-            {"role": "user", "content": prompt},
-        ],
-        "max_tokens": 4096,
-        "temperature": 0.8,
-    }
-    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        res = json.loads(resp.read().decode("utf-8"))["result"]["response"]
-    return extract_json(res)
+                print(f"Gemini key#{idx} ({model}) fallback: {e}", flush=True)
+
+    cf_accounts = _get_cf_accounts(creds)
+    cf_models = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
+    last_err = RuntimeError("No LLM provider succeeded")
+    for c_idx, (acc, tok) in enumerate(cf_accounts, 1):
+        for cf_m in cf_models:
+            try:
+                print(f"Calling Cloudflare LLM acc#{c_idx} ({cf_m})...", flush=True)
+                url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{cf_m}"
+                payload = {
+                    "messages": [
+                        {"role": "system", "content": "Return ONLY a valid JSON object. No markdown."},
+                        {"role": "user", "content": prompt},
+                    ],
+                    "max_tokens": 4096,
+                    "temperature": 0.8,
+                }
+                req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}, method="POST")
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    res = json.loads(resp.read().decode("utf-8"))["result"]["response"]
+                return extract_json(res)
+            except Exception as e:
+                last_err = e
+                print(f"Cloudflare LLM acc#{c_idx} ({cf_m}) fallback: {e}", flush=True)
+    raise last_err
 
 def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
     creds = load_env()
