@@ -56,6 +56,10 @@ def run_pipeline(force_post=False, dry_run=False):
     qa_feedback = ""
     plan = None
     for attempt in range(1, 4):
+        forced_fmt = os.getenv("FORCE_FORMAT", "").strip().lower()
+        if forced_fmt in ("short", "long"):
+            allowed_formats = [forced_fmt]
+            print("FORCE_FORMAT override ->", allowed_formats)
         plan = decide_and_script(force_post=force_post, qa_feedback=qa_feedback, allowed_formats=allowed_formats)
         if not plan.get("should_post_now") and not force_post:
             print("LUMINA DECIDED TO WAIT:", plan.get("decision_rationale", ""))

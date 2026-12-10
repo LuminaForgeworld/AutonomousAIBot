@@ -13,6 +13,15 @@ on:
         required: false
         type: boolean
         default: false
+      force_format:
+        description: "Format override (auto, short, long)"
+        required: false
+        type: choice
+        default: auto
+        options:
+          - auto
+          - short
+          - long
 permissions:
   contents: write
 jobs:
@@ -38,6 +47,7 @@ jobs:
           PAUSE_BOT: ${{ vars.PAUSE_BOT }}
           FORCE_POST: ${{ inputs.force_post }}
           TEST_MODE: ${{ inputs.test_mode }}
+          FORCE_FORMAT: ${{ inputs.force_format }}
         run: |
           if [ "$TEST_MODE" = "true" ]; then
             python main.py --force --dry-run
