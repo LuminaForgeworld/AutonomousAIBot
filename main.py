@@ -1,3 +1,4 @@
+import net_retry
 import os
 if str(os.getenv('PAUSE_BOT', '')).strip().lower() in ('1', 'true', 'yes', 'on'):
     print('PAUSE_BOT is active. Stopping run cleanly.')

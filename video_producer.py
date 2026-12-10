@@ -1,3 +1,4 @@
+import net_retry
 import json, base64, textwrap, subprocess, urllib.request
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter

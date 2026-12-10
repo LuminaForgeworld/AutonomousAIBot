@@ -1,3 +1,4 @@
+import net_retry
 import json, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
