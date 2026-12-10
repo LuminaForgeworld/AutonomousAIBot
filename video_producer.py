@@ -146,6 +146,27 @@ def make_overlay(size, text, accent_rgb, out_path, comment=None, pos="bottom", s
     ov.save(out_path)
     return out_path
 
+
+def _short_thumbnail_hook(plan):
+    raw = str(plan.get("thumbnail_hook") or "").strip()
+    if not raw:
+        words = [w.strip(".,!?:;\"\'()[]{}") for w in str(plan.get("title", "HUMAN IRONY")).split() if w.strip(".,!?:;\"\'()[]{}")]
+        raw = " ".join(words[:3]) if words else "HUMAN IRONY"
+    parts = raw.upper().split()
+    return " ".join(parts[:4])[:28]
+
+def build_lumina_thumbnail(plan, first_bg, accent_rgb, out_path):
+    is_short = "short" in str(plan.get("format", "short")).lower()
+    style = str(plan.get("visual_style", "Sharp Editorial Satire"))
+    t_prompt = str(plan.get("thumbnail_prompt") or "").strip()
+    src_bg = first_bg
+    if not is_short and t_prompt:
+        cand_path = out_path.with_name("thumb_scene_raw.png")
+        gen_scene_image(t_prompt, style, cand_path, (1280, 720))
+        if cand_path.exists():
+            src_bg = cand_path
+    return make_thumbnail(src_bg, _short_thumbnail_hook(plan), accent_rgb, out_path)
+
 def make_thumbnail(bg_path, title, accent_rgb, out_path):
     im = ImageOps.fit(Image.open(bg_path).convert("RGB"), (1280, 720), Image.LANCZOS)
     im = Image.alpha_composite(im.convert("RGBA"), Image.new("RGBA", (1280, 720), (0, 0, 0, 85))).convert("RGB")
@@ -207,4 +228,4 @@ def render_video(plan, audio_info, work_dir):
     if final_dur < max(3.0, expected_dur * 0.85):
         raise RuntimeError(f"Video duration mismatch: final={final_dur:.2f}s vs audio={expected_dur:.2f}s")
     print(f"FINAL VIDEO VERIFIED: {w}x{h} | {final_dur:.2f}s")
-    return {"video": final_mp4, "thumbnail": make_thumbnail(first_bg, plan.get("title", "Lumina Forge"), accent, work_dir / "thumbnail.jpg")}
+    return {"video": final_mp4, "thumbnail": build_lumina_thumbnail(plan, first_bg, accent, work_dir / "thumbnail.jpg")}
