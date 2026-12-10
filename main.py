@@ -1,0 +1,61 @@
+import os, sys, json, shutil, urllib.request
+from pathlib import Path
+from free_will_director import decide_and_script, record_video_memory, MIND_FILE
+from qa_team.policy_qa import check_script_policy
+from sound_engine import build_master_audio
+from video_producer import render_video
+from youtube_uploader import upload_video
+
+BASE_DIR = Path(__file__).resolve().parent
+WORK_DIR = BASE_DIR / "output" / "current_run"
+
+def notify_telegram(msg):
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    cid = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not tok or not cid:
+        return
+    try:
+        url = f"https://api.telegram.org/bot{tok}/sendMessage"
+        data = json.dumps({"chat_id": cid, "text": msg}).encode("utf-8")
+        req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"}, method="POST")
+        urllib.request.urlopen(req, timeout=15).read()
+    except Exception as e:
+        print("Telegram note:", e)
+
+def run_pipeline(force_post=False, dry_run=False):
+    mind = json.loads(MIND_FILE.read_text(encoding="utf-8"))
+    recent_titles = [v.get("title", "") for v in mind.get("recent_videos", [])[-10:]]
+    qa_feedback = ""
+    plan = None
+    for attempt in range(1, 4):
+        plan = decide_and_script(force_post=force_post, qa_feedback=qa_feedback)
+        if not plan.get("should_post_now") and not force_post:
+            print("LUMINA DECIDED TO WAIT:", plan.get("decision_rationale", ""))
+            return None
+        qa = check_script_policy(plan, recent_titles=recent_titles)
+        print("QA ATTEMPT", attempt, "approved=", qa.get("approved"), qa.get("reason"))
+        if qa.get("approved"):
+            break
+        qa_feedback = (str(qa.get("reason", "")) + " " + str(qa.get("fix_suggestion", ""))).strip()
+        if attempt == 3:
+            raise RuntimeError(f"QA rejected after 3 attempts: {qa_feedback}")
+    if WORK_DIR.exists():
+        shutil.rmtree(WORK_DIR, ignore_errors=True)
+    WORK_DIR.mkdir(parents=True, exist_ok=True)
+    print("BUILDING AUDIO:", plan.get("voice_name"), "| TITLE:", plan.get("title"))
+    audio_info = build_master_audio(plan.get("scenes", []), WORK_DIR, plan=plan)
+    print("RENDERING VIDEO:", plan.get("format"), "| DUR:", round(audio_info["total_duration"], 1))
+    media = render_video(plan, audio_info, WORK_DIR)
+    if dry_run:
+        print("DRY RUN COMPLETE:", media["video"])
+        return None
+    vid = upload_video(media["video"], media["thumbnail"], plan)
+    record_video_memory(plan, video_id=vid)
+    link = f"https://youtu.be/{vid}"
+    print("PUBLISHED LIVE:", link)
+    fmt, tit = plan.get("format", "short"), plan.get("title", "")
+    notify_telegram(f"Lumina Forge ({fmt}): {tit} - {link}")
+    return vid
+
+if __name__ == "__main__":
+    run_pipeline(force_post="--force" in sys.argv, dry_run="--dry-run" in sys.argv)
