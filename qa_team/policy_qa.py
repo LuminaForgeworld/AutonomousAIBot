@@ -18,12 +18,17 @@ def _expand_short_long_script(scenes, narration_text, word_count):
         " Calling hesitation 'being thorough' is one of the oldest self-deceptions in modern routine.",
         " When incentives reward noise over judgment, confident-sounding nonsense easily beats quiet discipline.",
         " Good decisions usually feel slightly boring at first because they skip the drama humans secretly crave.",
+        " Humans love collecting advice they have zero intention of following just to feel proactive for ten minutes.",
+        " Half of modern stress comes from pretending optional obligations are life-or-death emergencies.",
+        " People judge themselves by their best intentions while judging everyone else strictly by visible results.",
+        " Comfort is addictive because it disguises stagnation as safety until years quietly vanish.",
+        " Whenever vanity enters the room, common sense is usually the first thing pushed out the door.",
     ]
-    pad = pad_bank[idx % len(pad_bank)]
     idx = 0
     while word_count < LONG_MIN_WORDS and idx < 200:
         sc = scenes[idx % len(scenes)]
         if isinstance(sc, dict):
+            pad = pad_bank[idx % len(pad_bank)]
             sc["narration"] = (str(sc.get("narration", "")).strip() + pad).strip()
         idx += 1
         if len(scenes) < LONG_MAX_SCENES and idx % 3 == 0:

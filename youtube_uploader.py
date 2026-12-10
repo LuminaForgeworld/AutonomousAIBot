@@ -28,11 +28,23 @@ def upload_video(video_path, thumbnail_path, plan, privacy="public"):
     is_short = "short" in str(plan.get("format", "short")).lower()
     title = str(plan.get("title", "Lumina Forge"))[:98]
     desc = str(plan.get("description", "")).strip()
+    if "#" not in desc:
+        raw_htags = []
+        for t in (plan.get("tags") or []):
+            clean_t = "".join(ch for ch in str(t).title() if ch.isalnum())
+            if clean_t and f"#{clean_t}" not in raw_htags:
+                raw_htags.append(f"#{clean_t}")
+        for base_t in ("#LuminaForge", "#HumanBehavior", "#Psychology", "#SelfAwareness"):
+            if base_t not in raw_htags:
+                raw_htags.append(base_t)
+        if "short" in str(plan.get("format", "")).lower() and "#Shorts" not in raw_htags:
+            raw_htags.insert(0, "#Shorts")
+        desc = (desc + "\n\n" + " ".join(raw_htags[:6])).strip()
     if "AI Disclosure:" not in desc:
         desc = (desc + "\n\nAI Disclosure: This channel and its content are created with AI assistance.").strip()
     if is_short and "#shorts" not in desc.lower():
         desc = (desc + chr(10)*2 + "#Shorts #LuminaForge #AI").strip()
-    tags = [str(t)[:30] for t in (plan.get("tags") or ["LuminaForge", "AI", "Tech"])][:12]
+    tags = [str(t)[:30] for t in (plan.get("tags") or ["LuminaForge", "HumanBehavior", "Psychology"])][:12]
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en"}, "status": {
             "containsSyntheticMedia": True,"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True, mimetype="video/mp4")
