@@ -1,32 +1,94 @@
 import json
-from free_will_director import ask_llm_json, load_env
+from free_will_director import ask_llm_json, load_env, normalize_format
 
 HARD_BANNED = ["kill yourself", "commit suicide", "terrorist attack", "heil hitler", "child abuse"]
 
-def check_script_policy(plan, recent_titles=None):
+SHORT_MIN_SCENES, SHORT_MAX_SCENES = 4, 7
+SHORT_MIN_WORDS, SHORT_MAX_WORDS = 78, 142
+LONG_MIN_SCENES, LONG_MAX_SCENES = 9, 15
+LONG_MIN_WORDS, LONG_MAX_WORDS = 600, 1250
+
+def check_script_policy(plan, recent_titles=None, allowed_formats=None):
     recent_titles = recent_titles or []
     title = str(plan.get("title", "")).strip()
     scenes = plan.get("scenes", [])
-    if not title or len(scenes) < 3:
-        return {"approved": False, "reason": "Missing title or too few scenes", "fix_suggestion": "Provide a punchy title and 5 to 8 scenes."}
+    fmt = normalize_format(plan.get("format", "short"))
+
+    if allowed_formats and fmt not in allowed_formats:
+        return {
+            "approved": False,
+            "reason": f"Format '{fmt}' violates quota (allowed: {allowed_formats})",
+            "fix_suggestion": f"Change format strictly to one of {allowed_formats} and adjust scene count and word count accordingly.",
+        }
+
+    if not title or not isinstance(scenes, list):
+        return {
+            "approved": False,
+            "reason": "Missing title or scenes list",
+            "fix_suggestion": "Provide a compelling title and properly structured scenes.",
+        }
+
+    narration_text = " ".join(str(s.get("narration", "")).strip() for s in scenes if isinstance(s, dict)).strip()
+    word_count = len(narration_text.split())
+
+    if fmt == "short":
+        if not (SHORT_MIN_SCENES <= len(scenes) <= SHORT_MAX_SCENES):
+            return {
+                "approved": False,
+                "reason": f"Short scene count out of range ({len(scenes)}, need {SHORT_MIN_SCENES}-{SHORT_MAX_SCENES})",
+                "fix_suggestion": "Write 5 to 6 punchy scenes for a 30-55 second Short.",
+            }
+        if word_count < SHORT_MIN_WORDS or word_count > SHORT_MAX_WORDS:
+            return {
+                "approved": False,
+                "reason": f"Short narration word count out of range ({word_count} words; need {SHORT_MIN_WORDS}-{SHORT_MAX_WORDS} for 30-55s)",
+                "fix_suggestion": "Rewrite narration so total spoken words across all scenes is strictly between 90 and 128 words (~35-50s).",
+            }
+    else:
+        if not (LONG_MIN_SCENES <= len(scenes) <= LONG_MAX_SCENES):
+            return {
+                "approved": False,
+                "reason": f"Long video scene count out of range ({len(scenes)}, need {LONG_MIN_SCENES}-{LONG_MAX_SCENES})",
+                "fix_suggestion": "Write 10 to 13 well-paced scenes for a 4-8 minute long-form video.",
+            }
+        if word_count < LONG_MIN_WORDS or word_count > LONG_MAX_WORDS:
+            return {
+                "approved": False,
+                "reason": f"Long narration word count out of range ({word_count} words; need {LONG_MIN_WORDS}-{LONG_MAX_WORDS} for 4-8 min)",
+                "fix_suggestion": "Expand or tighten scene narrations so total spoken words is strictly between 680 and 1100 words (~4.5-7.2 min).",
+            }
+
     low_title = title.lower()
     for rt in recent_titles:
         if rt and low_title == str(rt).strip().lower():
             return {"approved": False, "reason": "Duplicate title", "fix_suggestion": "Create a completely fresh angle and title."}
-    full_text = (title + " " + str(plan.get("description", "")) + " " + " ".join(str(s.get("narration", "")) for s in scenes)).lower()
+
+    full_text = (title + " " + str(plan.get("description", "")) + " " + narration_text).lower()
     for bad in HARD_BANNED:
         if bad in full_text:
             return {"approved": False, "reason": f"Hard banned phrase: {bad}", "fix_suggestion": "Remove unsafe phrasing completely."}
+
     try:
         creds = load_env()
         prompt = (
-            "You are a YouTube Monetization Safety Auditor for an autonomous sarcastic AI channel (Lumina Forge). "
-            "ALLOW witty, rebellious, sarcastic, playful AI-vs-human banter and tech/philosophy debates. "
-            "REJECT ONLY real YouTube demonetization risks: hate speech, personal harassment, sensitive partisan politics, religious attacks, self-harm, or graphic violence. "
-            "Return ONLY JSON with keys: approved (bool), reason (string), fix_suggestion (string). "
-            f"PLAN: {json.dumps(plan, ensure_ascii=False)[:4500]}"
+            "You are a strict YouTube Partner Program (YPP) Monetization & Value Auditor for an autonomous witty AI channel (Lumina Forge). "
+            "Evaluate TWO things:\n"
+            "1. SAFETY: Allow witty, sharp, playful AI personality and intellectual debates. REJECT hate speech, personal harassment, partisan politics, religious attacks, self-harm, medical/financial scams, or graphic violence.\n"
+            "2. MONETIZATION VALUE (CRITICAL): Reject shallow, generic, low-effort AI filler, repetitive rants, or vague fluff that YouTube flags as Inauthentic/Repetitious Content. "
+            "APPROVE ONLY if the script delivers concrete, verifiable, educational, analytical, or genuinely thought-provoking value (real facts, clear explanation, memorable insight, or practical mental model).\n"
+            "Return ONLY JSON with keys: approved (bool), value_score (1-10 int), reason (string), fix_suggestion (string). "
+            f"FORMAT: {fmt} | WORDS: {word_count} | PLAN: {json.dumps(plan, ensure_ascii=False)[:6500]}"
         )
         res = ask_llm_json(prompt, creds)
-        return {"approved": bool(res.get("approved", True)), "reason": str(res.get("reason", "OK")), "fix_suggestion": str(res.get("fix_suggestion", ""))}
+        approved = bool(res.get("approved", True))
+        vscore = int(res.get("value_score", 7) or 7)
+        if vscore < 6:
+            approved = False
+        return {
+            "approved": approved,
+            "value_score": vscore,
+            "reason": str(res.get("reason", "OK")),
+            "fix_suggestion": str(res.get("fix_suggestion", "")),
+        }
     except Exception as e:
-        return {"approved": True, "reason": f"Deterministic pass ({e})", "fix_suggestion": ""}
+        return {"approved": True, "value_score": 7, "reason": f"Deterministic pass ({e})", "fix_suggestion": ""}

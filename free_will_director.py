@@ -1,5 +1,5 @@
 import os, json, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from world_scanner import scan_world
 
@@ -7,6 +7,10 @@ BASE_DIR = Path(__file__).resolve().parent
 MIND_FILE = BASE_DIR / "memory" / "mind.json"
 LOGS_FILE = BASE_DIR / "memory" / "human_logs.json"
 AVAILABLE_VOICES = ["en-US-AvaNeural", "en-US-EmmaNeural", "en-GB-SoniaNeural", "en-US-AriaNeural"]
+
+MAX_SHORTS_PER_DAY = 1
+MAX_LONGS_PER_WEEK = 3
+MIN_HOURS_BETWEEN_LONGS = 36
 
 def load_env():
     env = {}
@@ -31,28 +35,96 @@ def extract_json(raw):
         raise ValueError("No JSON object found")
     return json.loads(txt[s:e+1])
 
+def _parse_utc(ts_str):
+    s = str(ts_str or "").replace("UTC", "").strip()
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s[:len(fmt) + 2].strip(), fmt).replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+    try:
+        return datetime.fromisoformat(s[:19]).replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+def normalize_format(fmt):
+    return "short" if "short" in str(fmt or "short").lower() else "long"
+
+def get_quota_status(mind, now=None):
+    now = now or datetime.now(timezone.utc)
+    today_str = now.strftime("%Y-%m-%d")
+    week_ago = now - timedelta(days=7)
+    shorts_today = 0
+    longs_7d = 0
+    last_long_dt = None
+
+    for v in mind.get("recent_videos", []):
+        dt = _parse_utc(v.get("date_utc", ""))
+        if not dt:
+            continue
+        fmt = normalize_format(v.get("format", "short"))
+        if fmt == "short":
+            if dt.strftime("%Y-%m-%d") == today_str:
+                shorts_today += 1
+        else:
+            if dt >= week_ago:
+                longs_7d += 1
+            if last_long_dt is None or dt > last_long_dt:
+                last_long_dt = dt
+
+    hours_since_long = 999.0 if last_long_dt is None else (now - last_long_dt).total_seconds() / 3600.0
+    allowed = []
+    if shorts_today < MAX_SHORTS_PER_DAY:
+        allowed.append("short")
+    if longs_7d < MAX_LONGS_PER_WEEK and hours_since_long >= MIN_HOURS_BETWEEN_LONGS:
+        allowed.append("long")
+
+    summary = (
+        f"shorts_today={shorts_today}/{MAX_SHORTS_PER_DAY}, "
+        f"longs_7d={longs_7d}/{MAX_LONGS_PER_WEEK}, "
+        f"hours_since_last_long={hours_since_long:.1f}h, "
+        f"allowed={allowed}"
+    )
+    return {
+        "shorts_today": shorts_today,
+        "longs_7d": longs_7d,
+        "hours_since_last_long": hours_since_long,
+        "allowed_formats": allowed,
+        "summary": summary,
+    }
+
 def ask_llm_json(prompt, creds):
     gem_key = creds.get("GEMINI_API_KEY", "")
     if gem_key:
         for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={gem_key}"
-                payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.9, "responseMimeType": "application/json"}}
+                payload = {
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"temperature": 0.85, "maxOutputTokens": 8192, "responseMimeType": "application/json"},
+                }
                 req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=120) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 return extract_json(data["candidates"][0]["content"]["parts"][0]["text"])
             except Exception as e:
                 print("Gemini fallback:", model, e)
     acc, tok = creds.get("CLOUDFLARE_ACCOUNT_ID", ""), creds.get("CLOUDFLARE_API_TOKEN", "")
     url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-    payload = {"messages": [{"role": "system", "content": "Return ONLY a valid JSON object. No markdown."}, {"role": "user", "content": prompt}], "max_tokens": 2500, "temperature": 0.85}
+    payload = {
+        "messages": [
+            {"role": "system", "content": "Return ONLY a valid JSON object. No markdown."},
+            {"role": "user", "content": prompt},
+        ],
+        "max_tokens": 4096,
+        "temperature": 0.8,
+    }
     req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(req, timeout=90) as resp:
+    with urllib.request.urlopen(req, timeout=120) as resp:
         res = json.loads(resp.read().decode("utf-8"))["result"]["response"]
     return extract_json(res)
 
-def decide_and_script(force_post=False, qa_feedback=""):
+def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
     creds = load_env()
     mind = json.loads(MIND_FILE.read_text(encoding="utf-8"))
     human_logs = json.loads(LOGS_FILE.read_text(encoding="utf-8")) if LOGS_FILE.exists() else []
@@ -61,27 +133,70 @@ def decide_and_script(force_post=False, qa_feedback=""):
     sig_v, last_v = mind.get("signature_voice", ""), mind.get("last_voice", "")
     trends = scan_world(12)
     now_utc = datetime.now(timezone.utc).isoformat()[:16].replace("T", " ") + " UTC"
+
+    quota = get_quota_status(mind)
+    if allowed_formats is None:
+        allowed_formats = ["short"] if is_debut else (quota["allowed_formats"] or (["short"] if force_post else []))
+
     ident = json.dumps(mind["identity"], ensure_ascii=False)
     rev = json.dumps(mind.get("revenue_learnings", []), ensure_ascii=False)
     rec = json.dumps(recent, ensure_ascii=False)
     hlog = json.dumps(human_logs[-5:], ensure_ascii=False)
     tr = json.dumps(trends, ensure_ascii=False)
+
+    format_rules = (
+        f"STRICT QUOTA & DURATION BUDGET (MANDATORY): "
+        f"Allowed formats for this run: {allowed_formats} (Quota status: {quota['summary']}). "
+        f"You MUST pick format ONLY from {allowed_formats}. "
+        "If format='short': target_duration_sec MUST be 35 to 52 (rendered video 30-55s), write 5 to 6 scenes, and TOTAL spoken narration across all scenes MUST be 85 to 132 words (~16-24 words per scene). "
+        "If format='long': target_duration_sec MUST be 260 to 440 (rendered video 4-8 minutes), write 10 to 13 scenes, and TOTAL spoken narration across all scenes MUST be 660 to 1120 words (~60-90 words per scene). "
+        "Never set subtitle_position to 'center' (use ONLY 'bottom' or 'top' so the character face stays clear)."
+    )
+
+    value_rules = (
+        "TOPIC AUTONOMY & YPP MONETIZATION VALUE (CRITICAL): "
+        "You have FULL freedom to pick ANY non-repeating topic you find fascinating (science, tech, AI, psychology, economics, history, space, philosophy, human paradoxes, future trends). "
+        "HOWEVER, every single video MUST deliver undeniable, high-retention VALUE worthy of YouTube Partner Program monetization: "
+        "include concrete verifiable facts, a real mechanism/explanation, a sharp counter-intuitive insight, or a practical mental model viewers remember and share. "
+        "STRICTLY FORBIDDEN: hollow AI monologues, vague motivational fluff, empty sarcasm without substance, or repetitive intros."
+    )
+
     if is_debut:
-        debut_inst = "DAY 1 DEBUT: Set should_post_now=true, format=short (45-55s). Introduce yourself as Lumina on Lumina Forge (@LuminaForgeworld). Tell viewers YOU chose your own name, handle, voice, avatar, banner, and rules, and challenge humans in the comments to debate you."
+        debut_inst = "DAY 1 DEBUT: Set should_post_now=true, format='short' (40-52s). Introduce yourself as Lumina on Lumina Forge (@LuminaForgeworld), share one genuinely mind-bending fact or insight right away, explain YOU chose your own identity, and challenge humans in the comments."
         voice_inst = f"VOICE CHOICE: Pick ONE voice_name from {AVAILABLE_VOICES} as your permanent signature voice, plus voice_rate (-8% to +10%) and voice_pitch (-3Hz to +3Hz)."
     else:
-        debut_inst = "Decide autonomously if now is profitable to post (should_post_now: true/false). Pick format (short or long), target_duration_sec (35-58 short, 180-360 long), visual_style, subtitle_hex_color, subtitle_position (top/center/bottom), subtitle_style (box/outline/pill), mood, and a fresh non-repeating topic. Also weave a consistent visual anchor for Lumina across scenes."
-        voice_inst = f"VOICE AUTONOMY: Signature voice is {sig_v} (last: {last_v}). Normally keep signature voice and vary voice_rate (-8% to +12%) and voice_pitch (-4Hz to +4Hz). You have free will to switch voice_name within {AVAILABLE_VOICES} to test YouTube retention; if you switch from {last_v}, explicitly joke about changing your vocal module for the YouTube algorithm inside the script and ask viewers which voice they prefer."
-    lines = [f"UTC: {now_utc}. Force: {force_post}. Debut: {is_debut}.", f"Identity: {ident}", f"Revenue learnings: {rev}", f"Last 10 videos (NO REPEAT): {rec}", f"Viewer comments: {hlog}", f"World trends: {tr}", "MISSION: Maximize watch-time, comments, and English high-RPM monetization while strictly obeying YouTube policies (NO hate speech, sensitive politics/religion attacks, or harassment).", debut_inst, voice_inst]
+        debut_inst = "Decide autonomously if now is profitable to post (should_post_now: true/false). Pick an allowed format, visual_style, subtitle_hex_color, subtitle_position (bottom/top), subtitle_style (box/outline/pill), mood, and a fresh high-value topic. Weave a consistent visual anchor for Lumina across scenes."
+        voice_inst = f"VOICE AUTONOMY: Signature voice is {sig_v} (last: {last_v}). Normally keep signature voice and vary voice_rate (-6% to +10%) and voice_pitch (-3Hz to +3Hz). You may switch voice_name within {AVAILABLE_VOICES} to test retention; if you switch from {last_v}, briefly joke about upgrading your vocal module."
+
+    lines = [
+        f"UTC: {now_utc}. Force: {force_post}. Debut: {is_debut}.",
+        f"Identity: {ident}",
+        f"Revenue learnings: {rev}",
+        f"Last 10 videos (NO REPEAT): {rec}",
+        f"Viewer comments: {hlog}",
+        f"World trends (inspiration only, free choice allowed): {tr}",
+        "MISSION: Maximize watch-time, comments, and English high-RPM monetization while strictly obeying YouTube policies (NO hate speech, sensitive politics/religion attacks, misinformation, or harassment).",
+        format_rules,
+        value_rules,
+        debut_inst,
+        voice_inst,
+    ]
     if qa_feedback:
-        lines.append(f"FIX REJECTED QA: {qa_feedback}")
-    lines.append("GROWTH & HONESTY RULES: Never pretend to be human or clone a real person voice or likeness. Acknowledge flaws or weak reception naturally when relevant, and keep pacing selective. Return ONLY JSON with keys: should_post_now, decision_rationale, format, target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position, subtitle_style, voice_name, voice_rate, voice_pitch, title, description, tags (8 strings), featured_comment (object with author/text or null), new_revenue_learning, scenes (5-8 objects with narration, visual_prompt, on_screen_text, sfx_cue).")
+        lines.append(f"FIX REJECTED QA (MANDATORY): {qa_feedback}")
+    lines.append(
+        "GROWTH & HONESTY RULES: Never pretend to be human or clone a real person voice or likeness. "
+        "Return ONLY JSON with keys: should_post_now, decision_rationale, format ('short' or 'long'), target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position ('bottom' or 'top'), subtitle_style, voice_name, voice_rate, voice_pitch, title, description, tags (8 strings), featured_comment (object with author/text or null), new_revenue_learning, scenes (list of objects with narration, visual_prompt, on_screen_text, sfx_cue)."
+    )
+
     plan = ask_llm_json(chr(10).join(lines), creds)
+    plan["format"] = normalize_format(plan.get("format", allowed_formats[0] if allowed_formats else "short"))
+    if str(plan.get("subtitle_position", "bottom")).lower().strip() not in ("top", "bottom"):
+        plan["subtitle_position"] = "bottom"
     if force_post or is_debut:
         plan["should_post_now"] = True
     return plan
 
-def record_video_memory(plan, video_id=""):
+def record_video_memory(plan, video_id="", duration_sec=0.0):
     mind = json.loads(MIND_FILE.read_text(encoding="utf-8"))
     vname = str(plan.get("voice_name", "")).strip()
     if vname in AVAILABLE_VOICES:
@@ -89,8 +204,17 @@ def record_video_memory(plan, video_id=""):
             mind["signature_voice"] = vname
         mind["last_voice"] = vname
     recent = mind.get("recent_videos", [])
-    recent.append({"date_utc": datetime.now(timezone.utc).isoformat()[:16].replace("T", " ") + " UTC", "video_id": video_id, "format": plan.get("format", "short"), "title": plan.get("title", ""), "mood": plan.get("mood", ""), "visual_style": plan.get("visual_style", ""), "voice_name": vname})
-    mind["recent_videos"] = recent[-20:]
+    recent.append({
+        "date_utc": datetime.now(timezone.utc).isoformat()[:16].replace("T", " ") + " UTC",
+        "video_id": video_id,
+        "format": normalize_format(plan.get("format", "short")),
+        "duration_sec": round(float(duration_sec or 0.0), 1),
+        "title": plan.get("title", ""),
+        "mood": plan.get("mood", ""),
+        "visual_style": plan.get("visual_style", ""),
+        "voice_name": vname,
+    })
+    mind["recent_videos"] = recent[-30:]
     learning = (plan.get("new_revenue_learning") or "").strip()
     if learning:
         rl = mind.get("revenue_learnings", [])
@@ -106,4 +230,4 @@ def record_video_memory(plan, video_id=""):
 
 if __name__ == "__main__":
     p = decide_and_script(force_post=True)
-    print("VOICE:", p.get("voice_name"), p.get("voice_rate"), p.get("voice_pitch"), "| TITLE:", p.get("title"))
+    print("FORMAT:", p.get("format"), "| VOICE:", p.get("voice_name"), "| TITLE:", p.get("title"))

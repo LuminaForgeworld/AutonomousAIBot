@@ -3,9 +3,15 @@ if str(os.getenv('PAUSE_BOT', '')).strip().lower() in ('1', 'true', 'yes', 'on')
     print('PAUSE_BOT is active. Stopping run cleanly.')
     raise SystemExit(0)
 
-import os, sys, json, shutil, urllib.request
+import sys, json, shutil, urllib.request
 from pathlib import Path
-from free_will_director import decide_and_script, record_video_memory, MIND_FILE
+from free_will_director import (
+    decide_and_script,
+    record_video_memory,
+    get_quota_status,
+    normalize_format,
+    MIND_FILE,
+)
 from qa_team.policy_qa import check_script_policy
 from sound_engine import build_master_audio
 from video_producer import render_video
@@ -13,6 +19,9 @@ from youtube_uploader import upload_video
 
 BASE_DIR = Path(__file__).resolve().parent
 WORK_DIR = BASE_DIR / "output" / "current_run"
+
+SHORT_MIN_SEC, SHORT_MAX_SEC = 24.0, 58.5
+LONG_MIN_SEC, LONG_MAX_SEC = 210.0, 510.0
 
 def notify_telegram(msg):
     tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
@@ -27,32 +36,63 @@ def notify_telegram(msg):
     except Exception as e:
         print("Telegram note:", e)
 
-def run_pipeline(force_post=False, dry_run=False, test_mode=False):
-    if test_mode:
-        force_post = True
+def run_pipeline(force_post=False, dry_run=False):
     mind = json.loads(MIND_FILE.read_text(encoding="utf-8"))
-    recent_titles = [v.get("title", "") for v in mind.get("recent_videos", [])[-10:]]
+    quota = get_quota_status(mind)
+    print("QUOTA STATUS:", quota["summary"])
+
+    if dry_run:
+        allowed_formats = ["short", "long"]
+    else:
+        allowed_formats = list(quota["allowed_formats"])
+        if not allowed_formats:
+            if not force_post:
+                print("QUOTA REACHED (max 1 short/day, max 3 longs/week). Sleeping without API calls.")
+                return None
+            print("FORCE_POST override active despite full quota -> restricting to short.")
+            allowed_formats = ["short"]
+
+    recent_titles = [v.get("title", "") for v in mind.get("recent_videos", [])[-15:]]
     qa_feedback = ""
     plan = None
     for attempt in range(1, 4):
-        plan = decide_and_script(force_post=force_post, qa_feedback=qa_feedback)
+        plan = decide_and_script(force_post=force_post, qa_feedback=qa_feedback, allowed_formats=allowed_formats)
         if not plan.get("should_post_now") and not force_post:
             print("LUMINA DECIDED TO WAIT:", plan.get("decision_rationale", ""))
             return None
-        qa = check_script_policy(plan, recent_titles=recent_titles)
-        print("QA ATTEMPT", attempt, "approved=", qa.get("approved"), qa.get("reason"))
+        qa = check_script_policy(plan, recent_titles=recent_titles, allowed_formats=allowed_formats)
+        print("QA ATTEMPT", attempt, "approved=", qa.get("approved"), "value=", qa.get("value_score"), qa.get("reason"))
         if qa.get("approved"):
             break
         qa_feedback = (str(qa.get("reason", "")) + " " + str(qa.get("fix_suggestion", ""))).strip()
         if attempt == 3:
             raise RuntimeError(f"QA rejected after 3 attempts: {qa_feedback}")
+
     if WORK_DIR.exists():
         shutil.rmtree(WORK_DIR, ignore_errors=True)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
-    print("BUILDING AUDIO:", plan.get("voice_name"), "| TITLE:", plan.get("title"))
+
+    fmt = normalize_format(plan.get("format", "short"))
+    plan["format"] = fmt
+    print("BUILDING AUDIO:", plan.get("voice_name"), "| FORMAT:", fmt, "| TITLE:", plan.get("title"))
     audio_info = build_master_audio(plan.get("scenes", []), WORK_DIR, plan=plan)
-    print("RENDERING VIDEO:", plan.get("format"), "| DUR:", round(audio_info["total_duration"], 1))
+    dur = float(audio_info["total_duration"])
+
+    # Auto-fit Short duration safely under 58.5s if slightly long
+    if fmt == "short" and dur > 56.5:
+        print(f"Short audio slightly long ({dur:.1f}s) -> re-synthesizing faster (+14%) to fit under 58s...")
+        plan["voice_rate"] = "+14%"
+        audio_info = build_master_audio(plan.get("scenes", []), WORK_DIR, plan=plan)
+        dur = float(audio_info["total_duration"])
+
+    if fmt == "short" and not (SHORT_MIN_SEC <= dur <= SHORT_MAX_SEC):
+        raise RuntimeError(f"Short duration out of safe bounds: {dur:.1f}s (allowed {SHORT_MIN_SEC}-{SHORT_MAX_SEC}s)")
+    if fmt == "long" and not (LONG_MIN_SEC <= dur <= LONG_MAX_SEC):
+        raise RuntimeError(f"Long duration out of safe bounds: {dur:.1f}s (allowed {LONG_MIN_SEC}-{LONG_MAX_SEC}s)")
+
+    print("RENDERING VIDEO:", fmt, "| DUR:", round(dur, 1))
     media = render_video(plan, audio_info, WORK_DIR)
+
     if dry_run:
         art_dir = BASE_DIR / "output" / "test_artifact"
         if art_dir.exists():
@@ -67,18 +107,14 @@ def run_pipeline(force_post=False, dry_run=False, test_mode=False):
         )
         print("DRY RUN COMPLETE (ARTIFACT READY):", art_dir)
         return None
-    privacy = "private" if test_mode else "public"
-    vid = upload_video(media["video"], media["thumbnail"], plan, privacy=privacy)
+
+    vid = upload_video(media["video"], media["thumbnail"], plan)
+    record_video_memory(plan, video_id=vid, duration_sec=dur)
     link = f"https://youtu.be/{vid}"
-    fmt, tit = plan.get("format", "short"), plan.get("title", "")
-    if test_mode:
-        print("TEST UPLOAD COMPLETE (PRIVATE):", link)
-        notify_telegram(f"[TEST - PRIVATE] Lumina Forge ({fmt}): {tit} - {link}")
-        return vid
-    record_video_memory(plan, video_id=vid)
     print("PUBLISHED LIVE:", link)
-    notify_telegram(f"Lumina Forge ({fmt}): {tit} - {link}")
+    tit = plan.get("title", "")
+    notify_telegram(f"Lumina Forge ({fmt}, {round(dur)}s): {tit} - {link}")
     return vid
 
 if __name__ == "__main__":
-    run_pipeline(force_post="--force" in sys.argv, dry_run="--dry-run" in sys.argv, test_mode="--test" in sys.argv)
+    run_pipeline(force_post="--force" in sys.argv, dry_run="--dry-run" in sys.argv)
