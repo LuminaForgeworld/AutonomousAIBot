@@ -31,7 +31,8 @@ def upload_video(video_path, thumbnail_path, plan):
     if is_short and "#shorts" not in desc.lower():
         desc = (desc + chr(10)*2 + "#Shorts #LuminaForge #AI").strip()
     tags = [str(t)[:30] for t in (plan.get("tags") or ["LuminaForge", "AI", "Tech"])][:12]
-    body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en"}, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+    body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en"}, "status": {
+            "containsSyntheticMedia": True,"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True, mimetype="video/mp4")
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None

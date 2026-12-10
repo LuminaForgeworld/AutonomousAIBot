@@ -1,3 +1,8 @@
+import os
+if str(os.getenv('PAUSE_BOT', '')).strip().lower() in ('1', 'true', 'yes', 'on'):
+    print('PAUSE_BOT is active. Stopping run cleanly.')
+    raise SystemExit(0)
+
 import os, sys, json, shutil, urllib.request
 from pathlib import Path
 from free_will_director import decide_and_script, record_video_memory, MIND_FILE

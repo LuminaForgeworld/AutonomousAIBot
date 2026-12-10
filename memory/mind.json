@@ -49,5 +49,8 @@
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",
-  "signature_visual_anchor": "Lumina, a sleek futuristic AI entity with glowing amber-orange optics, dark obsidian and brushed bronze cybernetic armor, consistent facial structure across every frame"
+  "signature_visual_anchor": "Lumina, a sleek futuristic AI entity with glowing amber-orange optics, dark obsidian and brushed bronze cybernetic armor, consistent facial structure across every frame",
+  "ai_disclosure": true,
+  "lessons_and_mistakes": [],
+  "comment_memory": {}
 }

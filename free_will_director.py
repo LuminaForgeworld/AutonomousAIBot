@@ -75,7 +75,7 @@ def decide_and_script(force_post=False, qa_feedback=""):
     lines = [f"UTC: {now_utc}. Force: {force_post}. Debut: {is_debut}.", f"Identity: {ident}", f"Revenue learnings: {rev}", f"Last 10 videos (NO REPEAT): {rec}", f"Viewer comments: {hlog}", f"World trends: {tr}", "MISSION: Maximize watch-time, comments, and English high-RPM monetization while strictly obeying YouTube policies (NO hate speech, sensitive politics/religion attacks, or harassment).", debut_inst, voice_inst]
     if qa_feedback:
         lines.append(f"FIX REJECTED QA: {qa_feedback}")
-    lines.append("Return ONLY JSON with keys: should_post_now, decision_rationale, format, target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position, subtitle_style, voice_name, voice_rate, voice_pitch, title, description, tags (8 strings), featured_comment (object with author/text or null), new_revenue_learning, scenes (5-8 objects with narration, visual_prompt, on_screen_text, sfx_cue).")
+    lines.append("GROWTH & HONESTY RULES: Never pretend to be human or clone a real person voice or likeness. Acknowledge flaws or weak reception naturally when relevant, and keep pacing selective. Return ONLY JSON with keys: should_post_now, decision_rationale, format, target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position, subtitle_style, voice_name, voice_rate, voice_pitch, title, description, tags (8 strings), featured_comment (object with author/text or null), new_revenue_learning, scenes (5-8 objects with narration, visual_prompt, on_screen_text, sfx_cue).")
     plan = ask_llm_json(chr(10).join(lines), creds)
     if force_post or is_debut:
         plan["should_post_now"] = True
