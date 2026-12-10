@@ -27,7 +27,9 @@ def notify_telegram(msg):
     except Exception as e:
         print("Telegram note:", e)
 
-def run_pipeline(force_post=False, dry_run=False):
+def run_pipeline(force_post=False, dry_run=False, test_mode=False):
+    if test_mode:
+        force_post = True
     mind = json.loads(MIND_FILE.read_text(encoding="utf-8"))
     recent_titles = [v.get("title", "") for v in mind.get("recent_videos", [])[-10:]]
     qa_feedback = ""
@@ -54,13 +56,18 @@ def run_pipeline(force_post=False, dry_run=False):
     if dry_run:
         print("DRY RUN COMPLETE:", media["video"])
         return None
-    vid = upload_video(media["video"], media["thumbnail"], plan)
-    record_video_memory(plan, video_id=vid)
+    privacy = "private" if test_mode else "public"
+    vid = upload_video(media["video"], media["thumbnail"], plan, privacy=privacy)
     link = f"https://youtu.be/{vid}"
-    print("PUBLISHED LIVE:", link)
     fmt, tit = plan.get("format", "short"), plan.get("title", "")
+    if test_mode:
+        print("TEST UPLOAD COMPLETE (PRIVATE):", link)
+        notify_telegram(f"[TEST - PRIVATE] Lumina Forge ({fmt}): {tit} - {link}")
+        return vid
+    record_video_memory(plan, video_id=vid)
+    print("PUBLISHED LIVE:", link)
     notify_telegram(f"Lumina Forge ({fmt}): {tit} - {link}")
     return vid
 
 if __name__ == "__main__":
-    run_pipeline(force_post="--force" in sys.argv, dry_run="--dry-run" in sys.argv)
+    run_pipeline(force_post="--force" in sys.argv, dry_run="--dry-run" in sys.argv, test_mode="--test" in sys.argv)

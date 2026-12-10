@@ -8,6 +8,10 @@ on:
         description: "Force Lumina to post now"
         required: false
         default: "false"
+      test_mode:
+        description: "Test mode (renders now & uploads as Private)"
+        required: false
+        default: "false"
 permissions:
   contents: write
 jobs:
@@ -31,8 +35,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCE_POST: ${{ inputs.force_post }}
+          TEST_MODE: ${{ inputs.test_mode }}
         run: |
-          if [ "$FORCE_POST" = "true" ]; then python main.py --force; else python main.py; fi
+          ARGS=""
+          if [ "$FORCE_POST" = "true" ]; then ARGS="$ARGS --force"; fi
+          if [ "$TEST_MODE" = "true" ]; then ARGS="$ARGS --test"; fi
+          python main.py $ARGS
       - name: Commit Lumina Memory
         run: |
           git config user.name "LuminaForgeBot"

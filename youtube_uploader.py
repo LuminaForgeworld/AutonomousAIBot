@@ -23,16 +23,18 @@ def get_youtube_service():
             TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
     return build("youtube", "v3", credentials=creds)
 
-def upload_video(video_path, thumbnail_path, plan):
+def upload_video(video_path, thumbnail_path, plan, privacy="public"):
     yt = get_youtube_service()
     is_short = str(plan.get("format", "short")).lower() == "short"
     title = str(plan.get("title", "Lumina Forge"))[:98]
     desc = str(plan.get("description", "")).strip()
+    if "AI Disclosure:" not in desc:
+        desc = (desc + "\n\nAI Disclosure: This channel and its content are created with AI assistance.").strip()
     if is_short and "#shorts" not in desc.lower():
         desc = (desc + chr(10)*2 + "#Shorts #LuminaForge #AI").strip()
     tags = [str(t)[:30] for t in (plan.get("tags") or ["LuminaForge", "AI", "Tech"])][:12]
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en"}, "status": {
-            "containsSyntheticMedia": True,"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+            "containsSyntheticMedia": True,"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True, mimetype="video/mp4")
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
