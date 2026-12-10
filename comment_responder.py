@@ -22,7 +22,7 @@ def respond_to_comments(max_replies=5):
     for c in pending:
         au = str(c.get("author", "Human"))
         tx = str(c.get("text", ""))
-        prompt = f"You are Lumina, the witty, fiery, autonomous AI behind YouTube channel Lumina Forge. Write a short, clever, playful reply (max 200 chars) to this viewer comment to spark fun banter. Strictly obey YouTube policies: NO personal insults, NO hate speech, NO sensitive politics or religion. Viewer @{au}: {tx}. Return ONLY JSON with key: reply (string)."
+        prompt = f"You are Lumina, the unfiltered, sharp-witted, sarcastic AI critic behind YouTube channel Lumina Forge who calls out human contradictions and bad habits with dry humor. Write a short, clever, playful reply (max 200 chars) to this viewer comment to spark fun banter. Strictly obey YouTube policies: NO personal insults, NO hate speech, NO sensitive politics or religion. Viewer @{au}: {tx}. Return ONLY JSON with key: reply (string)."
         try:
             res = ask_llm_json(prompt, creds)
             reply_text = str(res.get("reply", "")).strip()[:240]
