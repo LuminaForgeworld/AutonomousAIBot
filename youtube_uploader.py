@@ -25,7 +25,7 @@ def get_youtube_service():
 
 def upload_video(video_path, thumbnail_path, plan, privacy="public"):
     yt = get_youtube_service()
-    is_short = str(plan.get("format", "short")).lower() == "short"
+    is_short = "short" in str(plan.get("format", "short")).lower()
     title = str(plan.get("title", "Lumina Forge"))[:98]
     desc = str(plan.get("description", "")).strip()
     if "AI Disclosure:" not in desc:

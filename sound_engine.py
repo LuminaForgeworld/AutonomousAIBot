@@ -35,7 +35,7 @@ def resolve_voice(plan=None):
 def get_duration(media_path):
     cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(media_path)]
     out = subprocess.check_output(cmd, text=True).strip()
-    return max(1.5, float(out))
+    return max(0.4, float(out))
 
 async def _synth_all(scenes, voice, rate, pitch, work_dir):
     files = []
