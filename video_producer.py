@@ -47,98 +47,67 @@ def _fallback_scene_image(prompt, style, size):
         )
     return im.filter(ImageFilter.GaussianBlur(radius=2))
 
-def gen_scene_image(prompt, style, out_path, size):
+def gen_scene_image(prompt, style, out_path, size, include_character=True):
     import os, time
     creds = load_env()
     cf_pairs = [
-        (creds.get("CLOUDFLARE_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID"),
-         creds.get("CLOUDFLARE_API_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN")),
-        (creds.get("CF_ACCOUNT_ID") or os.environ.get("CF_ACCOUNT_ID"),
-         creds.get("CF_API_TOKEN") or os.environ.get("CF_API_TOKEN")),
-        (creds.get("CF_ACCOUNT_ID_2") or os.environ.get("CF_ACCOUNT_ID_2"),
-         creds.get("CF_API_TOKEN_2") or os.environ.get("CF_API_TOKEN_2")),
+        (creds.get('CLOUDFLARE_ACCOUNT_ID') or os.environ.get('CLOUDFLARE_ACCOUNT_ID'), creds.get('CLOUDFLARE_API_TOKEN') or os.environ.get('CLOUDFLARE_API_TOKEN')),
+        (creds.get('CF_ACCOUNT_ID') or os.environ.get('CF_ACCOUNT_ID'), creds.get('CF_API_TOKEN') or os.environ.get('CF_API_TOKEN')),
+        (creds.get('CF_ACCOUNT_ID_2') or os.environ.get('CF_ACCOUNT_ID_2'), creds.get('CF_API_TOKEN_2') or os.environ.get('CF_API_TOKEN_2')),
     ]
     accounts = []
     for a, t in cf_pairs:
-        a, t = str(a or "").strip(), str(t or "").strip()
+        a, t = str(a or '').strip(), str(t or '').strip()
         if a and t and (a, t) not in accounts:
             accounts.append((a, t))
-
-    anchor = ""
-    if MIND_FILE.exists():
+    anchor = ''
+    if include_character and MIND_FILE.exists():
         try:
-            anchor = json.loads(MIND_FILE.read_text(encoding="utf-8")).get("signature_visual_anchor", "")
+            anchor = json.loads(MIND_FILE.read_text(encoding='utf-8')).get('signature_visual_anchor', '')
         except Exception:
-            anchor = ""
-    clean_prompt = str(prompt or "").strip()
-    prompt = f"{prompt}, sharp focus, crisp fine detail, clean edges, high-detail 3D render"; full_prompt = (
-        f"{anchor}. Scene depicting: {clean_prompt}. Lighting/color mood: {style}. "
-        "LOCKED RENDER STYLE: Consistent 3D stylized Arcane-style cinematic render, painterly 3D textures, dramatic rim lighting, NEVER photorealistic photo, NEVER flat 2D cartoon. Cinematic lighting, expressive human body language or ironic situation, clean visual composition, "
-        "STRICTLY NO text, NO letters, NO words, NO numbers, NO charts, NO diagrams, NO watermark"
+            anchor = ''
+    clean_prompt = str(prompt or '').strip()
+    prefix = f'{anchor}. ' if anchor else ''
+    full_prompt = (
+        f'{prefix}Scene depicting: {clean_prompt}, sharp focus, crisp fine detail, clean edges, high-detail 3D render. '
+        f'Lighting/color mood: {style}. '
+        'LOCKED RENDER STYLE: Consistent 3D stylized Arcane-style cinematic render, painterly 3D textures, dramatic rim lighting, NEVER photorealistic photo, NEVER flat 2D cartoon. Clean visual composition, '
+        'STRICTLY NO text, NO letters, NO words, NO numbers, NO charts, NO diagrams, NO watermark'
     )
     raw_img = None
-    for model, payload in [
-        ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 8}),
-        ("@cf/bytedance/stable-diffusion-xl-lightning", {"prompt": full_prompt}),
-        ("@cf/lykon/dreamshaper-8-lcm", {"prompt": full_prompt}),
+    for model, payload, retries in [
+        ('@cf/black-forest-labs/flux-1-schnell', {'prompt': full_prompt, 'steps': 8}, 4),
+        ('@cf/bytedance/stable-diffusion-xl-lightning', {'prompt': full_prompt}, 2),
     ]:
         for acc_idx, (acc, tok) in enumerate(accounts, 1):
-            try:
-                print(f"Generating image via CF#{acc_idx} ({model})...", flush=True)
-                url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
-                req = urllib.request.Request(
-                    url,
-                    data=json.dumps(payload).encode("utf-8"),
-                    headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=90) as resp:
-                    raw = resp.read()
+            for attempt in range(1, retries + 1):
                 try:
-                    img_bytes = base64.b64decode(json.loads(raw.decode("utf-8"))["result"]["image"])
-                except Exception:
-                    img_bytes = raw
-                tmp = out_path.with_suffix(".raw.png")
-                tmp.write_bytes(img_bytes)
-                cand = Image.open(tmp).convert("RGB")
-                tmp.unlink(missing_ok=True)
-                if not _is_blank_or_dark(cand):
-                    raw_img = cand
-                    break
-            except Exception as e:
-                print(f"CF#{acc_idx} ({model}) image note: {e}", flush=True)
-                continue
+                    print(f'Generating image via CF#{acc_idx} ({model}) try {attempt}/{retries}...', flush=True)
+                    url = f'https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}'
+                    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers={'Authorization': f'Bearer {tok}', 'Content-Type': 'application/json'}, method='POST')
+                    with urllib.request.urlopen(req, timeout=90) as resp:
+                        raw = resp.read()
+                    try:
+                        img_bytes = base64.b64decode(json.loads(raw.decode('utf-8'))['result']['image'])
+                    except Exception:
+                        img_bytes = raw
+                    tmp = out_path.with_suffix('.raw.png')
+                    tmp.write_bytes(img_bytes)
+                    cand = Image.open(tmp).convert('RGB')
+                    tmp.unlink(missing_ok=True)
+                    if not _is_blank_or_dark(cand):
+                        raw_img = cand
+                        break
+                    print(f'CF#{acc_idx} returned dark/blank image, retrying...', flush=True)
+                except Exception as e:
+                    print(f'CF#{acc_idx} ({model}) try {attempt}/{retries} note: {e}', flush=True)
+                time.sleep(3 * attempt)
+            if raw_img is not None:
+                break
         if raw_img is not None:
             break
     if raw_img is None:
-        try:
-            print("Generating image via Pollinations fallback...", flush=True)
-            pw, ph = (768, 1344) if size[0] < size[1] else (1344, 768)
-            qs = urllib.parse.urlencode({"width": pw, "height": ph, "model": "flux", "nologo": "true", "enhance": "true"})
-            purl = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(full_prompt)}?{qs}"
-            raw = None
-            for attempt in range(1, 4):
-                try:
-                    preq = urllib.request.Request(f"{purl}{chr(38)}seed={int(time.time()) + attempt}", headers={"User-Agent": "Mozilla/5.0"})
-                    with urllib.request.urlopen(preq, timeout=90) as resp:
-                        raw = resp.read()
-                    if raw:
-                        break
-                except Exception as pe:
-                    print(f"Pollinations retry {attempt}/3 note: {pe}", flush=True)
-                    time.sleep(6 * attempt)
-            if not raw:
-                raise RuntimeError("Pollinations returned empty response")
-            tmp = out_path.with_suffix(".raw.png")
-            tmp.write_bytes(raw)
-            cand = Image.open(tmp).convert("RGB")
-            tmp.unlink(missing_ok=True)
-            if not _is_blank_or_dark(cand):
-                raw_img = cand
-        except Exception as e:
-            print(f"Pollinations fallback note: {e}", flush=True)
-    if raw_img is None:
-        raise RuntimeError(f"IMAGE_LOCK_FAILED: no real image generated for scene: {clean_prompt[:60]}")
+        raise RuntimeError(f'IMAGE_LOCK_FAILED: Cloudflare failed after all retries for scene: {clean_prompt[:60]}')
     ImageOps.fit(raw_img, size, Image.LANCZOS).save(out_path)
     time.sleep(1.5)
     return out_path
@@ -244,7 +213,7 @@ def render_video(plan, audio_info, work_dir):
     ]
     clips, first_bg = [], None
     for i, sc in enumerate(plan.get("scenes", [])):
-        bg = gen_scene_image(sc.get("visual_prompt", "ironic human behavior observed from outside"), style, work_dir / f"bg_{i}.png", (w, h))
+        bg = gen_scene_image(sc.get("visual_prompt", "ironic human behavior observed from outside"), style, work_dir / f"bg_{i}.png", (w, h), include_character=(i == 0))
         if first_bg is None:
             first_bg = bg
         ov = make_overlay((w, h), sc.get("on_screen_text", ""), accent, work_dir / f"ov_{i}.png", comment=(plan.get("featured_comment") if i == 1 else None), pos=sub_pos, sub_style=sub_style)
