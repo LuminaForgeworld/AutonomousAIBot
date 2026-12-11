@@ -1,3 +1,4 @@
+import urllib.parse
 import net_retry
 import json, base64, textwrap, subprocess, urllib.request
 from pathlib import Path
@@ -111,7 +112,6 @@ def gen_scene_image(prompt, style, out_path, size):
             break
     if raw_img is None:
         try:
-            import urllib.parse
             print("Generating image via Pollinations fallback...", flush=True)
             pw, ph = (768, 1344) if size[0] < size[1] else (1344, 768)
             qs = urllib.parse.urlencode({"width": pw, "height": ph, "model": "flux", "nologo": "true"})
