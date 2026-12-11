@@ -53,6 +53,17 @@ def normalize_format(fmt):
 
 def get_quota_status(mind, now=None):
     now = now or datetime.now(timezone.utc)
+    try:
+        from check_live_channel import get_live_quota_summary
+        _lv = get_live_quota_summary(now=now)
+        _st, _lt, _l7, _hrs = len(_lv["shorts_today"]), len(_lv["longs_today"]), len(_lv["longs_7d"]), _lv["hours_since_last_long"]
+        _al = ["short"] if _st < MAX_SHORTS_PER_DAY else []
+        if _lt == 0 and _l7 < MAX_LONGS_PER_WEEK and _hrs >= MIN_HOURS_BETWEEN_LONGS:
+            _al = ["long"]
+        _sm = f"[LIVE YT] shorts_today={_st}/{MAX_SHORTS_PER_DAY}, longs_today={_lt}/1, longs_7d={_l7}/{MAX_LONGS_PER_WEEK}, hours_since_last_long={_hrs:.1f}h, allowed={_al}"
+        return {"shorts_today": _st, "longs_7d": _l7, "hours_since_last_long": _hrs, "allowed_formats": _al, "summary": _sm}
+    except Exception:
+        pass
     today_str = now.strftime("%Y-%m-%d")
     week_ago = now - timedelta(days=7)
     shorts_today = 0
