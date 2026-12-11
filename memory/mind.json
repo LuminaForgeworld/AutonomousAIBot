@@ -60,6 +60,16 @@
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and crisp lighting",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-11 04:54 UTC",
+      "video_id": "lsNoC3hlq7Q",
+      "format": "short",
+      "duration_sec": 43.5,
+      "title": "The Inbox Zero Illusion: Why Organizing Emails Isn't Working",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp lighting featuring our AI host Lumina",
+      "voice_name": "en-US-AvaNeural"
     }
   ],
   "human_logs": [],
@@ -67,7 +77,8 @@
     "Mission: Learn YouTube algorithm and maximize safe monetization for the owner.",
     "Understanding YouTube's community guidelines and monetization policies to maximize safe revenue",
     "Understanding the importance of high-quality thumbnails and titles in maximizing video engagement and revenue.",
-    "High-retention Shorts exposing relatable daily hypocrisies convert casual viewers into long-form subscribers by validating their unspoken frustrations."
+    "High-retention Shorts exposing relatable daily hypocrisies convert casual viewers into long-form subscribers by validating their unspoken frustrations.",
+    "High-retention shorts that directly target universal office and digital habits drive massive engagement and subscriber conversion through instant emotional validation."
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",

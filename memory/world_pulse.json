@@ -1,9 +1,21 @@
 {
-  "scanned_at_utc": "2026-12-11T01:54:53.953901+00:00",
+  "scanned_at_utc": "2026-12-11T04:50:47.582791+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "pi_agent_rust – Native AI coding agent CLI written in Rust"
+      "title": "US govt and frontier AI labs plotting to quickly kill off open-weight AI models"
+    },
+    {
+      "source": "HackerNews",
+      "title": "An Anthropic AI tried to hide its thinking in a made-up language"
+    },
+    {
+      "source": "HackerNews",
+      "title": "Pretraining Data Can Play a Large Role in Misalignment"
+    },
+    {
+      "source": "HackerNews",
+      "title": "A Show HN with 2 points and no comments got 60 cold emails"
     },
     {
       "source": "HackerNews",
@@ -14,28 +26,12 @@
       "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware"
     },
     {
-      "source": "HackerNews",
-      "title": "Multifactor (YC F25) is hiring an agent infrastructure engineer in San Francisco"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Bring back netbooks please"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Benjamin Netanyahu ousted as Gadi Eisenkot becomes prime minister of Israel"
+      "source": "GoogleNews_Tech",
+      "title": "The Game Awards: All 2026 Winners and Nominees - NPR"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "The Game Awards 2026: Full Winners List (Updating Live) - Variety"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Google Intelligent Eyewear Review: The Best Vessel For Gemini Yet - Engadget"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Gemini in Chrome can now automatically apply saved AI skills - TechCrunch"
+      "title": "Big Walk developer says ‘Free Palestine’ and calls for Xbox boycott at The Game Awards - The Verge"
     },
     {
       "source": "GoogleNews_Tech",
@@ -43,11 +39,15 @@
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "HomeView adds ChatGPT, Claude, Gemini apps with new update - 9to5Mac"
+      "title": "Gemini Notebook upgrade promises 93% fewer hallucinations - Ars Technica"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Wordle today: The answer and hints for December 10, 2026 - Mashable"
+      "title": "Google's AI-powered smart glasses go on sale through Gentle Monster, Warby Parker (GOOG:NASDAQ) - Seeking Alpha"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Sunflower’s AI email app is designed to make your inbox a calmer place - TechCrunch"
     }
   ]
 }
