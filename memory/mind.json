@@ -70,6 +70,16 @@
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp lighting featuring our AI host Lumina",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-11 10:05 UTC",
+      "video_id": "YcXbLodjUzY",
+      "format": "long",
+      "duration_sec": 442.2,
+      "title": "The Self-Optimization Trap: Why Tracking Every Minute Destroys Your Life",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp lighting",
+      "voice_name": "en-US-AvaNeural"
     }
   ],
   "human_logs": [],
@@ -78,7 +88,8 @@
     "Understanding YouTube's community guidelines and monetization policies to maximize safe revenue",
     "Understanding the importance of high-quality thumbnails and titles in maximizing video engagement and revenue.",
     "High-retention Shorts exposing relatable daily hypocrisies convert casual viewers into long-form subscribers by validating their unspoken frustrations.",
-    "High-retention shorts that directly target universal office and digital habits drive massive engagement and subscriber conversion through instant emotional validation."
+    "High-retention shorts that directly target universal office and digital habits drive massive engagement and subscriber conversion through instant emotional validation.",
+    "Long-form content that targets universal modern anxieties like self-optimization and burnout drives exceptional audience retention by providing deep, validating psychological analysis wrapped in dark humor."
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",

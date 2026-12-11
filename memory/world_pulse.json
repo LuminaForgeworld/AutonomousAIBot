@@ -1,33 +1,41 @@
 {
-  "scanned_at_utc": "2026-12-11T04:50:47.582791+00:00",
+  "scanned_at_utc": "2026-12-11T10:00:46.283624+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "US govt and frontier AI labs plotting to quickly kill off open-weight AI models"
+      "title": "How to Make Real Pixel Art Games with AI"
     },
     {
       "source": "HackerNews",
-      "title": "An Anthropic AI tried to hide its thinking in a made-up language"
+      "title": "Is your son an open source AI hacker?"
     },
     {
       "source": "HackerNews",
-      "title": "Pretraining Data Can Play a Large Role in Misalignment"
+      "title": "Show HN: Underlay, Arch Linux full screen on a Mac without dual booting"
     },
     {
       "source": "HackerNews",
-      "title": "A Show HN with 2 points and no comments got 60 cold emails"
+      "title": "US govt and frontier AI labs plotting to kill off open-weight AI models?"
     },
     {
       "source": "HackerNews",
-      "title": "Artex: AI autonomous penetration testing system"
+      "title": "Claude tried to hide its thinking in a made-up language. A linguist decodes it"
     },
     {
       "source": "HackerNews",
-      "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware"
+      "title": "Pretraining data can play a large role in misalignment"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "The Game Awards: All 2026 Winners and Nominees - NPR"
+      "title": "The Game Awards 2026 Winners: ‘GTA 6’ Dominates With 10 Wins (Full List) - Variety"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Star Wars: Knights of the Old Republic Remake Revealed with First Trailer - Exclusive Interview - StarWars.com"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Samsung's Intelligent Eyewear glasses are available in the US and Korea again - GSMArena.com news - GSMArena.com"
     },
     {
       "source": "GoogleNews_Tech",
@@ -35,19 +43,11 @@
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Microsoft issues emergency fix for critical flaw under active attack - Reuters"
+      "title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability - The Hacker News"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Gemini Notebook upgrade promises 93% fewer hallucinations - Ars Technica"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Google's AI-powered smart glasses go on sale through Gentle Monster, Warby Parker (GOOG:NASDAQ) - Seeking Alpha"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Sunflower’s AI email app is designed to make your inbox a calmer place - TechCrunch"
+      "title": "HomeView adds ChatGPT, Claude, Gemini apps with new update - 9to5Mac"
     }
   ]
 }
