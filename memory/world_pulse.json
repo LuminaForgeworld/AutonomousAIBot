@@ -1,29 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-10T14:01:24.892670+00:00",
+  "scanned_at_utc": "2026-12-11T01:54:53.953901+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "Qwen-SVG"
+      "title": "pi_agent_rust – Native AI coding agent CLI written in Rust"
     },
     {
       "source": "HackerNews",
-      "title": "Programming Vehicles in Games"
+      "title": "Artex: AI autonomous penetration testing system"
     },
     {
       "source": "HackerNews",
-      "title": "Unpatched Critical Vulnerabilities in Orjson"
+      "title": "Breaking HDCP 2.x – Part 1: Keys in the Firmware"
     },
     {
       "source": "HackerNews",
-      "title": "GitHub Sponsors took a $1k fee on a $1k donation"
+      "title": "Multifactor (YC F25) is hiring an agent infrastructure engineer in San Francisco"
     },
     {
       "source": "HackerNews",
-      "title": "Danish nonprofit Facebook alternative passed its two-year user goal in two days"
+      "title": "Bring back netbooks please"
     },
     {
       "source": "HackerNews",
-      "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium"
+      "title": "Benjamin Netanyahu ousted as Gadi Eisenkot becomes prime minister of Israel"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "The Game Awards 2026: Full Winners List (Updating Live) - Variety"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Google Intelligent Eyewear Review: The Best Vessel For Gemini Yet - Engadget"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Gemini in Chrome can now automatically apply saved AI skills - TechCrunch"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Microsoft issues emergency fix for critical flaw under active attack - Reuters"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "HomeView adds ChatGPT, Claude, Gemini apps with new update - 9to5Mac"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Wordle today: The answer and hints for December 10, 2026 - Mashable"
     }
   ]
 }
