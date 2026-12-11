@@ -67,7 +67,9 @@ def gen_scene_image(prompt, style, out_path, size, include_character=True):
         except Exception:
             anchor = ''
     clean_prompt = str(prompt or '').strip()
-    prefix = f'{anchor}. ' if anchor else ''
+    for bad in ('smirking','smirk','smiling','smile','grinning','grin','lips','mouth'): clean_prompt = clean_prompt.replace(bad, '').replace(bad.capitalize(), '')
+    if not include_character: clean_prompt = clean_prompt.replace('Lumina', 'a human').replace('lumina', 'a human')
+    prefix = f'{anchor}, smooth featureless obsidian black metallic faceplate with NO mouth and NO lips. ' if anchor else ''
     full_prompt = (
         f'{prefix}Scene depicting: {clean_prompt}, sharp focus, crisp fine detail, clean edges, high-detail 3D render. '
         f'Lighting/color mood: {style}. '
@@ -143,7 +145,7 @@ def make_overlay(size, text, accent_rgb, out_path, comment=None, pos="bottom", s
     clean = str(text or "").strip()
     if clean:
         f_sub = load_font(54 if is_vert else 48)
-        wrapped = textwrap.fill(clean.upper(), width=16 if is_vert else 32)
+        clean = "".join(c for c in clean if ord(c) < 128).strip(); wrapped = textwrap.fill(clean.upper(), width=16 if is_vert else 32)
         bbox = dr.multiline_textbbox((0, 0), wrapped, font=f_sub, align="center", spacing=8)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
         if tw + 80 > w:
