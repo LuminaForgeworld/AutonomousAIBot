@@ -78,7 +78,8 @@ def gen_scene_image(prompt, style, out_path, size):
     raw_img = None
     for model, payload in [
         ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}),
-        ("@cf/stabilityai/stable-diffusion-xl-base-1.0", {"prompt": full_prompt}),
+        ("@cf/bytedance/stable-diffusion-xl-lightning", {"prompt": full_prompt}),
+        ("@cf/lykon/dreamshaper-8-lcm", {"prompt": full_prompt}),
     ]:
         for acc_idx, (acc, tok) in enumerate(accounts, 1):
             try:
@@ -108,6 +109,24 @@ def gen_scene_image(prompt, style, out_path, size):
                 continue
         if raw_img is not None:
             break
+    if raw_img is None:
+        try:
+            import urllib.parse
+            print("Generating image via Pollinations fallback...", flush=True)
+            pw, ph = (768, 1344) if size[0] < size[1] else (1344, 768)
+            qs = urllib.parse.urlencode({"width": pw, "height": ph, "model": "flux", "nologo": "true"})
+            purl = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(full_prompt)}?{qs}"
+            preq = urllib.request.Request(purl, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(preq, timeout=90) as resp:
+                raw = resp.read()
+            tmp = out_path.with_suffix(".raw.png")
+            tmp.write_bytes(raw)
+            cand = Image.open(tmp).convert("RGB")
+            tmp.unlink(missing_ok=True)
+            if not _is_blank_or_dark(cand):
+                raw_img = cand
+        except Exception as e:
+            print(f"Pollinations fallback note: {e}", flush=True)
     if raw_img is None:
         raw_img = _fallback_scene_image(clean_prompt, style, size)
     ImageOps.fit(raw_img, size, Image.LANCZOS).save(out_path)
