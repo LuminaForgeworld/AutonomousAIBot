@@ -1,0 +1,42 @@
+name: Publish Tested Video
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of test (leave empty for latest test video)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -q -r requirements.txt
+      - name: Download Test Artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          RUN_ID="$INPUT_RUN_ID"
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=lumina-test-video" --jq '.artifacts | map(select(.expired == false)) | .[0].workflow_run.id')
+          fi
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
+            echo "No valid lumina-test-video artifact found!"
+            exit 1
+          fi
+          echo "Downloading artifact from Run ID: $RUN_ID"
+          gh run download "$RUN_ID" -n lumina-test-video -D downloaded_artifact
+          ls -la downloaded_artifact
+      - name: Upload to YouTube
+        env:
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          PYTHONUNBUFFERED: "1"
+        run: python publish_tested.py downloaded_artifact
