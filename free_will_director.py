@@ -78,7 +78,7 @@ def get_quota_status(mind, now=None):
     if shorts_today < MAX_SHORTS_PER_DAY:
         allowed.append("short")
     if longs_7d < MAX_LONGS_PER_WEEK and hours_since_long >= MIN_HOURS_BETWEEN_LONGS:
-        allowed.append("long")
+        allowed = ["long"]
 
     summary = (
         f"shorts_today={shorts_today}/{MAX_SHORTS_PER_DAY}, "
