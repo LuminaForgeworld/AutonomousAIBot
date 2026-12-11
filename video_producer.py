@@ -71,14 +71,14 @@ def gen_scene_image(prompt, style, out_path, size):
         except Exception:
             anchor = ""
     clean_prompt = str(prompt or "").strip()
-    full_prompt = (
+    prompt = f"{prompt}, sharp focus, crisp fine detail, clean edges, high-detail 3D render"; full_prompt = (
         f"{anchor}. Scene depicting: {clean_prompt}. Lighting/color mood: {style}. "
         "LOCKED RENDER STYLE: Consistent 3D stylized Arcane-style cinematic render, painterly 3D textures, dramatic rim lighting, NEVER photorealistic photo, NEVER flat 2D cartoon. Cinematic lighting, expressive human body language or ironic situation, clean visual composition, "
         "STRICTLY NO text, NO letters, NO words, NO numbers, NO charts, NO diagrams, NO watermark"
     )
     raw_img = None
     for model, payload in [
-        ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 4}),
+        ("@cf/black-forest-labs/flux-1-schnell", {"prompt": full_prompt, "steps": 8}),
         ("@cf/bytedance/stable-diffusion-xl-lightning", {"prompt": full_prompt}),
         ("@cf/lykon/dreamshaper-8-lcm", {"prompt": full_prompt}),
     ]:
@@ -114,7 +114,7 @@ def gen_scene_image(prompt, style, out_path, size):
         try:
             print("Generating image via Pollinations fallback...", flush=True)
             pw, ph = (768, 1344) if size[0] < size[1] else (1344, 768)
-            qs = urllib.parse.urlencode({"width": pw, "height": ph, "model": "flux", "nologo": "true"})
+            qs = urllib.parse.urlencode({"width": pw, "height": ph, "model": "flux", "nologo": "true", "enhance": "true"})
             purl = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(full_prompt)}?{qs}"
             raw = None
             for attempt in range(1, 4):
