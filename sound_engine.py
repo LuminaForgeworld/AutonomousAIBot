@@ -58,7 +58,7 @@ def build_master_audio(scenes, work_dir, plan=None):
     work_dir.mkdir(parents=True, exist_ok=True)
     plan = plan or {}
     voice = resolve_voice(plan)
-    rate = norm_rate(plan.get("voice_rate", "+4%"))
+    rate = norm_rate(plan.get("voice_rate", "+0%"))
     pitch = norm_pitch(plan.get("voice_pitch", "+0Hz"))
     mp3_files = asyncio.run(_synth_all(scenes, voice, rate, pitch, work_dir))
     durations = [get_duration(f) for f in mp3_files]

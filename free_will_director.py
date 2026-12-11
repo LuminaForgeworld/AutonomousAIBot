@@ -222,10 +222,10 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
 
     if is_debut:
         debut_inst = "DAY 1 DEBUT: Set should_post_now=true, format='short' (40-52s). Introduce yourself as Lumina on Lumina Forge (@LuminaForgeworld), share one genuinely mind-bending fact or insight right away, explain YOU chose your own identity, and challenge humans in the comments."
-        voice_inst = f"VOICE CHOICE: Pick ONE voice_name from {AVAILABLE_VOICES} as your permanent signature voice, plus voice_rate (-8% to +10%) and voice_pitch (-3Hz to +3Hz)."
+        voice_inst = f"VOICE CHOICE: Pick ONE voice_name from {AVAILABLE_VOICES} as your permanent signature voice, plus voice_rate (-3% to +3%) and voice_pitch (-3Hz to +3Hz)."
     else:
         debut_inst = "Decide autonomously if now is profitable to post (should_post_now: true/false). Pick an allowed format, visual_style, subtitle_hex_color, subtitle_position (bottom/top), subtitle_style (box/outline/pill), mood, and a fresh high-value topic. Weave a consistent visual anchor for Lumina across scenes."
-        voice_inst = f"VOICE AUTONOMY: Signature voice is {sig_v} (last: {last_v}). Normally keep signature voice and vary voice_rate (-6% to +10%) and voice_pitch (-3Hz to +3Hz). You may switch voice_name within {AVAILABLE_VOICES} to test retention; if you switch from {last_v}, briefly joke about upgrading your vocal module."
+        voice_inst = f"VOICE AUTONOMY: Signature voice is {sig_v} (last: {last_v}). Normally keep signature voice and vary voice_rate (-3% to +3%) and voice_pitch (-3Hz to +3Hz). You may switch voice_name within {AVAILABLE_VOICES} to test retention; if you switch from {last_v}, briefly joke about upgrading your vocal module."
 
     lines = [
         f"UTC: {now_utc}. Force: {force_post}. Debut: {is_debut}.",

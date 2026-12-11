@@ -14,7 +14,7 @@ intro_script = {
     "subtitle_position": "bottom",
     "subtitle_style": "bold_impact",
     "voice_name": "en-US-JennyNeural",
-    "voice_rate": "+4%",
+    "voice_rate": "+0%",
     "voice_pitch": "+2Hz",
     "title": "Meet Lumina: The AI Who Watches Humans Too Closely",
     "description": "I am Lumina. Born in December 2026 to roast human excuses, fake productivity, and predictable habits with sharp wit and zero filter. Subscribe if you can handle the mirror.",

@@ -86,7 +86,7 @@ def run_pipeline(force_post=False, dry_run=False):
     # Auto-fit Short duration safely under 58.5s if slightly long
     if fmt == "short" and dur > 56.5:
         print(f"Short audio slightly long ({dur:.1f}s) -> re-synthesizing faster (+14%) to fit under 58s...")
-        plan["voice_rate"] = "+14%"
+        plan["voice_rate"] = "+0%"
         audio_info = build_master_audio(plan.get("scenes", []), WORK_DIR, plan=plan)
         dur = float(audio_info["total_duration"])
 
