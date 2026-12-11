@@ -72,8 +72,8 @@ def gen_scene_image(prompt, style, out_path, size):
             anchor = ""
     clean_prompt = str(prompt or "").strip()
     full_prompt = (
-        f"{anchor}. Scene depicting: {clean_prompt}. Visual mood/style: {style}. "
-        "Cinematic lighting, expressive human body language or ironic situation, clean visual composition, "
+        f"{anchor}. Scene depicting: {clean_prompt}. Lighting/color mood: {style}. "
+        "LOCKED RENDER STYLE: Consistent 3D stylized Arcane-style cinematic render, painterly 3D textures, dramatic rim lighting, NEVER photorealistic photo, NEVER flat 2D cartoon. Cinematic lighting, expressive human body language or ironic situation, clean visual composition, "
         "STRICTLY NO text, NO letters, NO words, NO numbers, NO charts, NO diagrams, NO watermark"
     )
     raw_img = None
