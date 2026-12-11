@@ -116,9 +116,19 @@ def gen_scene_image(prompt, style, out_path, size):
             pw, ph = (768, 1344) if size[0] < size[1] else (1344, 768)
             qs = urllib.parse.urlencode({"width": pw, "height": ph, "model": "flux", "nologo": "true"})
             purl = f"https://image.pollinations.ai/prompt/{urllib.parse.quote(full_prompt)}?{qs}"
-            preq = urllib.request.Request(purl, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(preq, timeout=90) as resp:
-                raw = resp.read()
+            raw = None
+            for attempt in range(1, 4):
+                try:
+                    preq = urllib.request.Request(f"{purl}{chr(38)}seed={int(time.time()) + attempt}", headers={"User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(preq, timeout=90) as resp:
+                        raw = resp.read()
+                    if raw:
+                        break
+                except Exception as pe:
+                    print(f"Pollinations retry {attempt}/3 note: {pe}", flush=True)
+                    time.sleep(6 * attempt)
+            if not raw:
+                raise RuntimeError("Pollinations returned empty response")
             tmp = out_path.with_suffix(".raw.png")
             tmp.write_bytes(raw)
             cand = Image.open(tmp).convert("RGB")
@@ -128,7 +138,7 @@ def gen_scene_image(prompt, style, out_path, size):
         except Exception as e:
             print(f"Pollinations fallback note: {e}", flush=True)
     if raw_img is None:
-        raw_img = _fallback_scene_image(clean_prompt, style, size)
+        raise RuntimeError(f"IMAGE_LOCK_FAILED: no real image generated for scene: {clean_prompt[:60]}")
     ImageOps.fit(raw_img, size, Image.LANCZOS).save(out_path)
     time.sleep(1.5)
     return out_path
