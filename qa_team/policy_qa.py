@@ -1,8 +1,9 @@
-import json
+import json, re
 from free_will_director import ask_llm_json, load_env, normalize_format
 
 HARD_BANNED = ["kill yourself", "commit suicide", "terrorist attack", "heil hitler", "child abuse"]
 
+AD_UNFRIENDLY_RE = re.compile(r"\b(porn\w*|masturbat\w*|orgasm\w*|fetish\w*|fuck\w*|shit\w*|bullshit|bitch\w*|asshole\w*|bastard\w*|cunt\w*|whore\w*|slut\w*|cocaine|heroin|methamphetamine|rape|raping)\b", re.I)
 SHORT_MIN_SCENES, SHORT_MAX_SCENES = 4, 7
 SHORT_MIN_WORDS, SHORT_MAX_WORDS = 78, 142
 LONG_MIN_SCENES, LONG_MAX_SCENES = 9, 15
@@ -98,6 +99,10 @@ def check_script_policy(plan, recent_titles=None, allowed_formats=None):
     for bad in HARD_BANNED:
         if bad in full_text:
             return {"approved": False, "reason": f"Hard banned phrase: {bad}", "fix_suggestion": "Remove unsafe phrasing completely."}
+    screen_text = " ".join(str(s.get("on_screen_text", "")).strip() for s in scenes if isinstance(s, dict))
+    ad_hit = AD_UNFRIENDLY_RE.search(full_text + " " + screen_text)
+    if ad_hit:
+        return {"approved": False, "reason": f"Ad-unfriendly word detected: {ad_hit.group(0)}", "fix_suggestion": "Replace profanity or sexually suggestive metaphors with sharp, 100% advertiser-friendly phrasing in both narration and on_screen_text."}
 
     try:
         creds = load_env()

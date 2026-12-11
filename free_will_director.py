@@ -245,6 +245,7 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
         f"Last 10 videos (NO REPEAT): {rec}",
         f"Viewer comments: {hlog}",
         f"World trends (inspiration only, free choice allowed): {tr}",
+        "AD-FRIENDLY LANGUAGE (MANDATORY): Keep Lumina sharp and sarcastic, but 100% advertiser-friendly for YouTube monetization. NEVER use profanity or sexually suggestive idioms/metaphors (such as porn, masturbation, fetish, etc.) in title, narration, or on_screen_text.",
         "MISSION: Maximize watch-time, comments, and English high-RPM monetization while strictly obeying YouTube policies (NO hate speech, sensitive politics/religion attacks, misinformation, or harassment).",
         format_rules,
         value_rules,
