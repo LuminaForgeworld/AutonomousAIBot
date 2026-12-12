@@ -1,7 +1,7 @@
 name: Lumina Comment Banter
 on:
   schedule:
-    - cron: "43 */2 * * *"
+    - cron: '40 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
