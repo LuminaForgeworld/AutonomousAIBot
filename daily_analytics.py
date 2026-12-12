@@ -75,7 +75,7 @@ def get_youtube_stats():
 
 
 def generate_strategy(stats: dict) -> str:
-    prompt = 'You are the senior YouTube strategist for Lumina. Based on these stats, write a concise report in English with 3 key points (performance, next topic, CTR tip): ' + json.dumps(stats, ensure_ascii=False)
+    prompt = 'You are the senior YouTube strategist for Lumina. Based on these stats, write a concise, complete report STRICTLY IN PERSIAN (Farsi) with 3 key points (عملکرد فعلی، پیشنهاد موضوع بعدی، نکته افزایش CTR): ' + json.dumps(stats, ensure_ascii=False)
     return ask_ai(prompt, json_mode=False)
 
 
@@ -89,7 +89,7 @@ def main():
     }
     REPORT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Saved daily analytics to", REPORT_PATH)
-    send_telegram(f"📊 Daily Analytics Report (Lumina):\n\n{strategy}")
+    send_telegram(f"📊 گزارش روزانه لومینا (انگلیسی):\n\n{strategy}")
 
 
 if __name__ == "__main__":

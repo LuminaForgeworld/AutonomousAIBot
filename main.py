@@ -118,7 +118,7 @@ def run_pipeline(force_post=False, dry_run=False):
     link = f"https://youtu.be/{vid}"
     print("PUBLISHED LIVE:", link)
     tit = plan.get("title", "")
-    notify_telegram(f"Lumina Forge ({fmt}, {round(dur)}s): {tit} - {link}")
+    notify_telegram(f"🎬 ویدیوی جدید لومینا (انگلیسی) منتشر شد ({fmt} | {round(dur)} ثانیه):\n{tit}\n🔗 {link}")
     return vid
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ def main():
     }
     KNOWLEDGE_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Updated QA knowledge at", KNOWLEDGE_PATH)
-    send_telegram("🛡️ Lumina QA policy and knowledge updated successfully.")
+    send_telegram("🛡️ دانش و قوانین پالیسی تیم QA لومینا (انگلیسی) با موفقیت آپدیت شد.")
 
 
 if __name__ == "__main__":

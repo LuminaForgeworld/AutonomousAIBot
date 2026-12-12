@@ -47,7 +47,7 @@ def ask_ai(prompt: str, json_mode: bool = False) -> str:
                 r = requests.post(
                     url,
                     headers=headers,
-                    json={"messages": [{"role": "user", "content": prompt}]},
+                    json={"messages": [{"role": "user", "content": prompt}], "max_tokens": 1024},
                     timeout=60,
                 )
                 if r.status_code == 200:
