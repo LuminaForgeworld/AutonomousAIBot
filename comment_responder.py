@@ -29,6 +29,11 @@ def respond_to_comments(max_replies=5):
             reply_text = str(res.get("reply", "")).strip()[:240]
             if not reply_text:
                 continue
+            _me = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+            _reps = yt.comments().list(part="snippet", parentId=c["parent_id"], maxResults=50).execute().get("items", [])
+            if any(r["snippet"].get("authorChannelId", {}).get("value") == _me for r in _reps):
+                c["replied"] = True
+                continue
             yt.comments().insert(part="snippet", body={"snippet": {"parentId": c["parent_id"], "textOriginal": reply_text}}).execute()
             c["replied"] = True
             c["lumina_reply"] = reply_text
