@@ -1,0 +1,39 @@
+name: Weekly QA Knowledge Updater (Lumina)
+
+on:
+  schedule:
+    - cron: "0 5 * * 0" # هر یکشنبه ساعت ۸:۳۰ صبح به وقت ایران
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run QA Knowledge Updater
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python qa_knowledge_updater.py
+
+      - name: Commit updated QA knowledge
+        run: |
+          git config user.name "AutonomousAIBot"
+          git config user.email "lumina@users.noreply.github.com"
+          git add qa_team/qa_knowledge.json
+          git diff --staged --quiet || git commit -m "chore: weekly QA knowledge update"
+          git push
