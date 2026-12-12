@@ -263,7 +263,15 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
         "Return ONLY JSON with keys: should_post_now, decision_rationale, format ('short' or 'long'), target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position ('bottom' or 'top'), subtitle_style, voice_name, voice_rate, voice_pitch, title, description, hashtags (6-8 niche SEO hashtags), tags (15-20 high-intent YouTube search tags), featured_comment (object with author/text or null), new_revenue_learning, scenes (list of objects with narration, visual_prompt, on_screen_text, sfx_cue)."
     )
 
-    plan = ask_llm_json(chr(10).join(lines), creds)
+    from qa_team.anti_repetition_qa import inspect_repetition
+    plan = None
+    for _att in range(3):
+        plan = ask_llm_json(chr(10).join(lines), creds)
+        _hk = " ".join(str(s.get("narration","")) for s in (plan.get("scenes") or [])[:2])
+        _ok, _msg = inspect_repetition(plan.get("title",""), _hk)
+        if _ok:
+            break
+        lines.append(f"ANTI-REPETITION REJECTED ({_att+1}): {_msg}. Pick a COMPLETELY DIFFERENT topic and title.")
     plan["format"] = normalize_format(plan.get("format", allowed_formats[0] if allowed_formats else "short"))
     if str(plan.get("subtitle_position", "bottom")).lower().strip() not in ("top", "bottom"):
         plan["subtitle_position"] = "bottom"
@@ -299,6 +307,12 @@ def record_video_memory(plan, video_id="", duration_sec=0.0):
     try:
         bdt = datetime.fromisoformat(mind.get("birth_timestamp_utc", "")[:10]).replace(tzinfo=timezone.utc)
         mind["age_days"] = max(0, (datetime.now(timezone.utc) - bdt).days)
+    except Exception:
+        pass
+    try:
+        from qa_team.anti_repetition_qa import record_entry
+        _hk = " ".join(str(s.get("narration","")) for s in (plan.get("scenes") or [])[:2])
+        record_entry(plan.get("title",""), _hk)
     except Exception:
         pass
     MIND_FILE.write_text(json.dumps(mind, ensure_ascii=False, indent=2), encoding="utf-8")
