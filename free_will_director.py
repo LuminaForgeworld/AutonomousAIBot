@@ -259,7 +259,8 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
     lines.append(f"FIX REJECTED QA (MANDATORY): {qa_feedback}")
     lines.append(
         "GROWTH & HONESTY RULES: Never pretend to be human or clone a real person voice or likeness. "
-        "Return ONLY JSON with keys: should_post_now, decision_rationale, format ('short' or 'long'), target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position ('bottom' or 'top'), subtitle_style, voice_name, voice_rate, voice_pitch, title, description, tags (8 strings), featured_comment (object with author/text or null), new_revenue_learning, scenes (list of objects with narration, visual_prompt, on_screen_text, sfx_cue)."
+        "YOUTUBE SEO AND HASHTAG RULE (MANDATORY): Craft a high-CTR SEO title (max 70 chars) with primary search keywords. Write a rich 3-part SEO description: (1) 2-line keyword-rich hook summarizing the psychological/behavioral topic, (2) engaging value summary + question for comments + subscribe CTA, (3) AI Disclosure line. Provide 6-8 specialized niche hashtags (e.g. #Psychology #HumanBehavior #SelfImprovement #Mindset #Lumina) in hashtags, and 15-20 high-search-volume YouTube tags in tags.",
+        "Return ONLY JSON with keys: should_post_now, decision_rationale, format ('short' or 'long'), target_duration_sec, mood, visual_style, subtitle_hex_color, subtitle_position ('bottom' or 'top'), subtitle_style, voice_name, voice_rate, voice_pitch, title, description, hashtags (6-8 niche SEO hashtags), tags (15-20 high-intent YouTube search tags), featured_comment (object with author/text or null), new_revenue_learning, scenes (list of objects with narration, visual_prompt, on_screen_text, sfx_cue)."
     )
 
     plan = ask_llm_json(chr(10).join(lines), creds)

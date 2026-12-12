@@ -28,22 +28,21 @@ def upload_video(video_path, thumbnail_path, plan, privacy="public"):
     is_short = "short" in str(plan.get("format", "short")).lower()
     title = str(plan.get("title", "Lumina Forge"))[:98]
     desc = str(plan.get("description", "")).strip()
-    if "#" not in desc:
-        raw_htags = []
-        for t in (plan.get("tags") or []):
-            clean_t = "".join(ch for ch in str(t).title() if ch.isalnum())
-            if clean_t and f"#{clean_t}" not in raw_htags:
-                raw_htags.append(f"#{clean_t}")
-        for base_t in ("#LuminaForge", "#HumanBehavior", "#Psychology", "#SelfAwareness"):
-            if base_t not in raw_htags:
-                raw_htags.append(base_t)
-        if "short" in str(plan.get("format", "")).lower() and "#Shorts" not in raw_htags:
-            raw_htags.insert(0, "#Shorts")
-        desc = (desc + "\n\n" + " ".join(raw_htags[:6])).strip()
+    raw_htags = []
+    for h in (plan.get("hashtags") or []) + (plan.get("tags") or []):
+        clean_h = "".join(ch for ch in str(h).strip().replace(" ", "_") if ch.isalnum() or ch == "_").strip("_")
+        if clean_h and f"#{clean_h}".lower() not in [x.lower() for x in raw_htags]:
+            raw_htags.append(f"#{clean_h}")
+    for base_t in ("#Lumina", "#Psychology", "#HumanBehavior", "#SelfImprovement", "#Mindset"):
+        if base_t.lower() not in [x.lower() for x in raw_htags]:
+            raw_htags.append(base_t)
+    if is_short and "#shorts" not in [x.lower() for x in raw_htags]:
+        raw_htags.insert(0, "#Shorts")
+    missing_htags = [h for h in raw_htags[:8] if h.lower() not in desc.lower()]
+    if missing_htags:
+        desc = (desc + "\n\n" + " ".join(missing_htags)).strip()
     if "AI Disclosure:" not in desc:
         desc = (desc + "\n\nAI Disclosure: This channel and its content are created with AI assistance.").strip()
-    if is_short and "#shorts" not in desc.lower():
-        desc = (desc + chr(10)*2 + "#Shorts #LuminaForge #AI").strip()
     tags = [str(t)[:30] for t in (plan.get("tags") or ["LuminaForge", "HumanBehavior", "Psychology"])][:25]
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": {
             "containsSyntheticMedia": True,"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
