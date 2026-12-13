@@ -1,53 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-12T01:52:11.819211+00:00",
+  "scanned_at_utc": "2026-12-13T06:10:20.818961+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "Biology · Left to Solve"
+      "title": "Memory safe C and C++, checked at compile time"
     },
     {
       "source": "HackerNews",
-      "title": "Pesto – free, open-source desktop client for Kubernetes"
+      "title": "OriDomi – fold the DOM like paper"
     },
     {
       "source": "HackerNews",
-      "title": "Cosmopolitan v5.0"
+      "title": "SciFi Book Awards Browser"
     },
     {
       "source": "HackerNews",
-      "title": "PostHog got attacked and what we're doing about it"
+      "title": "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection"
     },
     {
       "source": "HackerNews",
-      "title": "Detecting unreported random number generation in scientific papers"
+      "title": "SSH-only operating system for the Macintosh SE"
     },
     {
       "source": "HackerNews",
-      "title": "Portable Markdown – A PDF Alternative"
+      "title": "Unblockable Communication with Gravity [pdf]"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "iPhone Air 3 Reportedly Missing From Apple's 2028 Roadmap - MacRumors"
+      "title": "Researchers derailed AI cyberattacks with video games - The Verge"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "The AirPods Custom EQ Is Simple. Apple Says That's Exactly What Users Wanted - Engadget"
+      "title": "Wordle today: The answer and hints for December 12, 2026 - Mashable"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Google says you need these updates to use Android Auto redesign, no widgets yet - 9to5Google"
+      "title": "How to know if your Galaxy will get One UI 9.5, and why 2023 devices like the S23 are out of luck - SamMobile"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "The Game Awards 2026 big announcements: 'The Witcher IV' date, new 'BioShock,' and remakes galore - Mashable"
+      "title": "The Game Awards 2026 recap — everything announced, including BioShock 4, Lord of the Rings, KOTOR Remake and more - Tom's Guide"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "House House Co-Founder Says To Cancel Game Pass Subscription, Boycott Xbox During Big Walk Acceptance Speech - Game Informer"
+      "title": "First mixed GTA 6 review sends Metacritic score further behind Ocarina of Time - Notebookcheck"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS - The Register"
+      "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access - The Hacker News"
     }
   ]
 }
