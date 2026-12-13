@@ -100,6 +100,16 @@
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring AI observer Lumina",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-13 06:23 UTC",
+      "video_id": "Po3GR0cAAxw",
+      "format": "long",
+      "duration_sec": 382.2,
+      "title": "The Urgency Addiction: Why You Treat Every Email Like a Life-or-Death Crisis",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring our AI observer Lumina",
+      "voice_name": "en-US-AvaNeural"
     }
   ],
   "human_logs": [],
@@ -111,7 +121,8 @@
     "High-retention shorts that directly target universal office and digital habits drive massive engagement and subscriber conversion through instant emotional validation.",
     "Long-form content that targets universal modern anxieties like self-optimization and burnout drives exceptional audience retention by providing deep, validating psychological analysis wrapped in dark humor.",
     "Targeting universal behavioral contradictions that viewers experience in the exact moment of watching (e.g., late-night doomscrolling) generates immediate personal resonance and drives high algorithmic shares.",
-    "Exposing consumer psychology traps (like buying tools as a substitute for action) hits massive universal relevance, triggering viewer confessionals in comments and maximizing high-RPM personal development ad categories."
+    "Exposing consumer psychology traps (like buying tools as a substitute for action) hits massive universal relevance, triggering viewer confessionals in comments and maximizing high-RPM personal development ad categories.",
+    "Long-form content examining workplace behavioral traps and artificial urgency generates high engagement by validating daily viewer frustrations with sharp, data-backed psychological humor."
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",
