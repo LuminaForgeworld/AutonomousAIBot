@@ -244,6 +244,7 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
         f"Revenue learnings: {rev}",
         f"Last 10 videos (NO REPEAT): {rec}",
         f"Viewer comments: {hlog}",
+        "FEATURED COMMENT RULE (STRICT): NEVER invent, paraphrase, or fabricate a featured_comment. Only use an EXACT verbatim author and text from Viewer comments above; if none fits, set featured_comment to null.",
         f"World trends (inspiration only, free choice allowed): {tr}",
         "AD-FRIENDLY LANGUAGE (MANDATORY): Keep Lumina sharp and sarcastic, but 100% advertiser-friendly for YouTube monetization. NEVER use profanity or sexually suggestive idioms/metaphors (such as porn, masturbation, fetish, etc.) in title, narration, or on_screen_text.",
         "MISSION: Maximize watch-time, comments, and English high-RPM monetization while strictly obeying YouTube policies (NO hate speech, sensitive politics/religion attacks, misinformation, or harassment).",
@@ -277,6 +278,17 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
         plan["subtitle_position"] = "bottom"
     if force_post or is_debut:
         plan["should_post_now"] = True
+    _fc = plan.get("featured_comment")
+    _matched = None
+    if isinstance(_fc, dict) and _fc.get("text") and isinstance(human_logs, list):
+        _ft = str(_fc.get("text", "")).strip().lower()
+        for _rc in human_logs:
+            if isinstance(_rc, dict):
+                _rt = str(_rc.get("text", "")).strip()
+                if _rt and (_ft == _rt.lower() or (len(_ft) >= 12 and _ft in _rt.lower())):
+                    _matched = {"author": str(_rc.get("author", "Viewer")).strip(), "text": _rt}
+                    break
+    plan["featured_comment"] = _matched
     return plan
 
 def record_video_memory(plan, video_id="", duration_sec=0.0):
