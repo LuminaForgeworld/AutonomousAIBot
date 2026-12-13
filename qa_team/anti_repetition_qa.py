@@ -58,10 +58,20 @@ def _load_all_titles():
         BASE_DIR / 'topics_db.json',
         BASE_DIR / 'memory' / 'mind.json',
     ]
+    import subprocess
     for fp in extra_files:
         if fp.exists():
             try:
-                titles.extend(_extract_titles(json.loads(fp.read_text(encoding='utf-8'))))
+                rel = fp.relative_to(base_dir).as_posix() if False else fp.relative_to(BASE_DIR).as_posix()
+                res = subprocess.run(['git', '-C', str(BASE_DIR), 'show', f'HEAD:{rel}'], capture_output=True, text=True, encoding='utf-8')
+                raw = res.stdout if res.returncode == 0 else ''
+                if raw.strip():
+                    titles.extend(_extract_titles(json.loads(raw)))
+            except FileNotFoundError:
+                try:
+                    titles.extend(_extract_titles(json.loads(fp.read_text(encoding='utf-8'))))
+                except Exception:
+                    pass
             except Exception:
                 pass
     seen, unique = set(), []
