@@ -21,7 +21,7 @@ from youtube_uploader import upload_video
 BASE_DIR = Path(__file__).resolve().parent
 WORK_DIR = BASE_DIR / "output" / "current_run"
 
-SHORT_MIN_SEC, SHORT_MAX_SEC = 24.0, 58.5
+SHORT_MIN_SEC, SHORT_MAX_SEC = 24.0, 175.0
 LONG_MIN_SEC, LONG_MAX_SEC = 210.0, 510.0
 
 def notify_telegram(msg):
@@ -83,7 +83,7 @@ def run_pipeline(force_post=False, dry_run=False):
     audio_info = build_master_audio(plan.get("scenes", []), WORK_DIR, plan=plan)
     dur = float(audio_info["total_duration"])
 
-    # Auto-fit Short duration safely under 58.5s if slightly long
+    # Auto-fit Short duration safely under 175s if slightly long
     if fmt == "short" and dur > 56.5:
         print(f"Short audio slightly long ({dur:.1f}s) -> re-synthesizing faster (+14%) to fit under 58s...")
         plan["voice_rate"] = "+0%"
