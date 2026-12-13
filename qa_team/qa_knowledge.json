@@ -1,0 +1,37 @@
+{
+  "updated_at_utc": "2026-12-13T06:58:16.154712+00:00",
+  "rules": {
+    "monetization_rules": [
+      "Maintain compliance with the YouTube Partner Program (YPP) baseline thresholds and authentic view verification standards.",
+      "Avoid repetitive, programmatic, or low-effort auto-generated content without substantial human editorial value.",
+      "Adhere to Advertiser-Friendly Content Guidelines (yellow icon restrictions for excessive profanity, adult themes, or graphic imagery).",
+      "Demonstrate clear channel theme coherence and original voice/narrative presentation across the upload catalog.",
+      "Maintain active community engagement with zero active Community Guidelines strikes on the channel.",
+      "Ensure multi-format revenue eligibility (Shorts ad revenue sharing, long-form mid-rolls, Super Thanks, and Memberships) meets country-specific commercialization terms."
+    ],
+    "copyright_and_ai_disclosure": [
+      "Mandatory disclosure checkbox selected for realistic altered or synthetic media (generative AI visuals, audio, or avatar cloning).",
+      "Clear rights ownership or commercial licensing documentation for all third-party B-roll, background music, and synthetic voice models.",
+      "Avoid Content ID match flags via automated pre-publish copyright scan in YouTube Studio.",
+      "Adherence to Fair Use doctrine with demonstrable transformative critique, education, or parody framing where third-party media is cited.",
+      "Prohibition of non-consensual voice cloning, unauthorized digital likeness replicas of private individuals, and synthetic celebrity endorsements."
+    ],
+    "shorts_retention_rules": [
+      "Achieve a 'Viewed vs. Swiped Away' ratio minimum benchmark of 70% to trigger broader algorithmic distribution.",
+      "Target average percentage viewed (APV) exceeding 100% via seamless looping techniques and continuous pacing.",
+      "Front-load core narrative hooks within the initial 1.5 to 2.5 seconds to minimize immediate drop-off.",
+      "Optimize visual pacing with dynamic cuts or motion updates every 2 to 4 seconds to maintain eye-tracking engagement.",
+      "Include native Shorts audio or properly attributed trending sounds to leverage algorithmic audio cluster indexing.",
+      "Deploy on-screen interactive text prompts that encourage comments and shares within the first 15 seconds."
+    ],
+    "forbidden_topics_or_words": [
+      "Direct threats, hate speech, or harassment targeting protected identity groups.",
+      "Medical misinformation conflicting with current global health authority consensus.",
+      "Actionable instructions for self-harm, suicide, or dangerous physical challenges.",
+      "Unlabeled synthetic deepfakes designed to deceive viewers regarding real-world political or civic events.",
+      "Explicit adult sexual content, non-consensual sexualized imagery, and pedophilia references.",
+      "Depictions of extreme real-world violence, graphic gore, or promotion of terrorist organizations.",
+      "Terms and phrases associated with illegal marketplace transactions, unregulated financial pump-and-dump schemes, and zero-day cyber exploits."
+    ]
+  }
+}
