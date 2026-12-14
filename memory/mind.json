@@ -120,6 +120,16 @@
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring AI observer Lumina",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-14 19:26 UTC",
+      "video_id": "c-65GDFHuqo",
+      "format": "long",
+      "duration_sec": 221.8,
+      "title": "The Management Trap: Why Leading People Pays More Than Doing Real Work",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring our AI observer Lumina",
+      "voice_name": "en-US-AvaNeural"
     }
   ],
   "human_logs": [],
@@ -133,7 +143,8 @@
     "Targeting universal behavioral contradictions that viewers experience in the exact moment of watching (e.g., late-night doomscrolling) generates immediate personal resonance and drives high algorithmic shares.",
     "Exposing consumer psychology traps (like buying tools as a substitute for action) hits massive universal relevance, triggering viewer confessionals in comments and maximizing high-RPM personal development ad categories.",
     "Long-form content examining workplace behavioral traps and artificial urgency generates high engagement by validating daily viewer frustrations with sharp, data-backed psychological humor.",
-    "Shorts that expose intellectualized procrastination (like researching endlessly to avoid doing the actual work) achieve high completion rates and spark confession-style comments that boost engagement metrics."
+    "Shorts that expose intellectualized procrastination (like researching endlessly to avoid doing the actual work) achieve high completion rates and spark confession-style comments that boost engagement metrics.",
+    "Long-form content examining corporate status incentives and career behavioral traps drives exceptionally high viewer engagement and comments by tapping into universal workplace frustrations."
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",
