@@ -1,53 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-13T06:16:33.653075+00:00",
+  "scanned_at_utc": "2026-12-14T01:56:21.375914+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "Memory safe C and C++, checked at compile time"
+      "title": "Photographic VR at 30 FPS on a 90 MHz Pentium in 1994"
     },
     {
       "source": "HackerNews",
-      "title": "OriDomi – fold the DOM like paper"
+      "title": "Blood: A memory-safe systems language"
     },
     {
       "source": "HackerNews",
-      "title": "SciFi Book Awards Browser"
+      "title": "CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key"
     },
     {
       "source": "HackerNews",
-      "title": "Extracting Smart Home Device Firmware with Electromagnetic Fault Injection"
+      "title": "MIT CADR Lisp Machine Emulator in the Browser"
     },
     {
       "source": "HackerNews",
-      "title": "An Agreement with André, and What's Next"
+      "title": "Why I Am Leaving Canonical"
     },
     {
       "source": "HackerNews",
-      "title": "SSH-only operating system for the Macintosh SE"
+      "title": "Native macOS on OnePlus Pad 2 Pro"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Researchers derailed AI cyberattacks with video games - The Verge"
+      "title": "The 9 AI tools I paid for in 2026 – and the 7 I’m keeping in 2027 - ZDNET"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Wordle today: The answer and hints for December 12, 2026 - Mashable"
+      "title": "I Tried Google’s Nano Banana 3—and AI’s Editing Era Is Officially Here - WIRED"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "How to know if your Galaxy will get One UI 9.5, and why 2023 devices like the S23 are out of luck - SamMobile"
+      "title": "The Game Awards 2026 Winners: ‘GTA 6’ Dominates With 10 Wins (Full List) - Variety"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "The Game Awards 2026 recap — everything announced, including BioShock 4, Lord of the Rings, KOTOR Remake and more - Tom's Guide"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "First mixed GTA 6 review sends Metacritic score further behind Ocarina of Time - Notebookcheck"
+      "title": "Sunday Preview – Astartes II is nearly here! - Warhammer Community"
     },
     {
       "source": "GoogleNews_Tech",
       "title": "NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access - The Hacker News"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Escape from Tarkov Down ‘Indefinitely’ As Battlestate Prepares Compensation - Insider Gaming"
     }
   ]
 }
