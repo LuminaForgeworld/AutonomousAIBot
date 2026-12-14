@@ -142,6 +142,19 @@ def check_script_policy(plan, recent_titles=None, allowed_formats=None):
         vscore = int(res.get("value_score", 7) or 7)
         if vscore < 6:
             approved = False
+        if approved:
+            try:
+                from qa_team.creative_director import run_creative_director_shadow
+                _sc_txt = " ".join(str(s.get("narration", "")) for s in (plan.get("scenes") or []) if isinstance(s, dict))
+                _vp_lst = [str(s.get("visual_prompt", "")) for s in (plan.get("scenes") or []) if isinstance(s, dict)]
+                run_creative_director_shadow(
+                    title=str(plan.get("title", "")),
+                    script_text=_sc_txt,
+                    visual_prompts=_vp_lst,
+                    mode=str(fmt),
+                )
+            except Exception:
+                pass
         return {
             "approved": approved,
             "value_score": vscore,
