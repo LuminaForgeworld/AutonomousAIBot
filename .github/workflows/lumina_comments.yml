@@ -26,6 +26,7 @@ jobs:
         run: |
           git config user.name "LuminaForgeBot"
           git config user.email "luminaforgeworld@gmail.com"
+          (git add qa_team/shadow_creative_log.jsonl 2>/dev/null || true)
           git add memory/
           git diff --staged --quiet || git commit -m "chore: update comment logs [skip ci]"
           git push
