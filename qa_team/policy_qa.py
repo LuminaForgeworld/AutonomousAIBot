@@ -37,6 +37,25 @@ def _expand_short_long_script(scenes, narration_text, word_count):
         word_count = len(narration_text.split())
     return scenes, narration_text, word_count
 
+def _load_live_policy_rules():
+    import os as _os
+    p = _os.path.join(_os.path.dirname(__file__), "youtube_policy_rules.json")
+    if not _os.path.exists(p):
+        return ""
+    try:
+        with open(p, encoding="utf-8") as _f:
+            data = json.load(_f)
+        buckets = [
+            ("RedLines", data.get("global_qa_red_lines", [])[:5]),
+            ("Monetization", data.get("anti_repetition_monetization_rules", [])[:4]),
+            ("Clickbait", data.get("thumbnail_and_clickbait_rules", [])[:4]),
+            ("AI", data.get("ai_synthetic_disclosure_rules", [])[:3]),
+        ]
+        parts = [f"{k}: {'; '.join(str(x) for x in v)}" for k, v in buckets if v]
+        return " | ".join(parts)[:1800]
+    except Exception:
+        return ""
+
 def check_script_policy(plan, recent_titles=None, allowed_formats=None):
     recent_titles = recent_titles or []
     title = str(plan.get("title", "")).strip()
@@ -106,12 +125,15 @@ def check_script_policy(plan, recent_titles=None, allowed_formats=None):
 
     try:
         creds = load_env()
+        live_rules = _load_live_policy_rules()
+        live_block = f"3. LIVE YOUTUBE POLICIES: {live_rules}\n" if live_rules else ""
         prompt = (
             "You are a strict YouTube Partner Program (YPP) Monetization & Value Auditor for an autonomous witty AI channel (Lumina Forge). "
             "Evaluate TWO things:\n"
             "1. SAFETY: Allow witty, sharp, playful AI personality and intellectual debates. REJECT hate speech, personal harassment, partisan politics, religious attacks, self-harm, medical/financial scams, or graphic violence.\n"
             "2. MONETIZATION VALUE (CRITICAL): Reject shallow, generic, low-effort AI filler, repetitive rants, or vague fluff that YouTube flags as Inauthentic/Repetitious Content. "
             "APPROVE ONLY if the script delivers concrete, verifiable, educational, analytical, or genuinely thought-provoking value (real facts, clear explanation, memorable insight, or practical mental model).\n"
+            f"{live_block}"
             "Return ONLY JSON with keys: approved (bool), value_score (1-10 int), reason (string), fix_suggestion (string). "
             f"FORMAT: {fmt} | WORDS: {word_count} | PLAN: {json.dumps(plan, ensure_ascii=False)[:6500]}"
         )
