@@ -395,6 +395,14 @@ def apply_creative_direction(
 
         if applied:
             entry["applied_changes"] = applied
+            try:
+                if os.path.exists(LOG_PATH):
+                    raw_lines = open(LOG_PATH, encoding="utf-8").read().splitlines()
+                    if raw_lines:
+                        raw_lines[-1] = json.dumps(entry, ensure_ascii=False)
+                        open(LOG_PATH, "w", encoding="utf-8").write("\n".join(raw_lines) + "\n")
+            except Exception:
+                pass
             print(f"[CREATIVE DIRECTOR ACTIVE -> PRE-QA] Applied: {', '.join(applied)}")
         else:
             print("[CREATIVE DIRECTOR ACTIVE -> PRE-QA] Scores already strong (>=8); kept original draft.")
