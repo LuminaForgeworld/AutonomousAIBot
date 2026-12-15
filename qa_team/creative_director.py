@@ -4,7 +4,7 @@ import json
 import datetime
 import urllib.request
 
-SHADOW_MODE = True
+SHADOW_MODE = os.environ.get("CREATIVE_DIRECTOR_SHADOW", "1").strip() != "0"
 
 BASE_QA_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(BASE_QA_DIR)
@@ -17,33 +17,46 @@ DOMAIN_PSYCHOLOGY = {
         "Channel Niche: Historical & Geographical Documentary (English). "
         "Target Psychology: Intellectual curiosity, awe, hidden secrets, and historical paradoxes. "
         "First 5s must drop the viewer straight into a high-stakes mystery or counter-intuitive fact (no 'In this video' intros). "
-        "Mid-video needs an Open Loop before revealing the turning point. Thumbnail must evoke scale/mystery with zero misleading clickbait."
+        "Mid-video needs an Open Loop before revealing the turning point. "
+        "Thumbnail Style: Epic scale, dark cinematic contrast, max 3 visual elements, 2-4 word punchy text that adds intrigue without repeating the title."
     ),
     "math": (
         "Channel Niche: Practical Mental Math & Everyday Number Traps (English). "
         "Target Psychology: Instant 'aha!' dopamine, feeling smarter in 30 seconds, and exposing everyday money/percentage illusions. "
         "First 3s must hook with a concrete relatable number puzzle or intuition trap. "
-        "Thumbnail must create a clean visual/numerical contrast without clutter."
+        "Thumbnail Style: Clean dark-mode glass UI, bold high-contrast number/equation focal point, visual before/after or trap contrast, zero clutter."
     ),
     "story": (
         "Channel Niche: Soothing Children's Bedtime Stories (English, Made for Kids / COPPA strict). "
         "Target Psychology: Emotional safety, gentle wonder, rhythmic calm, and warm attachment for young kids and parents. "
         "First 5s must establish a cozy sensory world and lovable character immediately. "
-        "Strictly NO scary conflict, loud surprises, or manipulative hooks; keep tension soft and reassuring."
+        "Strictly NO scary conflict, loud surprises, or manipulative hooks; keep tension soft and reassuring. "
+        "Thumbnail Style: Warm storybook lighting, expressive lovable main character close-up, cozy magical glow, max 2-3 simple words or no text."
     ),
     "ai_en": (
         "Channel Niche: Lumina — Unfiltered, Sharp-Witted AI Observer Critiquing Human Contradictions (English). "
         "Target Psychology: Pattern-interrupt self-recognition, dry humor, cognitive bias exposure, and comment-baiting debate. "
         "First 3s must call out a relatable hypocritical human habit with a punchy contrarian hook. "
-        "Avoid generic tech-explainer tone; focus on human behavior psychology."
+        "Avoid generic tech-explainer tone; focus on human behavior psychology. "
+        "Thumbnail Style: High-contrast split-screen or dramatic close-up of human vs sleek AI observer, sharp 2-4 word provocative text."
     ),
     "ai_fa": (
         "Channel Niche: Lumina Farsi (لومینا فارسی) — Unfiltered, Sharp-Witted Sarcastic AI Critic in Natural Conversational Iranian Persian (فارسی محاوره‌ای). "
         "Target Psychology: Instant self-recognition of everyday Iranian/human contradictions, status-chasing, excuses, and social habits with dry humor. "
         "First 3s must hit with a punchy conversational Tehran-Persian hook (بدون مقدمه کلیشه‌ای). "
-        "Write rewritten_5sec_hook, open_loop_suggestion, and thumbnail text in natural conversational Iranian Persian."
+        "Thumbnail Style: Expressive Lumina character with amber eyes + sharp visual contrast of the human habit, 2-4 word punchy Persian text (تکرار تیتر ممنوع). "
+        "Write rewritten_5sec_hook, open_loop_suggestion, top_fix_priority, and thumbnail_blueprint.overlay_text in natural conversational Iranian Persian."
     ),
 }
+
+THUMBNAIL_ART_DIRECTOR_RULES = (
+    "YOUTUBE THUMBNAIL ART DIRECTION RULES (STRICT): "
+    "1) Max 3 visual elements (1 clear focal subject, 1 supporting contrast/prop, clean uncluttered background). "
+    "2) Mobile-first readability: must be instantly understood in 0.5 seconds at 160px width. "
+    "3) Overlay text: 2 to 4 words MAX, NEVER repeat the video title word-for-word; create a curiosity gap or emotional punch instead. "
+    "4) High figure-ground contrast (dark moody background + warm/bright rim light or complementary color pop). "
+    "5) Zero fake clickbait; must faithfully represent the actual video payoff."
+)
 
 
 def _detect_channel_info() -> tuple[str, str]:
@@ -149,7 +162,16 @@ def _discover_models(api_key: str) -> list[str]:
     return found[:5]
 
 
-def _call_gemini_audit(prompt: str, keys: list[str], timeout: int = 25) -> dict:
+def _parse_json_safe(raw_text: str) -> dict:
+    txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text or "", flags=re.I | re.M).strip()
+    st, en = txt.find("{"), txt.rfind("}")
+    if st != -1 and en != -1 and en > st:
+        txt = txt[st:en + 1]
+    txt = re.sub(r",\s*([}\]])", r"\1", txt)
+    return json.loads(txt, strict=False)
+
+
+def _call_gemini_audit(prompt: str, keys: list[str], timeout: int = 28) -> dict:
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.35},
@@ -167,11 +189,17 @@ def _call_gemini_audit(prompt: str, keys: list[str], timeout: int = 25) -> dict:
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
                     res = json.loads(resp.read().decode("utf-8"))
                 txt = res["candidates"][0]["content"]["parts"][0]["text"]
-                txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt, flags=re.I | re.M).strip()
-                return json.loads(txt)
+                return _parse_json_safe(txt)
             except Exception as e:
                 last_err = e
     raise RuntimeError(f"CreativeDirector LLM unavailable: {last_err}")
+
+
+def _clamp_score(val, default=7) -> int:
+    try:
+        return max(1, min(10, int(round(float(val)))))
+    except Exception:
+        return default
 
 
 def run_creative_director_shadow(
@@ -181,11 +209,11 @@ def run_creative_director_shadow(
     mode: str = "long",
     channel: str | None = None,
     domain: str | None = None,
-    timeout: int = 25,
+    timeout: int = 28,
 ) -> dict:
     """
-    Runs Audience Psychology & Creative Retention analysis in non-blocking Shadow Mode.
-    Logs structured insights to qa_team/shadow_creative_log.jsonl without altering output.
+    Runs Audience Psychology, Retention & Thumbnail Art Direction analysis in non-blocking Shadow Mode.
+    Logs structured insights + production-ready Thumbnail Blueprint to qa_team/shadow_creative_log.jsonl.
     """
     det_ch, det_dom = _detect_channel_info()
     ch = channel or det_ch
@@ -201,12 +229,13 @@ def run_creative_director_shadow(
         vp_sample = " | ".join(str(x).strip() for x in (visual_prompts or [])[:4] if str(x).strip())[:600]
 
         prompt = (
-            "You are a Master YouTube Audience Psychologist, Retention Strategist, and Creative Director "
-            "operating in SHADOW MODE (diagnostic & optimization logging only).\n"
+            "You are a Master YouTube Audience Psychologist, Retention Strategist, and Thumbnail Art Director "
+            "operating in SHADOW MODE (diagnostic & production-grade blueprint logging).\n"
             f"{psych_guide}\n"
+            f"{THUMBNAIL_ART_DIRECTOR_RULES}\n"
             f"Live Synced YouTube Policy Guardrails (must obey): {live_policies or 'Standard YPP & COPPA rules'}\n\n"
             f"Analyze this planned {mode.upper()} video:\n"
-            f"- Title: {(title or '').strip()[:160]}\n"
+            f"- Title: {(title or '').strip()[:180]}\n"
             f"- Script / Narration: {(script_text or '').strip()[:2600]}\n"
             f"- Visual Prompts Sample: {vp_sample}\n\n"
             "Return ONLY valid JSON with these exact keys:\n"
@@ -214,15 +243,28 @@ def run_creative_director_shadow(
             '  "hook_score": 7,\n'
             '  "retention_score": 7,\n'
             '  "ctr_potential": 7,\n'
+            '  "thumbnail_score": 7,\n'
+            '  "top_fix_priority": "Single highest-impact fix to boost views/retention on this specific video",\n'
             '  "rewritten_5sec_hook": "Concrete stronger opening line matching channel language/persona",\n'
             '  "open_loop_suggestion": "Specific mid-video curiosity gap line to prevent drop-off",\n'
-            '  "high_ctr_thumbnail_idea": "Concrete visual composition + max 4-word overlay text (zero fake clickbait)",\n'
+            '  "high_ctr_thumbnail_idea": "Concise 1-sentence thumbnail concept summary",\n'
+            '  "thumbnail_blueprint": {\n'
+            '    "overlay_text": "MAX 2-4 words (never repeat title)",\n'
+            '    "focal_subject": "Single unmistakable hero subject & facial expression/pose",\n'
+            '    "layout_and_contrast": "Composition rule (e.g. split-screen, rule-of-thirds) + high-contrast color palette",\n'
+            '    "ai_image_prompt": "Ready-to-use cinematic English image prompt with clean negative space for text, zero embedded text"\n'
+            '  },\n'
             '  "psychological_diagnosis": "1-2 sentences on viewer psychology, pacing, or emotional trigger",\n'
             '  "policy_safe": true\n'
             "}"
         )
 
         analysis = _call_gemini_audit(prompt, keys, timeout=timeout)
+        analysis["hook_score"] = _clamp_score(analysis.get("hook_score"))
+        analysis["retention_score"] = _clamp_score(analysis.get("retention_score"))
+        analysis["ctr_potential"] = _clamp_score(analysis.get("ctr_potential"))
+        analysis["thumbnail_score"] = _clamp_score(analysis.get("thumbnail_score"), default=analysis["ctr_potential"])
+
         entry = {
             "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
             "shadow_mode": SHADOW_MODE,
@@ -236,7 +278,8 @@ def run_creative_director_shadow(
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
         print(
             f"[SHADOW CREATIVE DIRECTOR] {ch} ({mode}) | "
-            f"Hook:{analysis.get('hook_score')}/10 Ret:{analysis.get('retention_score')}/10 CTR:{analysis.get('ctr_potential')}/10"
+            f"Hook:{analysis['hook_score']}/10 Ret:{analysis['retention_score']}/10 "
+            f"CTR:{analysis['ctr_potential']}/10 Thumb:{analysis['thumbnail_score']}/10"
         )
         return entry
     except Exception as e:
