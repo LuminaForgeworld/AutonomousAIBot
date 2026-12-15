@@ -188,15 +188,54 @@ def build_lumina_thumbnail(plan, first_bg, accent_rgb, out_path):
             src_bg = cand_path
     return make_thumbnail(src_bg, _short_thumbnail_hook(plan), accent_rgb, out_path)
 
+def _split_thumb_lines(text):
+    words = [w for w in str(text or "").strip().split() if w]
+    if not words:
+        return ["TRUTH"]
+    if len(words) == 1:
+        return [words[0]]
+    if len(words) == 2:
+        return [words[0], words[1]]
+    mid = (len(words) + 1) // 2
+    return [" ".join(words[:mid]), " ".join(words[mid:])]
+
+def _apply_left_vignette(im_rgb, max_alpha=225, fade_end_x=780):
+    w, h = im_rgb.size
+    grad = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    gdr = ImageDraw.Draw(grad)
+    for x in range(0, min(w, fade_end_x)):
+        t = x / float(fade_end_x)
+        alpha = int(max_alpha * ((1.0 - t) ** 1.45))
+        gdr.line([(x, 0), (x, h)], fill=(8, 10, 16, alpha))
+    return Image.alpha_composite(im_rgb.convert("RGBA"), grad).convert("RGB")
+
 def make_thumbnail(bg_path, title, accent_rgb, out_path):
     im = ImageOps.fit(Image.open(bg_path).convert("RGB"), (1280, 720), Image.LANCZOS)
-    im = Image.alpha_composite(im.convert("RGBA"), Image.new("RGBA", (1280, 720), (0, 0, 0, 85))).convert("RGB")
+    im = _apply_left_vignette(im, max_alpha=225, fade_end_x=780)
     dr = ImageDraw.Draw(im)
-    dr.rounded_rectangle([44, 40, 320, 96], radius=14, fill=accent_rgb)
-    dr.text((64, 52), "LUMINA FORGE", font=load_font(30), fill=(10, 10, 14))
-    wrapped = textwrap.fill(str(title)[:52].upper(), width=20)
-    dr.multiline_text((48, 216), wrapped, font=load_font(62), fill=(0, 0, 0), spacing=10)
-    dr.multiline_text((44, 212), wrapped, font=load_font(62), fill=(255, 255, 255), spacing=10)
+    lines = [ln.upper() for ln in _split_thumb_lines(str(title)[:40])]
+    font_size = 118
+    fnt = load_font(font_size)
+    while font_size > 64:
+        fnt = load_font(font_size)
+        max_w = max(dr.textbbox((0, 0), ln, font=fnt, stroke_width=4)[2] for ln in lines)
+        if max_w <= 610:
+            break
+        font_size -= 6
+    line_boxes = [dr.textbbox((0, 0), ln, font=fnt, stroke_width=4) for ln in lines]
+    line_heights = [b[3] - b[1] for b in line_boxes]
+    gap = 18
+    total_h = sum(line_heights) + gap * (len(lines) - 1)
+    start_y = max(110, (720 - total_h) // 2)
+    x = 56
+    # Minimal editorial accent bar above headline
+    dr.rounded_rectangle([x, start_y - 30, x + 88, start_y - 20], radius=5, fill=accent_rgb)
+    cur_y = start_y
+    for idx, ln in enumerate(lines):
+        color = (255, 255, 255) if idx == 0 else accent_rgb
+        dr.text((x + 6, cur_y + 7), ln, font=fnt, fill=(0, 0, 0), stroke_width=5, stroke_fill=(0, 0, 0))
+        dr.text((x, cur_y), ln, font=fnt, fill=color, stroke_width=4, stroke_fill=(10, 12, 18))
+        cur_y += line_heights[idx] + gap
     im.save(out_path, quality=95)
     return out_path
 
