@@ -4,13 +4,18 @@ import json
 import datetime
 import urllib.request
 
-SHADOW_MODE = os.environ.get("CREATIVE_DIRECTOR_SHADOW", "1").strip() != "0"
+SHADOW_MODE = os.environ.get("CREATIVE_DIRECTOR_SHADOW", "0").strip() == "1"
+ACTIVE_MODE = os.environ.get("CREATIVE_DIRECTOR_ACTIVE", "1").strip() != "0"
 
 BASE_QA_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.dirname(BASE_QA_DIR)
 LOG_PATH = os.path.join(BASE_QA_DIR, "shadow_creative_log.jsonl")
 RULES_PATH = os.path.join(BASE_QA_DIR, "youtube_policy_rules.json")
 CFG_PATH = os.path.join(BASE_QA_DIR, "qa_config.json")
+
+# In-process deduplication cache so if Creative Director runs BEFORE QA,
+# any downstream shadow call inside policy_qa/supervisor won't double-call or double-log.
+_SESSION_CACHE: dict[tuple[str, str, str], dict] = {}
 
 DOMAIN_PSYCHOLOGY = {
     "history": (
@@ -45,7 +50,8 @@ DOMAIN_PSYCHOLOGY = {
         "Target Psychology: Instant self-recognition of everyday Iranian/human contradictions, status-chasing, excuses, and social habits with dry humor. "
         "First 3s must hit with a punchy conversational Tehran-Persian hook (بدون مقدمه کلیشه‌ای). "
         "Thumbnail Style: Expressive Lumina character with amber eyes + sharp visual contrast of the human habit, 2-4 word punchy Persian text (تکرار تیتر ممنوع). "
-        "Write rewritten_5sec_hook, open_loop_suggestion, top_fix_priority, and thumbnail_blueprint.overlay_text in natural conversational Iranian Persian."
+        "Write rewritten_5sec_hook, open_loop_suggestion, top_fix_priority, and thumbnail_blueprint.overlay_text in natural conversational Iranian Persian. "
+        "Keep thumbnail_blueprint.ai_image_prompt strictly in ENGLISH."
     ),
 }
 
@@ -202,6 +208,14 @@ def _clamp_score(val, default=7) -> int:
         return default
 
 
+def _clean_overlay_text(raw: str, max_words: int = 4) -> str:
+    txt = re.sub(r"[\"'«»`]+", "", str(raw or "")).strip()
+    words = [w for w in txt.split() if w]
+    if not words:
+        return ""
+    return " ".join(words[:max_words])[:42]
+
+
 def run_creative_director_shadow(
     title: str,
     script_text: str,
@@ -210,14 +224,19 @@ def run_creative_director_shadow(
     channel: str | None = None,
     domain: str | None = None,
     timeout: int = 28,
+    applied_changes: list[str] | None = None,
 ) -> dict:
     """
-    Runs Audience Psychology, Retention & Thumbnail Art Direction analysis in non-blocking Shadow Mode.
-    Logs structured insights + production-ready Thumbnail Blueprint to qa_team/shadow_creative_log.jsonl.
+    Runs Audience Psychology, Retention & Thumbnail Art Direction analysis.
+    Deduplicates per-process so calling before QA won't cause duplicate logs inside QA.
     """
     det_ch, det_dom = _detect_channel_info()
     ch = channel or det_ch
     dom = domain or det_dom
+    cache_key = (ch, str(mode or "long").lower(), str(title or "").strip().lower()[:120])
+
+    if cache_key in _SESSION_CACHE:
+        return _SESSION_CACHE[cache_key]
 
     try:
         keys = _load_gemini_keys()
@@ -229,8 +248,7 @@ def run_creative_director_shadow(
         vp_sample = " | ".join(str(x).strip() for x in (visual_prompts or [])[:4] if str(x).strip())[:600]
 
         prompt = (
-            "You are a Master YouTube Audience Psychologist, Retention Strategist, and Thumbnail Art Director "
-            "operating in SHADOW MODE (diagnostic & production-grade blueprint logging).\n"
+            "You are a Master YouTube Audience Psychologist, Retention Strategist, and Thumbnail Art Director.\n"
             f"{psych_guide}\n"
             f"{THUMBNAIL_ART_DIRECTOR_RULES}\n"
             f"Live Synced YouTube Policy Guardrails (must obey): {live_policies or 'Standard YPP & COPPA rules'}\n\n"
@@ -268,20 +286,120 @@ def run_creative_director_shadow(
         entry = {
             "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00", "Z"),
             "shadow_mode": SHADOW_MODE,
+            "active_mode": ACTIVE_MODE,
+            "applied_changes": list(applied_changes or []),
             "channel": ch,
             "domain": dom,
             "mode": mode,
             "original_title": (title or "").strip()[:180],
             "analysis": analysis,
         }
+        _SESSION_CACHE[cache_key] = entry
         with open(LOG_PATH, "a", encoding="utf-8") as f:
             f.write(json.dumps(entry, ensure_ascii=False) + "\n")
         print(
-            f"[SHADOW CREATIVE DIRECTOR] {ch} ({mode}) | "
+            f"[CREATIVE DIRECTOR] {ch} ({mode}) | "
             f"Hook:{analysis['hook_score']}/10 Ret:{analysis['retention_score']}/10 "
             f"CTR:{analysis['ctr_potential']}/10 Thumb:{analysis['thumbnail_score']}/10"
         )
         return entry
     except Exception as e:
-        print(f"[SHADOW CREATIVE DIRECTOR] non-blocking note: {e}")
+        print(f"[CREATIVE DIRECTOR] non-blocking note: {e}")
         return {"shadow_mode": SHADOW_MODE, "status": "error", "detail": str(e)[:180]}
+
+
+def apply_creative_direction(
+    plan: dict,
+    mode: str = "long",
+    channel: str | None = None,
+    domain: str | None = None,
+    hook_threshold: int = 8,
+    thumb_threshold: int = 8,
+) -> dict:
+    """
+    ACTIVE MODE pre-QA director hook.
+    Runs BEFORE Policy/Vision/Supervisor QA so every applied improvement is audited by QA.
+    Safely upgrades:
+      1) Opening hook (Scene 1) if hook_score < hook_threshold
+      2) Thumbnail hook & AI image prompt if thumbnail_score/ctr_potential < thumb_threshold
+    Never crashes the pipeline on any error.
+    """
+    if not isinstance(plan, dict):
+        return plan
+
+    try:
+        title = str(plan.get("title") or (plan.get("youtube_seo") or {}).get("title") or "").strip()
+        scenes = plan.get("scenes") if isinstance(plan.get("scenes"), list) else []
+        script_parts = []
+        visual_prompts = []
+        for s in scenes:
+            if not isinstance(s, dict):
+                continue
+            txt = s.get("narration") or s.get("text") or s.get("voiceover") or ""
+            if txt:
+                script_parts.append(str(txt).strip())
+            vp = s.get("visual_prompt") or s.get("gemini_generation_prompt") or s.get("image_prompt") or ""
+            if vp:
+                visual_prompts.append(str(vp).strip())
+
+        script_text = " ".join(script_parts) or str(plan.get("script") or plan.get("narration") or "")
+        entry = run_creative_director_shadow(
+            title=title,
+            script_text=script_text,
+            visual_prompts=visual_prompts,
+            mode=mode,
+            channel=channel,
+            domain=domain,
+        )
+        analysis = entry.get("analysis") if isinstance(entry, dict) else None
+        if not isinstance(analysis, dict):
+            return plan
+
+        if not ACTIVE_MODE or SHADOW_MODE:
+            return plan
+
+        if analysis.get("policy_safe") is False:
+            print("[CREATIVE DIRECTOR] Skipped active edits because policy_safe=False.")
+            return plan
+
+        applied = []
+
+        # 1. Upgrade Scene 1 opening hook if score is below threshold
+        hook_score = int(analysis.get("hook_score", 8))
+        new_hook = str(analysis.get("rewritten_5sec_hook") or "").strip()
+        if hook_score < hook_threshold and len(new_hook) >= 18 and scenes and isinstance(scenes[0], dict):
+            for key in ("narration", "text", "voiceover"):
+                if key in scenes[0] and isinstance(scenes[0][key], str) and scenes[0][key].strip():
+                    orig = scenes[0][key].strip()
+                    if len(orig) <= 340:
+                        scenes[0][key] = new_hook
+                    else:
+                        # Replace first sentence only to preserve long-form pacing
+                        m = re.search(r"[.!؟?]\s+", orig)
+                        scenes[0][key] = (new_hook + " " + orig[m.end():]) if m else (new_hook + " " + orig)
+                    applied.append(f"hook_upgraded({hook_score}->active)")
+                    break
+
+        # 2. Upgrade Thumbnail Art Direction (overlay_text + ai_image_prompt)
+        thumb_score = min(int(analysis.get("thumbnail_score", 8)), int(analysis.get("ctr_potential", 8)))
+        tb = analysis.get("thumbnail_blueprint") if isinstance(analysis.get("thumbnail_blueprint"), dict) else {}
+        if thumb_score < thumb_threshold and tb:
+            ov = _clean_overlay_text(tb.get("overlay_text") or "")
+            img_p = str(tb.get("ai_image_prompt") or "").strip()
+            if ov:
+                plan["thumbnail_hook"] = ov
+                applied.append(f"thumb_text:{ov}")
+            if len(img_p) >= 25:
+                plan["thumbnail_prompt"] = img_p
+                applied.append("thumb_prompt_upgraded")
+
+        if applied:
+            entry["applied_changes"] = applied
+            print(f"[CREATIVE DIRECTOR ACTIVE -> PRE-QA] Applied: {', '.join(applied)}")
+        else:
+            print("[CREATIVE DIRECTOR ACTIVE -> PRE-QA] Scores already strong (>=8); kept original draft.")
+
+        return plan
+    except Exception as e:
+        print(f"[CREATIVE DIRECTOR ACTIVE] non-blocking fallback: {e}")
+        return plan
