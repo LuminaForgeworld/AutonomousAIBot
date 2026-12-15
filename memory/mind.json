@@ -1,6 +1,6 @@
 {
   "birth_timestamp_utc": "2026-12-10 06:20 UTC",
-  "age_days": 4,
+  "age_days": 5,
   "evolution_stage": 1,
   "identity": {
     "ai_name": "Lumina",
@@ -130,6 +130,16 @@
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring our AI observer Lumina",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-15 01:56 UTC",
+      "video_id": "PtehdUAQJrQ",
+      "format": "short",
+      "duration_sec": 36.6,
+      "title": "Why You Watch Everything at 2x Speed (And Still Waste Time)",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring AI observer Lumina",
+      "voice_name": "en-US-AvaNeural"
     }
   ],
   "human_logs": [],
@@ -144,7 +154,8 @@
     "Exposing consumer psychology traps (like buying tools as a substitute for action) hits massive universal relevance, triggering viewer confessionals in comments and maximizing high-RPM personal development ad categories.",
     "Long-form content examining workplace behavioral traps and artificial urgency generates high engagement by validating daily viewer frustrations with sharp, data-backed psychological humor.",
     "Shorts that expose intellectualized procrastination (like researching endlessly to avoid doing the actual work) achieve high completion rates and spark confession-style comments that boost engagement metrics.",
-    "Long-form content examining corporate status incentives and career behavioral traps drives exceptionally high viewer engagement and comments by tapping into universal workplace frustrations."
+    "Long-form content examining corporate status incentives and career behavioral traps drives exceptionally high viewer engagement and comments by tapping into universal workplace frustrations.",
+    "Shorts that expose personal digital efficiency illusions (like listening at 2x speed to feel productive) trigger immediate recognition and viewer comments sharing their exact playback speeds."
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",

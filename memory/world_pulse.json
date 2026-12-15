@@ -1,33 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-14T19:20:52.459414+00:00",
+  "scanned_at_utc": "2026-12-15T01:54:20.707162+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "OpenAI Skydive"
+      "title": "Vaught's Conjecture Is False"
     },
     {
       "source": "HackerNews",
-      "title": "Simulating iOS and Android"
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling"
     },
     {
       "source": "HackerNews",
-      "title": "Extra Posted Pay for Managing People vs. IC Roles by Experience: +11%, +8%, +42%"
+      "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs"
     },
     {
       "source": "HackerNews",
-      "title": "Permission received from Arm to keep running this site"
+      "title": "360-JEPA: Latent Prediction Is All You Need (2026)"
     },
     {
       "source": "HackerNews",
-      "title": "Wait till AI turns its attention to papers in the humanities and social sciences"
+      "title": "Unauthorized access to the information system of France's Ministry of Finance"
     },
     {
       "source": "HackerNews",
-      "title": "No Home."
+      "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "iOS 27.3 is out with these new iPhone features - 9to5Mac"
+      "title": "Apple’s iOS 27.3 update expands Siri AI - The Verge"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Apple Delays Two AI Features for Watches Designed to Listen In on Conversations - WSJ"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use - TechCrunch"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Hackers targeted over 80 federal, state, local government agencies through Microsoft flaw - Politico"
     },
     {
       "source": "GoogleNews_Tech",
@@ -36,18 +48,6 @@
     {
       "source": "GoogleNews_Tech",
       "title": "This iPhone app re-creates the iPod — and turns the Duo into an iTunes library - TechCrunch"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Nothing Ear (Note) Review: Great Case, Unfinished Software - Engadget"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Galaxy S27 Pro might be Samsung's next big flop and I've got the numbers to prove it - PhoneArena"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Trolls exploit Xbox moderation to get players suspended over GTA VI achievement - Ars Technica"
     }
   ]
 }
