@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-16T01:25:23.076791+00:00",
+  "scanned_at_utc": "2026-12-16T12:20:06.977921+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "Protect Open Models. Protect Free Speech. Protect American Innovation"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]"
+      "source": "FleetRadar",
+      "title": "TrueVault (YC W14) Is Hiring an AE and a Customer Success Engineer"
     },
     {
-      "source": "HackerNews",
-      "title": "Hospital closures cut patient mortality by shifting patients to better hospitals"
+      "source": "FleetRadar",
+      "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports"
     },
     {
-      "source": "HackerNews",
-      "title": "Gemini Decision 2"
+      "source": "FleetRadar",
+      "title": "Pwned Rewind: Your Data Breach History in Review"
     },
     {
-      "source": "HackerNews",
-      "title": "AI was cheap until we couldn't work without it"
+      "source": "FleetRadar",
+      "title": "Volumetric clouds in WebGL 2, rendered in real time in the browser"
     },
     {
-      "source": "HackerNews",
-      "title": "Statement on Blacklight Findings"
+      "source": "FleetRadar",
+      "title": "Fiat EV for €9990"
     },
     {
-      "source": "GoogleNews_Tech",
+      "source": "FleetRadar",
+      "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index"
+    },
+    {
+      "source": "FleetRadar",
       "title": "iOS 27.3 gives Apple Notes a powerful new advantage - 9to5Mac"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "OpenAI goes big on voice-controlled AI with Skydive app - Yahoo Finance"
+      "source": "FleetRadar",
+      "title": "OpenAI Skydive further upends digital attention economy - Yahoo Finance"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Gemini’s computer use is now free on Mac - The Verge"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Apple Releases First macOS Golden Gate 27.4 Beta - MacRumors"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Here's your first look at new inbox categories in Google Messages - Android Authority"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Hotd0g lets malicious iPhone apps break out of Apple's sandbox - AppleInsider"
+      "source": "FleetRadar",
+      "title": "AirPods Max 3: Everything to Expect - MacRumors"
     }
   ]
 }
