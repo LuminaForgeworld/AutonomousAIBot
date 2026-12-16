@@ -1,9 +1,17 @@
 {
-  "scanned_at_utc": "2026-12-16T12:20:06.977921+00:00",
+  "scanned_at_utc": "2026-12-16T12:23:55.151838+00:00",
   "topics": [
     {
       "source": "FleetRadar",
       "title": "Why people confuse busyness with real progress"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
       "source": "FleetRadar",
@@ -31,15 +39,7 @@
     },
     {
       "source": "FleetRadar",
-      "title": "iOS 27.3 gives Apple Notes a powerful new advantage - 9to5Mac"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "OpenAI Skydive further upends digital attention economy - Yahoo Finance"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "AirPods Max 3: Everything to Expect - MacRumors"
+      "title": "North Korea behind 83% of global crypto theft in 2026, report says"
     }
   ]
 }
