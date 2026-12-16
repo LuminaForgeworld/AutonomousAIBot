@@ -263,18 +263,37 @@ def render_video(plan, audio_info, work_dir):
         bg = gen_scene_image(sc.get("visual_prompt", "ironic human behavior observed from outside"), style, work_dir / f"bg_{i}.png", (w, h), include_character=(i == 0))
         if first_bg is None:
             first_bg = bg
-        ov = make_overlay((w, h), sc.get("on_screen_text", ""), accent, work_dir / f"ov_{i}.png", comment=(plan.get("featured_comment") if i == 1 else None), pos=sub_pos, sub_style=sub_style)
         dur = float(audio_info["durations"][i])
         clip = work_dir / f"clip_{i}.mp4"
         frames = max(45, int(round(dur * 30)) + 15)
-        fc = f"[0:v]zoompan={motions[i % len(motions)]}:d={frames}:s={w}x{h}:fps=30,format=rgba[bg];[1:v]format=rgba[ov];[bg][ov]overlay=0:0:eof_action=repeat,format=yuv420p[v]"
-        subprocess.run([
-            "ffmpeg", "-y", "-i", str(bg), "-i", str(ov),
-            "-filter_complex", fc, "-map", "[v]",
+        nar_words = str(sc.get("narration") or sc.get("on_screen_text") or "").strip().split()
+        chunk_sz = 4 if is_short else 7
+        chunks = [" ".join(nar_words[k:k+chunk_sz]) for k in range(0, len(nar_words), chunk_sz)] if nar_words else [str(sc.get("on_screen_text", ""))]
+        if len(chunks) > 10:
+            step_c = max(1, len(nar_words) // 10)
+            chunks = [" ".join(nar_words[k:k+step_c]) for k in range(0, len(nar_words), step_c)][:10]
+        ov_paths = []
+        for ci, c_txt in enumerate(chunks):
+            ov_p = make_overlay((w, h), c_txt, accent, work_dir / f"ov_{i}_{ci}.png", comment=(plan.get("featured_comment") if (i == 1 and ci == 0) else None), pos=sub_pos, sub_style=sub_style)
+            ov_paths.append(ov_p)
+        cmd = ["ffmpeg", "-y", "-i", str(bg)]
+        for ov_p in ov_paths:
+            cmd.extend(["-i", str(ov_p)])
+        fc_parts = [f"[0:v]zoompan={motions[i % len(motions)]}:d={frames}:s={w}x{h}:fps=30,format=rgba[v0]"]
+        step_t = dur / max(1, len(ov_paths))
+        for ci in range(len(ov_paths)):
+            st_t = ci * step_t
+            en_t = (ci + 1) * step_t + 0.05
+            fc_parts.append(f"[{ci+1}:v]format=rgba[ov{ci}]")
+            fc_parts.append(f"[v{ci}][ov{ci}]overlay=0:0:enable={q}between(t,{st_t:.3f},{en_t:.3f}){q}[v{ci+1}]")
+        fc_parts.append(f"[v{len(ov_paths)}]format=yuv420p[v]")
+        cmd.extend([
+            "-filter_complex", ";".join(fc_parts), "-map", "[v]",
             "-t", f"{dur:.3f}", "-r", "30",
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast",
             str(clip)
-        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ])
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         clips.append(clip)
 
     vlist = work_dir / "video_concat.txt"
