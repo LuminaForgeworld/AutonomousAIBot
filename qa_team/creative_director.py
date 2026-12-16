@@ -380,6 +380,22 @@ def apply_creative_direction(
                     applied.append(f"hook_upgraded({hook_score}->active)")
                     break
 
+        # 1.5. Inject Mid-Video Open Loop if retention_score < hook_threshold (skip kids story)
+        ret_score = int(analysis.get("retention_score", 8))
+        open_loop = str(analysis.get("open_loop_suggestion") or "").strip()
+        cur_dom = domain or _detect_channel_info()[1]
+        if ret_score < hook_threshold and cur_dom != "story" and len(open_loop) >= 18 and len(scenes) >= 4:
+            mid_idx = max(1, (len(scenes) // 2) - 1)
+            if isinstance(scenes[mid_idx], dict):
+                for key in ("narration", "text", "voiceover"):
+                    if key in scenes[mid_idx] and isinstance(scenes[mid_idx][key], str) and scenes[mid_idx][key].strip():
+                        orig_mid = scenes[mid_idx][key].strip()
+                        if open_loop[:25].lower() not in orig_mid.lower():
+                            joiner = "" if orig_mid.endswith((".", "!", "?", "؟")) else "."
+                            scenes[mid_idx][key] = f"{orig_mid}{joiner} {open_loop}"
+                            applied.append(f"open_loop_injected(sc{mid_idx+1})")
+                        break
+
         # 2. Upgrade Thumbnail Art Direction (overlay_text + ai_image_prompt)
         thumb_score = min(int(analysis.get("thumbnail_score", 8)), int(analysis.get("ctr_potential", 8)))
         tb = analysis.get("thumbnail_blueprint") if isinstance(analysis.get("thumbnail_blueprint"), dict) else {}

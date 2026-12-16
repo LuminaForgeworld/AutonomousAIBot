@@ -46,6 +46,10 @@ async def _synth_all(scenes, voice, rate, pitch, work_dir):
             try:
                 comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
                 await comm.save(str(out_mp3))
+                from qa_team.audio_qa import inspect_audio
+                _aok, _areason = inspect_audio(str(out_mp3), text, min_sec=0.4)
+                if not _aok:
+                    raise RuntimeError("Audio QA rejected: " + _areason)
                 break
             except Exception:
                 if att == 2: raise

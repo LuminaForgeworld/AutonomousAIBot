@@ -111,6 +111,12 @@ def gen_scene_image(prompt, style, out_path, size, include_character=True):
     if raw_img is None:
         raise RuntimeError(f'IMAGE_LOCK_FAILED: Cloudflare failed after all retries for scene: {clean_prompt[:60]}')
     ImageOps.fit(raw_img, size, Image.LANCZOS).save(out_path)
+    try:
+        from qa_team.vision_qa import inspect_image
+        _vok, _vmsg = inspect_image(str(out_path), clean_prompt, mode='any', domain='ai_en')
+        print(f'[VISION QA] ok={_vok} | {_vmsg}', flush=True)
+    except Exception:
+        pass
     time.sleep(1.5)
     return out_path
 
