@@ -5,7 +5,7 @@ GEMINI_MODELS = [
     "gemini-3-flash-preview",
     "gemini-flash-latest",
     "gemini-3.5-flash-lite",
-    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
 ]
 
 CF_MODELS = [
