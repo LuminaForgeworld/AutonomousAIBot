@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-17T01:10:28.962117+00:00",
+  "scanned_at_utc": "2026-12-17T08:09:25.026358+00:00",
   "topics": [
     {
-      "source": "HackerNews",
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "Reflections on xkcd's “Internet Friends”"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "A woman buried in France 23k years ago carried Siberian DNA"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "PgBouncer 1.26.2 fixes 10 CVEs, including login with the password 'MD5'"
+    },
+    {
+      "source": "FleetRadar",
       "title": "Linux privilege escalation on every kernel from v4.20"
     },
     {
-      "source": "HackerNews",
+      "source": "FleetRadar",
       "title": "CU scientists discover first new land mammal from the US in 8 decades"
     },
     {
-      "source": "HackerNews",
-      "title": "Canada just passed privacy destroying Bill C-22, and companies are leaving"
+      "source": "FleetRadar",
+      "title": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving"
     },
     {
-      "source": "HackerNews",
-      "title": "I don't want your goddamn Claude output"
-    },
-    {
-      "source": "HackerNews",
+      "source": "FleetRadar",
       "title": "Show HN: I'm 80 and built a wisdom playground with AI"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Muse Ember 1.1"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Apple Scales Back Vision Pro Sales, Raising Doubts About Headset’s Future - Bloomberg"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Android 17 QPR3 Beta 6 rolling out for Pixel - 9to5Google"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI - TechCrunch"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "iOS 27.3 upgrades Apple’s Calendar app, here’s what’s new - 9to5Mac"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Google launches upgraded ‘Gemini Live 1’ just 14 days after its last audio model - 9to5Google"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "LG TV firmware suggests performance tuned for reviews site, not real-life content - Ars Technica"
     }
   ]
 }
