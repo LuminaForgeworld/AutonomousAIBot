@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-16T22:37:16.409344+00:00",
+  "scanned_at_utc": "2026-12-17T01:10:28.962117+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Linux privilege escalation on every kernel from v4.20"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "CU scientists discover first new land mammal from the US in 8 decades"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "Canada just passed privacy destroying Bill C-22, and companies are leaving"
     },
     {
-      "source": "FleetRadar",
-      "title": "OpenCode – Degraded Performance"
+      "source": "HackerNews",
+      "title": "I don't want your goddamn Claude output"
     },
     {
-      "source": "FleetRadar",
+      "source": "HackerNews",
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI"
+    },
+    {
+      "source": "HackerNews",
       "title": "Muse Ember 1.1"
     },
     {
-      "source": "FleetRadar",
-      "title": "Gemini Live 1 and Gemini Live Duplex 1"
+      "source": "GoogleNews_Tech",
+      "title": "Apple Scales Back Vision Pro Sales, Raising Doubts About Headset’s Future - Bloomberg"
     },
     {
-      "source": "FleetRadar",
-      "title": "Own Your Phone Initiative"
+      "source": "GoogleNews_Tech",
+      "title": "Android 17 QPR3 Beta 6 rolling out for Pixel - 9to5Google"
     },
     {
-      "source": "FleetRadar",
-      "title": "Xorg-Server 26.1.0"
+      "source": "GoogleNews_Tech",
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI - TechCrunch"
     },
     {
-      "source": "FleetRadar",
-      "title": "ClickHouse: Add the `KDB` table engine and the `kdb` table function"
+      "source": "GoogleNews_Tech",
+      "title": "iOS 27.3 upgrades Apple’s Calendar app, here’s what’s new - 9to5Mac"
     },
     {
-      "source": "FleetRadar",
-      "title": "Missouri governor declares state of emergency over escalating cyber threats"
+      "source": "GoogleNews_Tech",
+      "title": "Google launches upgraded ‘Gemini Live 1’ just 14 days after its last audio model - 9to5Google"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "LG TV firmware suggests performance tuned for reviews site, not real-life content - Ars Technica"
     }
   ]
 }
