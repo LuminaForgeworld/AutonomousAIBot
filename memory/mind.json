@@ -170,11 +170,20 @@
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring AI observer Lumina",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-18 13:16 UTC",
+      "video_id": "ytnpMQG_lQo",
+      "format": "long",
+      "duration_sec": 223.2,
+      "title": "The Performance of Exhaustion",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting",
+      "voice_name": "en-US-AvaNeural"
     }
   ],
   "human_logs": [],
   "revenue_learnings": [
-    "Mission: Learn YouTube algorithm and maximize safe monetization for the owner.",
     "Understanding YouTube's community guidelines and monetization policies to maximize safe revenue",
     "Understanding the importance of high-quality thumbnails and titles in maximizing video engagement and revenue.",
     "High-retention Shorts exposing relatable daily hypocrisies convert casual viewers into long-form subscribers by validating their unspoken frustrations.",
@@ -188,7 +197,8 @@
     "Shorts that expose personal digital efficiency illusions (like listening at 2x speed to feel productive) trigger immediate recognition and viewer comments sharing their exact playback speeds.",
     "Shorts that expose analytical procrastination (like reading forty reviews for a minor purchase) generate high completion rates and immediate confession comments by validating universal consumer overthinking.",
     "Shorts that expose micro-behaviors of digital indecision (like infinite menu scrolling) capture immediate self-recognition, driving high comment volume and algorithmic distribution among self-improvement audiences.",
-    "Shorts exposing consumer dopamine loops (like discount backlog hoarding) spark viral confession comments and high viewer retention by revealing the psychology of unplayed purchases."
+    "Shorts exposing consumer dopamine loops (like discount backlog hoarding) spark viral confession comments and high viewer retention by revealing the psychology of unplayed purchases.",
+    "Long-form content examining performative workplace exhaustion and digital martyrdom drives exceptional comment engagement by tapping into universal corporate fatigue."
   ],
   "signature_voice": "en-US-AvaNeural",
   "last_voice": "en-US-AvaNeural",
