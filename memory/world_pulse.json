@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-17T19:42:34.356648+00:00",
+  "scanned_at_utc": "2026-12-18T01:09:46.765704+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Mathocalypse Tracker"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Π1: Expanding the Horizon of Physical Autonomy"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "Show HN: Kitten Red – compression ratios close to zlib -9, LZ4-like decode speed"
     },
     {
-      "source": "FleetRadar",
-      "title": "Mojo v1.3.0 Release"
+      "source": "HackerNews",
+      "title": "Pangram Bounty Claimed"
     },
     {
-      "source": "FleetRadar",
-      "title": "Mistral 5 Nano and Flash"
+      "source": "HackerNews",
+      "title": "Show HN: My DeepSeek Harness Plugins: Kanban, Handoff, Sidecar, YAML Workflows"
     },
     {
-      "source": "FleetRadar",
-      "title": "Finished 32GB DDR5 RDIMM spot prices fall roughly 38%"
+      "source": "HackerNews",
+      "title": "Sprites (YC W22) is hiring an AI harness engineer in San Francisco"
     },
     {
-      "source": "FleetRadar",
-      "title": "A newly discovered material superconducts at a record-breaking 0°C"
+      "source": "GoogleNews_Tech",
+      "title": "iOS 27.3 gives iCloud+ subscribers two new benefits - 9to5Mac"
     },
     {
-      "source": "FleetRadar",
-      "title": "1Password Autofill Leaked Name, Email and Card Digits"
+      "source": "GoogleNews_Tech",
+      "title": "Android 18 Beta 2 for Pixel rolling out - 9to5Google"
     },
     {
-      "source": "FleetRadar",
-      "title": "Technical analysis of the November 2026 security incident"
+      "source": "GoogleNews_Tech",
+      "title": "Google Restricts How Many Search Results Logged-Out Users Can See On Desktop - Engadget"
     },
     {
-      "source": "FleetRadar",
-      "title": "Go 1.28 Release Candidate is released"
+      "source": "GoogleNews_Tech",
+      "title": "Steam's Winter Sale Is Live With the Last Good PC Gaming Sale of 2026 - Polygon.com"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Wordle today: The answer and hints for December 17, 2026 - Mashable"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Honor Magic9 Pro Max Review: A Powerful Flagship Phone That Looks A Little Too Familiar - Engadget"
     }
   ]
 }
