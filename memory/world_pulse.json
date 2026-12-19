@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-19T01:07:51.802871+00:00",
+  "scanned_at_utc": "2026-12-19T19:05:31.628369+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "Three bugs in Anthropic's verified Rattle parser"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "Next-token prediction in 0.76 milliseconds on a single CPU core"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "Immich v4.0"
+      "source": "FleetRadar",
+      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code"
     },
     {
-      "source": "HackerNews",
-      "title": "GTA VI Now Playable at 30 FPS on Linux"
+      "source": "FleetRadar",
+      "title": "SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say"
     },
     {
-      "source": "HackerNews",
-      "title": "Muse Glimmer 1.5"
+      "source": "FleetRadar",
+      "title": "Capitalism and Inefficient Consumption"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Sam Altman Says Skydive Is the Next iPhone. I Tried It, and It's More Like the iPhone Duo - PCMag"
+      "source": "FleetRadar",
+      "title": "Brilliant Computer Chip Diné Weaving"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "ChatGPT's Voice Mode Can See Now Too - Engadget"
+      "source": "FleetRadar",
+      "title": "Are we over Electron yet?"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Smartphones have been two-handed devices for years—wide foldables make it official - Ars Technica"
+      "source": "FleetRadar",
+      "title": "New antibiotic found in Canadian soil targets bacteria that causes tuberculosis"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension - TechCrunch"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Leaked specs reveal a better processor and battery life for the Google Pixel 11a - The Verge"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Googlebook just got a massive desktop app upgrade with the new Apps Lab preview - Chrome Unboxed"
+      "source": "FleetRadar",
+      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks"
     }
   ]
 }
