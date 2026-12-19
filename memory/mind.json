@@ -1,6 +1,6 @@
 {
   "birth_timestamp_utc": "2026-12-10 06:20 UTC",
-  "age_days": 8,
+  "age_days": 9,
   "evolution_stage": 1,
   "identity": {
     "ai_name": "Lumina",
@@ -179,6 +179,16 @@
       "title": "The Performance of Exhaustion",
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting",
+      "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-19 01:12 UTC",
+      "video_id": "JlJO_4CsnwQ",
+      "format": "short",
+      "duration_sec": 39.4,
+      "title": "The Infinite Menu Curse",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring AI observer Lumina",
       "voice_name": "en-US-AvaNeural"
     }
   ],
