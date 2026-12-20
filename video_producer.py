@@ -47,6 +47,67 @@ def _fallback_scene_image(prompt, style, size):
         )
     return im.filter(ImageFilter.GaussianBlur(radius=2))
 
+import hashlib
+import math
+import struct
+from PIL import ImageFilter
+
+def _lumina_asset_pair(pose: str):
+    ad = Path(__file__).resolve().parent / "assets"
+    p = str(pose or "smirk").lower()
+    for k in [p, "smirk", "mocking", "thinking", "warning", "shocked"]:
+        c = ad / f"lumina_{k}.png"
+        o = ad / f"lumina_{k}_open.png"
+        if c.exists():
+            return c, (o if o.exists() else c)
+    return None, None
+
+def _extract_voice_segments(audio_path: str, threshold: float = 0.22):
+    try:
+        raw = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-i", str(audio_path), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"
+        ])
+        n = len(raw) // 2
+        if n < 400:
+            return []
+        samples = struct.unpack("<" + "h" * n, raw)
+        win = 400
+        rms_list = []
+        peak = 1.0
+        for i in range(0, n, win):
+            chunk = samples[i:i+win]
+            if not chunk:
+                break
+            r = math.sqrt(sum(v * v for v in chunk) / len(chunk))
+            rms_list.append(r)
+            if r > peak:
+                peak = r
+        segs, in_seg, st = [], False, 0.0
+        for idx, r in enumerate(rms_list):
+            t = idx * 0.05
+            talking = (r / peak) > threshold
+            if talking and not in_seg:
+                st, in_seg = t, True
+            elif not talking and in_seg:
+                segs.append((st, t))
+                in_seg = False
+        if in_seg:
+            segs.append((st, len(rms_list) * 0.05))
+        merged = []
+        for a, b in segs:
+            if merged and a - merged[-1][1] < 0.08:
+                merged[-1] = (merged[-1][0], b)
+            elif b - a >= 0.04:
+                merged.append((a, b))
+        return merged[:45]
+    except Exception:
+        return []
+
+def _build_talk_enable_expr(segs):
+    if not segs:
+        return ""
+    return "+".join(f"between(t,{a:.2f},{b:.2f})" for a, b in segs)
+
 def gen_scene_image(prompt, style, out_path, size, include_character=True):
     import os, time
     creds = load_env()
@@ -71,9 +132,9 @@ def gen_scene_image(prompt, style, out_path, size, include_character=True):
     if not include_character: clean_prompt = clean_prompt.replace('Lumina', 'a human').replace('lumina', 'a human')
     prefix = f'{anchor}, smooth featureless obsidian black metallic faceplate with NO mouth and NO lips. ' if anchor else ''
     full_prompt = (
-        f'{prefix}Scene depicting: {clean_prompt}, sharp focus, crisp fine detail, clean edges, high-detail 3D render. '
-        f'Lighting/color mood: {style}. '
-        'LOCKED RENDER STYLE: Consistent 3D stylized Arcane-style cinematic render, painterly 3D textures, dramatic rim lighting, NEVER photorealistic photo, NEVER flat 2D cartoon. Clean visual composition, '
+        f'High-contrast neo-noir modern editorial film photograph depicting: {clean_prompt}. '
+        f'Atmosphere and color grading: {style}, crisp cool urban lighting, dramatic shadows, shallow depth of field, authentic real-world cinema look. '
+        'NEVER 3D CGI, NEVER plastic AI render, NEVER cartoon, NEVER sci-fi clutter. Clean framing, '
         'STRICTLY NO text, NO letters, NO words, NO numbers, NO charts, NO diagrams, NO watermark'
     )
     raw_img = None
@@ -131,48 +192,55 @@ def make_overlay(size, text, accent_rgb, out_path, comment=None, pos="bottom", s
 
     if comment and comment.get("text"):
         author = str(comment.get("author", "Viewer")).lstrip("@").strip()[:24] or "Viewer"
-        ctext = textwrap.fill(str(comment.get("text", "")).strip()[:105], width=30 if is_vert else 42)
-        f_au, f_ct = load_font(28 if is_vert else 24), load_font(32 if is_vert else 28)
-        cbbox = dr.multiline_textbbox((0, 0), ctext, font=f_ct, spacing=6)
+        ctext = textwrap.fill(str(comment.get("text", "")).strip()[:105], width=28 if is_vert else 40)
+        f_au, f_ct = load_font(28 if is_vert else 24), load_font(30 if is_vert else 26)
+        cbbox = dr.multiline_textbbox((0, 0), ctext, font=f_ct, spacing=8)
         ctw, cth = cbbox[2] - cbbox[0], cbbox[3] - cbbox[1]
         aubbox = dr.textbbox((0, 0), f"@{author}:", font=f_au)
         auw, auh = aubbox[2] - aubbox[0], aubbox[3] - aubbox[1]
-        pad_x, pad_y = 24, 18
-        box_w = min(int(w * (0.86 if is_vert else 0.44)), max(ctw, auw) + pad_x * 2 + 12)
-        box_h = auh + cth + pad_y * 2 + 14
+        pad_x, pad_y = 26, 20
+        box_w = min(int(w * (0.88 if is_vert else 0.44)), max(ctw, auw) + pad_x * 2)
+        box_h = auh + cth + pad_y * 2 + 16
         bx = (w - box_w) // 2 if is_vert else int(w * 0.03)
         by = int(h * 0.09) if is_vert else int(h * 0.04)
         if pos_key == "top" and is_vert:
             by = int(h * 0.22)
-        dr.rounded_rectangle([bx, by, bx + box_w, by + box_h], radius=20, fill=(14, 14, 20, 225), outline=accent_rgb + (255,), width=3)
-        dr.text((bx + pad_x, by + pad_y), f"@{author}:", font=f_au, fill=accent_rgb + (255,))
-        dr.multiline_text((bx + pad_x, by + pad_y + auh + 10), ctext, font=f_ct, fill=(248, 248, 252, 255), spacing=6)
+        dr.rounded_rectangle([bx, by, bx + box_w, by + box_h], radius=20, fill=(14, 14, 20, 228), outline=accent_rgb + (255,), width=3)
+        dr.text((bx + pad_x - aubbox[0], by + pad_y - aubbox[1]), f"@{author}:", font=f_au, fill=accent_rgb + (255,))
+        dr.multiline_text((bx + pad_x - cbbox[0], by + pad_y + auh + 12 - cbbox[1]), ctext, font=f_ct, fill=(248, 248, 252, 255), spacing=8)
 
-    clean = str(text or "").strip()
+    clean = "".join(c for c in str(text or "").strip() if ord(c) < 128).strip()
     if clean:
-        f_sub = load_font(54 if is_vert else 48)
-        clean = "".join(c for c in clean if ord(c) < 128).strip(); wrapped = textwrap.fill(clean.upper(), width=16 if is_vert else 32)
-        bbox = dr.multiline_textbbox((0, 0), wrapped, font=f_sub, align="center", spacing=8)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        if tw + 80 > w:
-            f_sub = load_font(42 if is_vert else 38)
-            wrapped = textwrap.fill(clean.upper(), width=18 if is_vert else 36)
-            bbox = dr.multiline_textbbox((0, 0), wrapped, font=f_sub, align="center", spacing=8)
+        max_box_w = int(w * (0.86 if is_vert else 0.72))
+        pad_x, pad_y = (30, 20) if is_vert else (36, 22)
+        fs = 50 if is_vert else 44
+        wrap_w = 16 if is_vert else 30
+        while fs >= 28:
+            f_sub = load_font(fs)
+            wrapped = textwrap.fill(clean.upper(), width=wrap_w)
+            bbox = dr.multiline_textbbox((0, 0), wrapped, font=f_sub, align="center", spacing=10)
             tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        tx = max(36, (w - tw) // 2)
+            if tw + pad_x * 2 <= max_box_w:
+                break
+            fs -= 3
+        box_w = tw + pad_x * 2
+        box_h = th + pad_y * 2
+        bx = (w - box_w) // 2
         if pos_key == "top":
-            ty = int(h * (0.11 if is_vert else 0.06))
+            by = int(h * (0.10 if is_vert else 0.05))
         else:
-            ty = int(h * (0.76 if is_vert else 0.84)) - th // 2
+            by = int(h * (0.76 if is_vert else 0.85)) - box_h // 2
+        by = max(20, min(h - box_h - 20, by))
         st = str(sub_style or "box").lower().strip()
         if st != "outline":
-            rad = 999 if st == "pill" else 18
-            dr.rounded_rectangle([max(16, tx - 26), max(16, ty - 16), min(w - 16, tx + tw + 26), min(h - 16, ty + th + 16)], radius=rad, fill=(10, 10, 16, 210), outline=accent_rgb + (220,), width=2)
-        dr.multiline_text((tx + 3, ty + 3), wrapped, font=f_sub, fill=(0, 0, 0, 235), align="center", spacing=8)
-        dr.multiline_text((tx, ty), wrapped, font=f_sub, fill=accent_rgb + (255,), align="center", spacing=8)
+            rad = min(box_h // 2, 28) if st == "pill" else 20
+            dr.rounded_rectangle([bx, by, bx + box_w, by + box_h], radius=rad, fill=(10, 11, 16, 220), outline=accent_rgb + (235,), width=2)
+        draw_x = bx + pad_x - bbox[0]
+        draw_y = by + pad_y - bbox[1]
+        dr.multiline_text((draw_x + 2, draw_y + 3), wrapped, font=f_sub, fill=(0, 0, 0, 235), align="center", spacing=10)
+        dr.multiline_text((draw_x, draw_y), wrapped, font=f_sub, fill=(250, 250, 252, 255), align="center", spacing=10)
     ov.save(out_path)
     return out_path
-
 
 def _short_thumbnail_hook(plan):
     raw = str(plan.get("thumbnail_hook") or "").strip()
@@ -182,17 +250,23 @@ def _short_thumbnail_hook(plan):
     parts = raw.upper().split()
     return " ".join(parts[:4])[:28]
 
-def build_lumina_thumbnail(plan, first_bg, accent_rgb, out_path):
-    is_short = "short" in str(plan.get("format", "short")).lower()
-    style = str(plan.get("visual_style", "Sharp Editorial Satire"))
-    t_prompt = str(plan.get("thumbnail_prompt") or "").strip()
-    src_bg = first_bg
-    if not is_short and t_prompt:
-        cand_path = out_path.with_name("thumb_scene_raw.png")
-        gen_scene_image(t_prompt, style, cand_path, (1280, 720))
-        if cand_path.exists():
-            src_bg = cand_path
-    return make_thumbnail(src_bg, _short_thumbnail_hook(plan), accent_rgb, out_path)
+def _apply_side_vignette(im_rgb, side="left", max_alpha=190, fade_width=760):
+    w, h = im_rgb.size
+    grad = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    gdr = ImageDraw.Draw(grad)
+    if side == "right":
+        start_x = max(0, w - fade_width)
+        for x in range(start_x, w):
+            t = (x - start_x) / float(max(1, w - start_x))
+            alpha = int(max_alpha * (t ** 1.35))
+            gdr.line([(x, 0), (x, h)], fill=(8, 10, 16, alpha))
+    else:
+        end_x = min(w, fade_width)
+        for x in range(0, end_x):
+            t = (end_x - x) / float(max(1, end_x))
+            alpha = int(max_alpha * (t ** 1.35))
+            gdr.line([(x, 0), (x, h)], fill=(8, 10, 16, alpha))
+    return Image.alpha_composite(im_rgb.convert("RGBA"), grad)
 
 def _split_thumb_lines(text):
     words = [w for w in str(text or "").strip().split() if w]
@@ -205,45 +279,164 @@ def _split_thumb_lines(text):
     mid = (len(words) + 1) // 2
     return [" ".join(words[:mid]), " ".join(words[mid:])]
 
-def _apply_left_vignette(im_rgb, max_alpha=225, fade_end_x=780):
-    w, h = im_rgb.size
+def _render_gradient_text_layer(size, pos, text, font, top_rgb, bot_rgb, stroke_w):
+    w, h = size
+    mask = Image.new("L", (w, h), 0)
+    mdr = ImageDraw.Draw(mask)
+    mdr.text(pos, text, font=font, fill=255)
+    bbox = mdr.textbbox(pos, text, font=font)
+    y0, y1 = max(0, bbox[1]), min(h, bbox[3])
     grad = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     gdr = ImageDraw.Draw(grad)
-    for x in range(0, min(w, fade_end_x)):
-        t = x / float(fade_end_x)
-        alpha = int(max_alpha * ((1.0 - t) ** 1.45))
-        gdr.line([(x, 0), (x, h)], fill=(8, 10, 16, alpha))
-    return Image.alpha_composite(im_rgb.convert("RGBA"), grad).convert("RGB")
+    span = max(1, y1 - y0)
+    for y in range(y0, y1 + 1):
+        t = (y - y0) / float(span)
+        r = int(top_rgb[0] + (bot_rgb[0] - top_rgb[0]) * t)
+        g = int(top_rgb[1] + (bot_rgb[1] - top_rgb[1]) * t)
+        b = int(top_rgb[2] + (bot_rgb[2] - top_rgb[2]) * t)
+        gdr.line([(bbox[0], y), (bbox[2], y)], fill=(r, g, b, 255))
+    fill_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    fill_layer.paste(grad, (0, 0), mask)
+    stroke_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    sdr = ImageDraw.Draw(stroke_layer)
+    sdr.text(pos, text, font=font, fill=(10, 12, 18, 255), stroke_width=stroke_w, stroke_fill=(10, 12, 18, 255))
+    return Image.alpha_composite(stroke_layer, fill_layer)
 
-def make_thumbnail(bg_path, title, accent_rgb, out_path):
-    im = ImageOps.fit(Image.open(bg_path).convert("RGB"), (1280, 720), Image.LANCZOS)
-    im = _apply_left_vignette(im, max_alpha=225, fade_end_x=780)
-    dr = ImageDraw.Draw(im)
-    lines = [ln.upper() for ln in _split_thumb_lines(str(title)[:40])]
-    font_size = 118
-    fnt = load_font(font_size)
-    while font_size > 64:
-        fnt = load_font(font_size)
-        max_w = max(dr.textbbox((0, 0), ln, font=fnt, stroke_width=4)[2] for ln in lines)
-        if max_w <= 610:
-            break
-        font_size -= 6
-    line_boxes = [dr.textbbox((0, 0), ln, font=fnt, stroke_width=4) for ln in lines]
-    line_heights = [b[3] - b[1] for b in line_boxes]
-    gap = 18
-    total_h = sum(line_heights) + gap * (len(lines) - 1)
-    start_y = max(110, (720 - total_h) // 2)
-    x = 56
-    # Minimal editorial accent bar above headline
-    dr.rounded_rectangle([x, start_y - 30, x + 88, start_y - 20], radius=5, fill=accent_rgb)
+def make_thumbnail(bg_path, title, accent_rgb, out_path, text_side="left", palette=None):
+    im_rgb = ImageOps.fit(Image.open(bg_path).convert("RGB"), (1280, 720), Image.LANCZOS)
+    base = _apply_side_vignette(im_rgb, side=text_side, max_alpha=190, fade_width=760)
+    lines = [ln.upper() for ln in _split_thumb_lines(str(title)[:38])]
+
+    if text_side == "right":
+        col_left, col_right = 610, 1225
+    else:
+        col_left, col_right = 55, 670
+    target_w = col_right - col_left
+    col_center = (col_left + col_right) // 2
+    stroke_w = 8
+    tmp_dr = ImageDraw.Draw(base)
+
+    line_specs = []
+    for ln in lines:
+        fs = 138
+        fnt = load_font(fs)
+        while fs > 64:
+            fnt = load_font(fs)
+            b = tmp_dr.textbbox((0, 0), ln, font=fnt, stroke_width=stroke_w)
+            if (b[2] - b[0]) <= target_w:
+                break
+            fs -= 4
+        b = tmp_dr.textbbox((0, 0), ln, font=fnt, stroke_width=stroke_w)
+        line_specs.append((ln, fnt, b, b[2] - b[0], b[3] - b[1]))
+
+    gap = 22
+    total_h = sum(sp[4] for sp in line_specs) + gap * (len(line_specs) - 1)
+    start_y = max(95, (720 - total_h) // 2)
+
+    glow_layer = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+    extrude_layer = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+    fg_layer = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+    gdr = ImageDraw.Draw(glow_layer)
+    edr = ImageDraw.Draw(extrude_layer)
+
+    top_accent, bot_accent, glow_rgb = palette or ((90, 240, 255), (0, 165, 225), (0, 210, 255))
+
     cur_y = start_y
-    for idx, ln in enumerate(lines):
-        color = (255, 255, 255) if idx == 0 else accent_rgb
-        dr.text((x + 6, cur_y + 7), ln, font=fnt, fill=(0, 0, 0), stroke_width=5, stroke_fill=(0, 0, 0))
-        dr.text((x, cur_y), ln, font=fnt, fill=color, stroke_width=4, stroke_fill=(10, 12, 18))
-        cur_y += line_heights[idx] + gap
-    im.save(out_path, quality=95)
+    for idx, (ln, fnt, b, lw, lh) in enumerate(line_specs):
+        x = col_center - (lw // 2) - b[0]
+        y = cur_y - b[1]
+        glow_col = (0, 0, 0, 235) if idx == 0 else (glow_rgb[0], glow_rgb[1], glow_rgb[2], 140)
+        gdr.text((x, y + 8), ln, font=fnt, fill=glow_col, stroke_width=stroke_w + 10, stroke_fill=glow_col)
+        for d in range(8, 0, -2):
+            edr.text((x + d // 2, y + d), ln, font=fnt, fill=(8, 10, 16, 220), stroke_width=stroke_w, stroke_fill=(8, 10, 16, 220))
+        top_c, bot_c = ((255, 255, 255), (220, 226, 236)) if idx == 0 else (top_accent, bot_accent)
+        line_img = _render_gradient_text_layer((1280, 720), (x, y), ln, fnt, top_c, bot_c, stroke_w)
+        fg_layer = Image.alpha_composite(fg_layer, line_img)
+        cur_y += lh + gap
+
+    glow_layer = glow_layer.filter(ImageFilter.GaussianBlur(radius=16))
+    out_im = Image.alpha_composite(base, glow_layer)
+    out_im = Image.alpha_composite(out_im, extrude_layer)
+    out_im = Image.alpha_composite(out_im, fg_layer).convert("RGB")
+    out_im.save(out_path, quality=95)
     return out_path
+
+def build_lumina_thumbnail(plan, first_bg, accent_rgb, out_path):
+    is_short = "short" in str(plan.get("format", "short")).lower()
+    style = str(plan.get("visual_style", "High-Contrast Neo-Noir Editorial"))
+    t_prompt = str(plan.get("thumbnail_prompt") or "").strip()
+    src_bg = first_bg
+
+    if not is_short and t_prompt:
+        cand_path = out_path.with_name("thumb_scene_raw.png")
+        bg_prompt = (
+            f"{t_prompt}, clean atmospheric storytelling background, moody neo-noir lighting, "
+            f"subtle depth of field, NO human face in foreground, strictly zero text, no letters, no watermark"
+        )
+        try:
+            gen_scene_image(bg_prompt, style, cand_path, (1280, 720), include_character=False)
+            if cand_path.exists():
+                src_bg = cand_path
+        except Exception:
+            pass
+
+    pose_cycle = ["smirk", "mocking", "warning", "shocked", "thinking"]
+    palettes = [
+        ((90, 240, 255), (0, 165, 225), (0, 210, 255)),   # Electric Cyan
+        ((255, 85, 100), (210, 20, 50), (255, 45, 70)),   # Neon Crimson
+        ((190, 255, 90), (110, 205, 30), (150, 235, 50)), # Acid Lime
+        ((235, 242, 255), (165, 185, 215), (140, 180, 240)), # Ice Silver
+    ]
+    seed_val = int(hashlib.md5(str(plan.get("title") or plan.get("topic") or out_path.stem).encode("utf-8")).hexdigest()[:8], 16)
+    state_file = Path(__file__).resolve().parent / "memory" / "thumb_state.json"
+    last_state = {}
+    try:
+        if state_file.exists():
+            last_state = json.loads(state_file.read_text(encoding="utf-8"))
+    except Exception:
+        last_state = {}
+
+    last_side = str(last_state.get("text_side") or "")
+    last_pose = str(last_state.get("pose") or "")
+    last_pal = int(last_state.get("palette_idx", -1))
+
+    text_side = ("left" if last_side == "right" else "right") if last_side in ("left", "right") else ("left" if seed_val % 2 == 0 else "right")
+    avail_poses = [p for p in pose_cycle if p != last_pose] or pose_cycle
+    pose = avail_poses[seed_val % len(avail_poses)]
+    avail_pals = [idx for idx in range(len(palettes)) if idx != last_pal] or list(range(len(palettes)))
+    pal_idx = avail_pals[(seed_val // 3) % len(avail_pals)]
+    palette = palettes[pal_idx]
+
+    try:
+        state_file.parent.mkdir(parents=True, exist_ok=True)
+        state_file.write_text(json.dumps({"text_side": text_side, "pose": pose, "palette_idx": pal_idx}, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+    char_closed, _ = _lumina_asset_pair(pose)
+    if char_closed and char_closed.exists():
+        canvas = ImageOps.fit(Image.open(src_bg).convert("RGBA"), (1280, 720), Image.LANCZOS)
+        ch = Image.open(char_closed).convert("RGBA")
+        target_h = 700
+        scale = target_h / float(max(1, ch.height))
+        ch = ch.resize((max(1, int(ch.width * scale)), target_h), Image.LANCZOS)
+        cx = 22 if text_side == "right" else (1280 - ch.width - 22)
+        cy = 720 - ch.height
+
+        glow_rgb = palette[2]
+        backlight = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+        bdr = ImageDraw.Draw(backlight)
+        gx, gy = cx + ch.width // 2, cy + int(ch.height * 0.42)
+        bdr.ellipse((gx - 290, gy - 320, gx + 290, gy + 320), fill=(glow_rgb[0], glow_rgb[1], glow_rgb[2], 135))
+        backlight = backlight.filter(ImageFilter.GaussianBlur(radius=95))
+
+        canvas = Image.alpha_composite(canvas, backlight)
+        canvas.alpha_composite(ch, (cx, cy))
+        raw_bg = out_path.with_name("thumb_lumina_comp.png")
+        canvas.convert("RGB").save(raw_bg, quality=95)
+        return make_thumbnail(raw_bg, _short_thumbnail_hook(plan), accent_rgb, out_path, text_side=text_side, palette=palette)
+
+    return make_thumbnail(src_bg, _short_thumbnail_hook(plan), accent_rgb, out_path, text_side=text_side, palette=palette)
 
 def render_video(plan, audio_info, work_dir):
     q, work_dir = chr(39), Path(work_dir)
@@ -252,15 +445,18 @@ def render_video(plan, audio_info, work_dir):
     accent = parse_hex(plan.get("subtitle_hex_color", "#FF8A1C"))
     sub_pos, sub_style = plan.get("subtitle_position", "bottom"), plan.get("subtitle_style", "box")
     style = str(plan.get("visual_style", "Sharp Editorial Satire"))
+    z_step = 0.0026 if is_short else 0.0013
+    z_max = 1.18 if is_short else 1.12
+    p_step = 1.6 if is_short else 0.7
     motions = [
-        f"z={q}min(zoom+0.0012,1.12){q}:x={q}iw/2-(iw/zoom/2){q}:y={q}ih/2-(ih/zoom/2){q}",
-        f"z={q}if(eq(on,1),1.12,max(1.0,zoom-0.0012)){q}:x={q}iw/2-(iw/zoom/2){q}:y={q}ih/2-(ih/zoom/2){q}",
-        f"z=1.10:x={q}on*0.6{q}:y={q}ih/2-(ih/zoom/2){q}",
-        f"z=1.10:x={q}max(0,iw-iw/zoom-on*0.6){q}:y={q}ih/2-(ih/zoom/2){q}",
+        f"z={q}min(zoom+{z_step},{z_max}){q}:x={q}iw/2-(iw/zoom/2){q}:y={q}ih/2-(ih/zoom/2){q}",
+        f"z={q}if(eq(on,1),{z_max},max(1.0,zoom-{z_step})){q}:x={q}iw/2-(iw/zoom/2){q}:y={q}ih/2-(ih/zoom/2){q}",
+        f"z=1.14:x={q}on*{p_step}{q}:y={q}ih/2-(ih/zoom/2){q}",
+        f"z=1.14:x={q}max(0,iw-iw/zoom-on*{p_step}){q}:y={q}ih/2-(ih/zoom/2){q}",
     ]
     clips, first_bg = [], None
     for i, sc in enumerate(plan.get("scenes", [])):
-        bg = gen_scene_image(sc.get("visual_prompt", "ironic human behavior observed from outside"), style, work_dir / f"bg_{i}.png", (w, h), include_character=(i == 0))
+        bg = gen_scene_image(sc.get("visual_prompt", "ironic human behavior observed from outside"), style, work_dir / f"bg_{i}.png", (w, h), include_character=False)
         if first_bg is None:
             first_bg = bg
         dur = float(audio_info["durations"][i])
@@ -279,14 +475,37 @@ def render_video(plan, audio_info, work_dir):
         cmd = ["ffmpeg", "-y", "-i", str(bg)]
         for ov_p in ov_paths:
             cmd.extend(["-i", str(ov_p)])
-        fc_parts = [f"[0:v]zoompan={motions[i % len(motions)]}:d={frames}:s={w}x{h}:fps=30,format=rgba[v0]"]
+        fc_parts = [f"[0:v]zoompan={motions[i % len(motions)]}:d={frames}:s={w}x{h}:fps=30,vignette=PI/5,format=rgba[v0]"]
         step_t = dur / max(1, len(ov_paths))
         for ci in range(len(ov_paths)):
             st_t = ci * step_t
             en_t = (ci + 1) * step_t + 0.05
             fc_parts.append(f"[{ci+1}:v]format=rgba[ov{ci}]")
             fc_parts.append(f"[v{ci}][ov{ci}]overlay=0:0:enable={q}between(t,{st_t:.3f},{en_t:.3f}){q}[v{ci+1}]")
-        fc_parts.append(f"[v{len(ov_paths)}]format=yuv420p[v]")
+        show_lumina = (i == 0) or (i % 3 == 0)
+        pose_cycle = ["smirk", "mocking", "thinking", "warning", "shocked"]
+        ch_c, ch_o = _lumina_asset_pair(sc.get("character_pose") or sc.get("emotion") or pose_cycle[i % len(pose_cycle)])
+        master_aud = audio_info.get("master_audio")
+        segs = _extract_voice_segments(master_aud) if (show_lumina and ch_c and master_aud and Path(master_aud).exists()) else []
+        talk_expr = _build_talk_enable_expr(segs)
+        cur_label = f"v{len(ov_paths)}"
+        if show_lumina and ch_c and ch_c.exists():
+            idx_c = 1 + len(ov_paths)
+            idx_o = 2 + len(ov_paths)
+            cmd.extend(["-loop", "1", "-t", f"{dur:.3f}", "-i", str(ch_c)])
+            cmd.extend(["-loop", "1", "-t", f"{dur:.3f}", "-i", str(ch_o if (ch_o and ch_o.exists()) else ch_c)])
+            ch_h = int(h * 0.56)
+            ch_x = "W-w-32" if (i % 2 == 0) else "32"
+            ch_y = "H-h+12+8*sin(t*2.4)"
+            fc_parts.append(f"[{idx_c}:v]format=rgba,scale=-1:{ch_h}[lc]")
+            fc_parts.append(f"[{idx_o}:v]format=rgba,scale=-1:{ch_h}[lo]")
+            if talk_expr:
+                fc_parts.append(f"[{cur_label}][lc]overlay=x={q}{ch_x}{q}:y={q}{ch_y}{q}:enable={q}not({talk_expr}){q}:shortest=1[l1]")
+                fc_parts.append(f"[l1][lo]overlay=x={q}{ch_x}{q}:y={q}{ch_y}{q}:enable={q}{talk_expr}{q}:shortest=1[l2]")
+            else:
+                fc_parts.append(f"[{cur_label}][lc]overlay=x={q}{ch_x}{q}:y={q}{ch_y}{q}:shortest=1[l2]")
+            cur_label = "l2"
+        fc_parts.append(f"[{cur_label}]format=yuv420p[v]")
         cmd.extend([
             "-filter_complex", ";".join(fc_parts), "-map", "[v]",
             "-t", f"{dur:.3f}", "-r", "30",
@@ -296,10 +515,36 @@ def render_video(plan, audio_info, work_dir):
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         clips.append(clip)
 
-    vlist = work_dir / "video_concat.txt"
-    vlist.write_text(chr(10).join(f"file {q}{c.resolve().as_posix()}{q}" for c in clips), encoding="utf-8")
     merged = work_dir / "merged_video.mp4"
-    subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c", "copy", str(merged)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    xfade_ok = False
+    if len(clips) > 1:
+        try:
+            td = 0.40
+            transitions = ["dissolve", "smoothleft", "smoothright", "fadeblack", "wipeleft", "slidedown", "slideup"]
+            cmd_xf = ["ffmpeg", "-y"]
+            for c in clips:
+                cmd_xf.extend(["-i", str(c)])
+            fc_xf = []
+            prev = "[0:v]"
+            offset = max(0.2, float(audio_info["durations"][0]) - td)
+            for idx in range(1, len(clips)):
+                tr = transitions[(idx - 1) % len(transitions)]
+                out_lbl = f"[xf{idx}]" if idx < len(clips) - 1 else "[vout]"
+                fc_xf.append(f"{prev}[{idx}:v]xfade=transition={tr}:duration={td:.2f}:offset={offset:.3f}{out_lbl}")
+                prev = out_lbl
+                offset += max(0.2, float(audio_info["durations"][idx]) - td)
+            cmd_xf.extend([
+                "-filter_complex", ";".join(fc_xf), "-map", "[vout]",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", str(merged)
+            ])
+            subprocess.run(cmd_xf, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            xfade_ok = merged.exists() and merged.stat().st_size > 10000
+        except Exception:
+            xfade_ok = False
+    if not xfade_ok:
+        vlist = work_dir / "video_concat.txt"
+        vlist.write_text(chr(10).join(f"file {q}{c.resolve().as_posix()}{q}" for c in clips), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c", "copy", str(merged)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     final_mp4 = work_dir / "final_video.mp4"
     subprocess.run([
         "ffmpeg", "-y", "-i", str(merged), "-i", str(audio_info["master_audio"]),
