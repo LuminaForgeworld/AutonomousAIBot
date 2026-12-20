@@ -4,7 +4,7 @@ from free_will_director import ask_llm_json, load_env, normalize_format
 HARD_BANNED = ["kill yourself", "commit suicide", "terrorist attack", "heil hitler", "child abuse"]
 
 AD_UNFRIENDLY_RE = re.compile(r"\b(porn\w*|masturbat\w*|orgasm\w*|fetish\w*|fuck\w*|shit\w*|bullshit|bitch\w*|asshole\w*|bastard\w*|cunt\w*|whore\w*|slut\w*|cocaine|heroin|methamphetamine|rape|raping)\b", re.I)
-SHORT_MIN_SCENES, SHORT_MAX_SCENES = 4, 7
+SHORT_MIN_SCENES, SHORT_MAX_SCENES = 12, 7
 SHORT_MIN_WORDS, SHORT_MAX_WORDS = 78, 142
 LONG_MIN_SCENES, LONG_MAX_SCENES = 9, 15
 LONG_MIN_WORDS, LONG_MAX_WORDS = 600, 1250
@@ -84,7 +84,7 @@ def check_script_policy(plan, recent_titles=None, allowed_formats=None):
             return {
                 "approved": False,
                 "reason": f"Short scene count out of range ({len(scenes)}, need {SHORT_MIN_SCENES}-{SHORT_MAX_SCENES})",
-                "fix_suggestion": "Write 5 to 6 punchy scenes for a 30-55 second Short.",
+                "fix_suggestion": "Write 8 to 11 fast-paced scenes for a 30-55 second Short.",
             }
         if word_count < SHORT_MIN_WORDS or word_count > SHORT_MAX_WORDS:
             return {
