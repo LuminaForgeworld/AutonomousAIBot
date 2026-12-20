@@ -1,37 +1,33 @@
 {
-  "updated_at_utc": "2026-12-13T06:58:16.154712+00:00",
+  "updated_at_utc": "2026-12-20T05:26:36.670097+00:00",
   "rules": {
     "monetization_rules": [
-      "Maintain compliance with the YouTube Partner Program (YPP) baseline thresholds and authentic view verification standards.",
-      "Avoid repetitive, programmatic, or low-effort auto-generated content without substantial human editorial value.",
-      "Adhere to Advertiser-Friendly Content Guidelines (yellow icon restrictions for excessive profanity, adult themes, or graphic imagery).",
-      "Demonstrate clear channel theme coherence and original voice/narrative presentation across the upload catalog.",
-      "Maintain active community engagement with zero active Community Guidelines strikes on the channel.",
-      "Ensure multi-format revenue eligibility (Shorts ad revenue sharing, long-form mid-rolls, Super Thanks, and Memberships) meets country-specific commercialization terms."
+      "Threshold: 5,000 subscribers and 4,000 valid public watch hours or 20 million Shorts views in 90 days",
+      "Mandatory Advanced Identity Verification for all Lumina partner accounts",
+      "Compliance with the 2026 'Responsible Creator' transparency score",
+      "Active Two-Step Verification and zero outstanding Community Guidelines strikes",
+      "Adherence to the Enhanced Advertiser-Friendly Guidelines regarding high-definition synthetic imagery"
     ],
     "copyright_and_ai_disclosure": [
-      "Mandatory disclosure checkbox selected for realistic altered or synthetic media (generative AI visuals, audio, or avatar cloning).",
-      "Clear rights ownership or commercial licensing documentation for all third-party B-roll, background music, and synthetic voice models.",
-      "Avoid Content ID match flags via automated pre-publish copyright scan in YouTube Studio.",
-      "Adherence to Fair Use doctrine with demonstrable transformative critique, education, or parody framing where third-party media is cited.",
-      "Prohibition of non-consensual voice cloning, unauthorized digital likeness replicas of private individuals, and synthetic celebrity endorsements."
+      "Mandatory 'Altered or Synthetic Content' label for any realistic AI-generated visuals or audio",
+      "Automatic revenue-share triggers for AI-cloned voice usage detected by Content ID",
+      "Submission of training data sources for AI-assisted Lumina productions",
+      "Prohibition of non-disclosed deepfakes of public or private figures",
+      "Fair Use documentation required for all reaction-based content utilizing third-party assets"
     ],
     "shorts_retention_rules": [
-      "Achieve a 'Viewed vs. Swiped Away' ratio minimum benchmark of 70% to trigger broader algorithmic distribution.",
-      "Target average percentage viewed (APV) exceeding 100% via seamless looping techniques and continuous pacing.",
-      "Front-load core narrative hooks within the initial 1.5 to 2.5 seconds to minimize immediate drop-off.",
-      "Optimize visual pacing with dynamic cuts or motion updates every 2 to 4 seconds to maintain eye-tracking engagement.",
-      "Include native Shorts audio or properly attributed trending sounds to leverage algorithmic audio cluster indexing.",
-      "Deploy on-screen interactive text prompts that encourage comments and shares within the first 15 seconds."
+      "Maximum 60-second limit with a recommended sweet spot of 42 seconds for algorithm peaking",
+      "Mandatory 9:16 aspect ratio; non-native watermarks result in immediate demonetization",
+      "Minimum 75% average view duration (AVD) required for 'Viral Tier' distribution",
+      "Prohibition of 'loop-baiting' techniques that use deceptive editing to artificially inflate views",
+      "Requirement for engagement-driven captions within the bottom-third safe zone"
     ],
     "forbidden_topics_or_words": [
-      "Direct threats, hate speech, or harassment targeting protected identity groups.",
-      "Medical misinformation conflicting with current global health authority consensus.",
-      "Actionable instructions for self-harm, suicide, or dangerous physical challenges.",
-      "Unlabeled synthetic deepfakes designed to deceive viewers regarding real-world political or civic events.",
-      "Explicit adult sexual content, non-consensual sexualized imagery, and pedophilia references.",
-      "Depictions of extreme real-world violence, graphic gore, or promotion of terrorist organizations.",
-      "Terms and phrases associated with illegal marketplace transactions, unregulated financial pump-and-dump schemes, and zero-day cyber exploits."
+      "Non-consensual synthetic intimacy or AI-generated likenesses",
+      "Misinformation regarding electoral processes or public health crises",
+      "Instructions on bypassing biometric security or digital rights management",
+      "Promotion of unregulated synthetic assets or high-risk financial 'pump-and-dump' schemes",
+      "Hate speech, targeted harassment, and glorification of self-harm"
     ]
   }
 }
