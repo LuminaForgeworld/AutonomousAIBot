@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-19T19:05:31.628369+00:00",
+  "scanned_at_utc": "2026-12-20T01:06:06.772512+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Finding a zero-day RCE in Zoom's custom video codec"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Don't pay Claude API rates"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "SSHush – a policy-aware SSH agent"
     },
     {
-      "source": "FleetRadar",
-      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code"
+      "source": "HackerNews",
+      "title": "Signal Desktop Retains Contact Info After You Delete a Chat"
     },
     {
-      "source": "FleetRadar",
-      "title": "SoCal cop tracked wife with Flock cameras for 2 years, prosecutors say"
+      "source": "HackerNews",
+      "title": "Mateo Flórez, 90-year-old inventor creating paintings with X-ray and a scalpel"
     },
     {
-      "source": "FleetRadar",
-      "title": "Capitalism and Inefficient Consumption"
+      "source": "HackerNews",
+      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium"
     },
     {
-      "source": "FleetRadar",
-      "title": "Brilliant Computer Chip Diné Weaving"
+      "source": "GoogleNews_Tech",
+      "title": "Christmas Countdown 19 – Wallpapers from Astartes II - Warhammer Community"
     },
     {
-      "source": "FleetRadar",
-      "title": "Are we over Electron yet?"
+      "source": "GoogleNews_Tech",
+      "title": "Jenny McCarthy says she ‘almost died’ after wellness treatment caused ‘severe diarrhea’ - New York Post"
     },
     {
-      "source": "FleetRadar",
-      "title": "New antibiotic found in Canadian soil targets bacteria that causes tuberculosis"
+      "source": "GoogleNews_Tech",
+      "title": "The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings - GameSpot"
     },
     {
-      "source": "FleetRadar",
-      "title": "Manifold Open-Sources Chicane to Help Defend Against AI-Powered Attacks"
+      "source": "GoogleNews_Tech",
+      "title": "James Bond Will Return In a ‘007 First Light’ Sequel - Gizmodo"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "The security nightmare hiding inside OpenAI's Skydive - Axios"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "iPhone 18, iPhone 18e, and iPhone Air 2 dummy units leak - 9to5Mac"
     }
   ]
 }
