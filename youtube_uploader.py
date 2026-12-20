@@ -45,7 +45,7 @@ def upload_video(video_path, thumbnail_path, plan, privacy="public"):
         desc = (desc + "\n\nAI Disclosure: This channel and its content are created with AI assistance.").strip()
     tags = [str(t)[:30] for t in (plan.get("tags") or ["LuminaForge", "HumanBehavior", "Psychology"])][:25]
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": {
-            "containsSyntheticMedia": True,"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
+            "containsSyntheticMedia": True, **({"privacyStatus": "private", "publishAt": (__import__("datetime").datetime.now(__import__("datetime").timezone.utc) + __import__("datetime").timedelta(hours=12)).replace(microsecond=0).isoformat().replace("+00:00", "Z")} if (not is_short and privacy == "public") else {"privacyStatus": privacy}), "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True, mimetype="video/mp4")
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
