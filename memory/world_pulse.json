@@ -1,29 +1,37 @@
 {
-  "scanned_at_utc": "2026-12-20T01:06:06.772512+00:00",
+  "scanned_at_utc": "2026-12-20T08:52:32.933578+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "Finding a zero-day RCE in Zoom's custom video codec"
+      "title": "TypeScript's new Content Mapper API is a big deal"
     },
     {
       "source": "HackerNews",
-      "title": "Don't pay Claude API rates"
+      "title": "AMD's Venice SoC: Navigating the Data Canals"
     },
     {
       "source": "HackerNews",
-      "title": "SSHush – a policy-aware SSH agent"
+      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s"
     },
     {
       "source": "HackerNews",
-      "title": "Signal Desktop Retains Contact Info After You Delete a Chat"
+      "title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip"
     },
     {
       "source": "HackerNews",
-      "title": "Mateo Flórez, 90-year-old inventor creating paintings with X-ray and a scalpel"
+      "title": "Claudnt: A chatbot that refuses every request"
     },
     {
       "source": "HackerNews",
-      "title": "Tell HN: LinkedIn is resorting to fraud to sell premium"
+      "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Galaxy S27 Ultra Release Date: Samsung’s Price Problem Gets Worse - Forbes"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Moto Razr Flex pictured next to iPhone Duo, vivo S70 arrives, Week 51 in review - GSMArena.com news - GSMArena.com"
     },
     {
       "source": "GoogleNews_Tech",
@@ -31,23 +39,15 @@
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Jenny McCarthy says she ‘almost died’ after wellness treatment caused ‘severe diarrhea’ - New York Post"
+      "title": "GTA 6 Online Year-End Bet Sits at 1% as 77% of Market Volume Lands in 24 Hours - shattered.io"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings - GameSpot"
+      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension - TechCrunch"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "James Bond Will Return In a ‘007 First Light’ Sequel - Gizmodo"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "The security nightmare hiding inside OpenAI's Skydive - Axios"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "iPhone 18, iPhone 18e, and iPhone Air 2 dummy units leak - 9to5Mac"
+      "title": "5 Fun Gift Ideas For Anyone Who Loves Gadgets - SlashGear"
     }
   ]
 }
