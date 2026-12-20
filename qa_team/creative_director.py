@@ -39,17 +39,20 @@ DOMAIN_PSYCHOLOGY = {
         "Thumbnail Style: Warm storybook lighting, expressive lovable main character close-up, cozy magical glow, max 2-3 simple words or no text."
     ),
     "ai_en": (
-        "Channel Niche: Lumina — Unfiltered, Sharp-Witted AI Observer Critiquing Human Contradictions (English). "
-        "Target Psychology: Pattern-interrupt self-recognition, dry humor, cognitive bias exposure, and comment-baiting debate. "
-        "First 3s must call out a relatable hypocritical human habit with a punchy contrarian hook. "
-        "Avoid generic tech-explainer tone; focus on human behavior psychology. "
-        "Thumbnail Style: High-contrast split-screen or dramatic close-up of human vs sleek AI observer, sharp 2-4 word provocative text."
+        "Channel Niche: Lumina — Unfiltered, Sharp-Witted AI Observer Critiquing Western/Global Human Contradictions (English). "
+        "Target Psychology: Pattern-interrupt self-recognition, dry American/global wit, cognitive bias exposure, and comment-baiting debate. "
+        "Focus strictly on relatable Western/global everyday contradictions: hustle culture, LinkedIn fake positivity, dating-app burnout, "
+        "subscription traps, self-help addiction, gym-membership guilt, doomscrolling, and corporate buzzwords (NEVER copy Farsi cultural topics). "
+        "First 3s must call out a relatable hypocritical habit with a punchy contrarian hook. "
+        "Visual & Thumbnail Style: High-contrast neo-noir modern editorial photography of real humans/environments (NEVER put robots or Lumina in scene backgrounds; Lumina is composited separately). "
+        "Thumbnail uses rotating left/right character placement with electric cyan, neon crimson, or acid lime accents and 2-4 punchy words."
     ),
     "ai_fa": (
         "Channel Niche: Lumina Farsi (لومینا فارسی) — Unfiltered, Sharp-Witted Sarcastic AI Critic in Natural Conversational Iranian Persian (فارسی محاوره‌ای). "
-        "Target Psychology: Instant self-recognition of everyday Iranian/human contradictions, status-chasing, excuses, and social habits with dry humor. "
+        "Target Psychology: Instant self-recognition of everyday Iranian/human contradictions — چشم‌وهم‌چشمی، پرستیژ قسطی، تعارف‌های الکی، ادای پولدارها، بهانه‌های از شنبه، و نصیحت‌های بی‌عمل — with dry humor. "
         "First 3s must hit with a punchy conversational Tehran-Persian hook (بدون مقدمه کلیشه‌ای). "
-        "Thumbnail Style: Expressive Lumina character with amber eyes + sharp visual contrast of the human habit, 2-4 word punchy Persian text (تکرار تیتر ممنوع). "
+        "Visual & Thumbnail Style: DISTINCT Persian editorial look (NOT a copy of English Lumina) — moody 35mm documentary cinema photography of real humans/environments (NEVER put robots or Lumina in scene backgrounds; Lumina is composited separately). "
+        "Thumbnail uses rotating left/right character placement with warm gold, neon red, or cyan accents and 2-4 punchy Persian words (تکرار تیتر ممنوع). "
         "Write rewritten_5sec_hook, open_loop_suggestion, top_fix_priority, and thumbnail_blueprint.overlay_text in natural conversational Iranian Persian. "
         "Keep thumbnail_blueprint.ai_image_prompt strictly in ENGLISH."
     ),
