@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-20T08:52:32.933578+00:00",
+  "scanned_at_utc": "2026-12-20T19:17:22.742630+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "TypeScript's new Content Mapper API is a big deal"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "AMD's Venice SoC: Navigating the Data Canals"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip"
+      "source": "FleetRadar",
+      "title": "3FS: High Performance Distributed Filesystem"
     },
     {
-      "source": "HackerNews",
-      "title": "Claudnt: A chatbot that refuses every request"
+      "source": "FleetRadar",
+      "title": "A 17 year old macOS bug"
     },
     {
-      "source": "HackerNews",
-      "title": "The rank conjecture of Birch and Swinnerton-Dyer for elliptic curves over Q"
+      "source": "FleetRadar",
+      "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Galaxy S27 Ultra Release Date: Samsung’s Price Problem Gets Worse - Forbes"
+      "source": "FleetRadar",
+      "title": "Lode Runner 2099 (now with online vs/coop play)"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Moto Razr Flex pictured next to iPhone Duo, vivo S70 arrives, Week 51 in review - GSMArena.com news - GSMArena.com"
+      "source": "FleetRadar",
+      "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Christmas Countdown 19 – Wallpapers from Astartes II - Warhammer Community"
+      "source": "FleetRadar",
+      "title": "Eating blueberries increases blood flow to brain regions linked to cognition"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "GTA 6 Online Year-End Bet Sits at 1% as 77% of Market Volume Lands in 24 Hours - shattered.io"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension - TechCrunch"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "5 Fun Gift Ideas For Anyone Who Loves Gadgets - SlashGear"
+      "source": "FleetRadar",
+      "title": "It's already too late"
     }
   ]
 }
