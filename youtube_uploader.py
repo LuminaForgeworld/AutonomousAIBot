@@ -4,6 +4,22 @@ from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
+def _seo_upload_path(src_path, title):
+    import os, re, shutil
+    from pathlib import Path
+    src = Path(src_path)
+    slug = re.sub(r'[^\w\s-]', '', str(title or '')).strip()
+    slug = re.sub(r'[\s_]+', '-', slug).strip('-')[:80]
+    if not slug or not src.exists(): return str(src)
+    dst = src.parent / (slug + (src.suffix or '.mp4'))
+    if dst.resolve() == src.resolve(): return str(src)
+    try:
+        if dst.exists(): dst.unlink()
+        try: os.link(src, dst)
+        except Exception: shutil.copy2(src, dst)
+        return str(dst)
+    except Exception: return str(src)
+
 
 BASE_DIR = Path(__file__).resolve().parent
 TOKEN_FILE = BASE_DIR / "youtube_token.json"
@@ -46,7 +62,7 @@ def upload_video(video_path, thumbnail_path, plan, privacy="public"):
     tags = [str(t)[:30] for t in (plan.get("tags") or ["LuminaForge", "HumanBehavior", "Psychology"])][:25]
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": {
             "containsSyntheticMedia": True, **({"privacyStatus": "private", "publishAt": (__import__("datetime").datetime.now(__import__("datetime").timezone.utc) + __import__("datetime").timedelta(hours=12)).replace(microsecond=0).isoformat().replace("+00:00", "Z")} if (not is_short and privacy == "public") else {"privacyStatus": privacy}), "selfDeclaredMadeForKids": False}}
-    media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True, mimetype="video/mp4")
+    media = MediaFileUpload(_seo_upload_path(video_path, body["snippet"]["title"]), chunksize=-1, resumable=True, mimetype="video/mp4")
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
     while resp is None:
