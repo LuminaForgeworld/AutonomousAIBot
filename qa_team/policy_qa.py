@@ -6,8 +6,8 @@ HARD_BANNED = ["kill yourself", "commit suicide", "terrorist attack", "heil hitl
 AD_UNFRIENDLY_RE = re.compile(r"\b(porn\w*|masturbat\w*|orgasm\w*|fetish\w*|fuck\w*|shit\w*|bullshit|bitch\w*|asshole\w*|bastard\w*|cunt\w*|whore\w*|slut\w*|cocaine|heroin|methamphetamine|rape|raping)\b", re.I)
 SHORT_MIN_SCENES, SHORT_MAX_SCENES = 4, 12
 SHORT_MIN_WORDS, SHORT_MAX_WORDS = 78, 142
-LONG_MIN_SCENES, LONG_MAX_SCENES = 9, 15
-LONG_MIN_WORDS, LONG_MAX_WORDS = 600, 1250
+LONG_MIN_SCENES, LONG_MAX_SCENES = 6, 15
+LONG_MIN_WORDS, LONG_MAX_WORDS = 350, 1250
 
 
 def _expand_short_long_script(scenes, narration_text, word_count):
