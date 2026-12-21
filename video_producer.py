@@ -456,7 +456,9 @@ def render_video(plan, audio_info, work_dir):
     ]
     clips, first_bg = [], None
     for i, sc in enumerate(plan.get("scenes", [])):
-        bg = gen_scene_image(sc.get("visual_prompt", "ironic human behavior observed from outside"), style, work_dir / f"bg_{i}.png", (w, h), include_character=False)
+        _vp = sc.get("visual_prompt", "ironic human behavior observed from outside")
+        _vp = f"{_vp}. STRICT: absolutely no text, no words, no letters, no numbers, no UI menus, no readable screens, no watermarks."
+        bg = gen_scene_image(_vp, style, work_dir / f"bg_{i}.png", (w, h), include_character=False)
         if first_bg is None:
             first_bg = bg
         dur = float(audio_info["durations"][i])
@@ -573,4 +575,6 @@ def render_video(plan, audio_info, work_dir):
     if final_dur < max(3.0, expected_dur * 0.85):
         raise RuntimeError(f"Video duration mismatch: final={final_dur:.2f}s vs audio={expected_dur:.2f}s")
     print(f"FINAL VIDEO VERIFIED: {w}x{h} | {final_dur:.2f}s")
-    return {"video": final_mp4, "thumbnail": build_lumina_thumbnail(plan, first_bg, accent, work_dir / "thumbnail.jpg")}
+    is_short = "short" in str(plan.get("format", "short")).lower()
+    thumb = None if is_short else build_lumina_thumbnail(plan, first_bg, accent, work_dir / "thumbnail.jpg")
+    return {"video": final_mp4, "thumbnail": thumb}
