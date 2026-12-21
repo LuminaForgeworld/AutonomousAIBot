@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent
 WORK_DIR = BASE_DIR / "output" / "current_run"
 
 SHORT_MIN_SEC, SHORT_MAX_SEC = 24.0, 175.0
-LONG_MIN_SEC, LONG_MAX_SEC = 210.0, 510.0
+LONG_MIN_SEC, LONG_MAX_SEC = 90.0, 510.0
 
 def notify_telegram(msg):
     tok = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
