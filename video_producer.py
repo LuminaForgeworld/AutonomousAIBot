@@ -469,8 +469,8 @@ def render_video(plan, audio_info, work_dir):
             step_c = max(1, len(nar_words) // 10)
             chunks = [" ".join(nar_words[k:k+step_c]) for k in range(0, len(nar_words), step_c)][:10]
         ov_paths = []
-        for ci, c_txt in enumerate(chunks):
-            ov_p = make_overlay((w, h), c_txt, accent, work_dir / f"ov_{i}_{ci}.png", comment=(plan.get("featured_comment") if (i == 1 and ci == 0) else None), pos=sub_pos, sub_style=sub_style)
+        if i == 1 and plan.get("featured_comment") and (plan.get("featured_comment") or {}).get("text"):
+            ov_p = make_overlay((w, h), "", accent, work_dir / f"ov_{i}_comment.png", comment=plan.get("featured_comment"), pos=sub_pos, sub_style=sub_style)
             ov_paths.append(ov_p)
         cmd = ["ffmpeg", "-y", "-i", str(bg)]
         for ov_p in ov_paths:
@@ -525,14 +525,17 @@ def render_video(plan, audio_info, work_dir):
             for c in clips:
                 cmd_xf.extend(["-i", str(c)])
             fc_xf = []
-            prev = "[0:v]"
-            offset = max(0.2, float(audio_info["durations"][0]) - td)
+            for idx in range(len(clips)):
+                pad = td if idx < len(clips) - 1 else 0.65
+                fc_xf.append(f"[{idx}:v]tpad=stop_mode=clone:stop_duration={pad:.2f}[p{idx}]")
+            prev = "[p0]"
+            offset = max(0.2, float(audio_info["durations"][0]))
             for idx in range(1, len(clips)):
                 tr = transitions[(idx - 1) % len(transitions)]
                 out_lbl = f"[xf{idx}]" if idx < len(clips) - 1 else "[vout]"
-                fc_xf.append(f"{prev}[{idx}:v]xfade=transition={tr}:duration={td:.2f}:offset={offset:.3f}{out_lbl}")
+                fc_xf.append(f"{prev}[p{idx}]xfade=transition={tr}:duration={td:.2f}:offset={offset:.3f}{out_lbl}")
                 prev = out_lbl
-                offset += max(0.2, float(audio_info["durations"][idx]) - td)
+                offset += max(0.2, float(audio_info["durations"][idx]))
             cmd_xf.extend([
                 "-filter_complex", ";".join(fc_xf), "-map", "[vout]",
                 "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "veryfast", str(merged)
@@ -546,12 +549,24 @@ def render_video(plan, audio_info, work_dir):
         vlist.write_text(chr(10).join(f"file {q}{c.resolve().as_posix()}{q}" for c in clips), encoding="utf-8")
         subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(vlist), "-c", "copy", str(merged)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     final_mp4 = work_dir / "final_video.mp4"
-    subprocess.run([
-        "ffmpeg", "-y", "-i", str(merged), "-i", str(audio_info["master_audio"]),
-        "-map", "0:v:0", "-map", "1:a:0",
-        "-c:v", "copy", "-c:a", "copy", "-movflags", "+faststart", "-shortest",
-        str(final_mp4)
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    import sys as _sys
+    _here = str(Path(__file__).resolve().parent)
+    if _here not in _sys.path:
+        _sys.path.insert(0, _here)
+    from sub_karaoke import mux_with_karaoke
+    mux_with_karaoke(
+        merged_mp4=merged,
+        audio_path=audio_info["master_audio"],
+        scenes=plan.get("scenes", []),
+        durations=audio_info["durations"],
+        scene_words=audio_info.get("scene_words"),
+        work_dir=work_dir,
+        final_mp4=final_mp4,
+        size=(w, h),
+        accent_rgb=accent,
+        rtl=False,
+        is_short=is_short,
+    )
 
     final_dur = get_duration(final_mp4)
     expected_dur = float(audio_info["total_duration"])
