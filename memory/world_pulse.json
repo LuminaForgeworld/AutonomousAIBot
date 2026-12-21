@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-20T19:17:22.742630+00:00",
+  "scanned_at_utc": "2026-12-21T01:38:17.592347+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Anthropic's developer backlash has officially broken a GitHub record"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Undocumented credits Easter egg in Windows NT 4.0's AVI driver (mciavi32.dll)"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "Japan's smartphone act at one year: app fees fall, 4% switched browser or search"
     },
     {
-      "source": "FleetRadar",
-      "title": "3FS: High Performance Distributed Filesystem"
+      "source": "HackerNews",
+      "title": "Hacks went exponential in 2026 – CVEs hit a 32x pace"
     },
     {
-      "source": "FleetRadar",
-      "title": "A 17 year old macOS bug"
+      "source": "HackerNews",
+      "title": "Mixture-of-Loops Transformer"
     },
     {
-      "source": "FleetRadar",
-      "title": "Luxir: Open-source, Full-text, vector and faceted search with analytics engine"
+      "source": "HackerNews",
+      "title": "An Unneccessary Number of Alphas"
     },
     {
-      "source": "FleetRadar",
-      "title": "Lode Runner 2099 (now with online vs/coop play)"
+      "source": "GoogleNews_Tech",
+      "title": "Epic Games Set to Ban AI Training on Its Products in Ironic Twist - Polygon.com"
     },
     {
-      "source": "FleetRadar",
-      "title": "Rozz Games quits the game industry after someone used ChatGPT to clone his game"
+      "source": "GoogleNews_Tech",
+      "title": "The underrated pleasures of an internet radio - TechCrunch"
     },
     {
-      "source": "FleetRadar",
-      "title": "Eating blueberries increases blood flow to brain regions linked to cognition"
+      "source": "GoogleNews_Tech",
+      "title": "SVT-AV2 Available For Testing As First Open-Source AV2 Encoder - Phoronix"
     },
     {
-      "source": "FleetRadar",
-      "title": "It's already too late"
+      "source": "GoogleNews_Tech",
+      "title": "Google launches Gemini Helium AI model that can cut coding costs - CNBC"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Iran bans GTA VI over drug use, sexual content and ‘unconventional relationships’ - CNN"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Christmas Countdown 19 – Wallpapers from Astartes II - Warhammer Community"
     }
   ]
 }
