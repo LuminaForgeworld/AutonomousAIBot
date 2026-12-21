@@ -26,14 +26,18 @@ jobs:
         run: |
           RUN_ID="$INPUT_RUN_ID"
           if [ -z "$RUN_ID" ]; then
-            RUN_ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=lumina-test-video" --jq '.artifacts | map(select(.expired == false)) | .[0].workflow_run.id')
+            ART_INFO=$(gh api "repos/${{ github.repository }}/actions/artifacts?per_page=30" --jq '.artifacts | map(select(.expired == false and (.name == "lumina-test-long" or .name == "lumina-test-short" or .name == "lumina-test-video"))) | .[0] | "\(.workflow_run.id)|\(.name)"')
+            RUN_ID="${ART_INFO%%|*}"
+            ART_NAME="${ART_INFO#*|}"
+          else
+            ART_NAME=$(gh api "repos/${{ github.repository }}/actions/runs/$RUN_ID/artifacts" --jq '.artifacts | map(select(.expired == false)) | .[0].name')
           fi
-          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ]; then
-            echo "No valid lumina-test-video artifact found!"
+          if [ -z "$RUN_ID" ] || [ "$RUN_ID" = "null" ] || [ -z "$ART_NAME" ] || [ "$ART_NAME" = "null" ]; then
+            echo "No valid lumina test artifact found!"
             exit 1
           fi
-          echo "Downloading artifact from Run ID: $RUN_ID"
-          gh run download "$RUN_ID" -n lumina-test-video -D downloaded_artifact
+          echo "Downloading artifact '$ART_NAME' from Run ID: $RUN_ID"
+          gh run download "$RUN_ID" -n "$ART_NAME" -D downloaded_artifact
           ls -la downloaded_artifact
       - name: Upload to YouTube
         env:
