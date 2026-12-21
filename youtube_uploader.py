@@ -63,7 +63,7 @@ def upload_video(video_path, thumbnail_path, plan, privacy="public"):
     body = {"snippet": {"title": title, "description": desc, "tags": tags, "categoryId": "28", "defaultLanguage": "en", "defaultAudioLanguage": "en"}, "status": {
             "containsSyntheticMedia": True, **({"privacyStatus": "private", "publishAt": (__import__("datetime").datetime.now(__import__("datetime").timezone.utc) + __import__("datetime").timedelta(hours=12)).replace(microsecond=0).isoformat().replace("+00:00", "Z")} if (not is_short and privacy == "public") else {"privacyStatus": privacy}), "selfDeclaredMadeForKids": False}}
     media = MediaFileUpload(_seo_upload_path(video_path, body["snippet"]["title"]), chunksize=-1, resumable=True, mimetype="video/mp4")
-    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media, notifySubscribers=True)
     resp = None
     while resp is None:
         _, resp = req.next_chunk()
