@@ -237,6 +237,10 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
         "HOWEVER, every single video MUST deliver undeniable, high-retention VALUE worthy of YouTube Partner Program monetization: "
         "include concrete verifiable facts, a real mechanism/explanation, a sharp counter-intuitive insight, or a practical mental model viewers remember and share. "
         "STRICTLY FORBIDDEN: hollow AI monologues, vague motivational fluff, empty sarcasm without substance, or repetitive intros."
+        "ELITE 3-PERSON EDITORIAL BOARD (MANDATORY): "
+        "(1) Trend-to-Evergreen Scout: bridge one live trend from World trends to a timeless human/tech/psychology insight (NEVER dry news). "
+        "(2) Semantic Anti-Repetition Auditor: ZERO overlap in core concept, mechanism, or angle with Last 10 videos. "
+        "(3) Viral Packaging Architect: silently brainstorm 5 candidates, eliminate any with Novelty < 9/10, and produce only the #1 highest-curiosity winner."
     )
 
     if is_debut:
