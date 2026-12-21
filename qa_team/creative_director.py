@@ -177,7 +177,11 @@ def _parse_json_safe(raw_text: str) -> dict:
     if st != -1 and en != -1 and en > st:
         txt = txt[st:en + 1]
     txt = re.sub(r",\s*([}\]])", r"\1", txt)
-    return json.loads(txt, strict=False)
+    try:
+        data = json.loads(txt, strict=False)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
 
 
 def _call_gemini_audit(prompt: str, keys: list[str], timeout: int = 28) -> dict:

@@ -210,6 +210,14 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
 
     ident = json.dumps(mind["identity"], ensure_ascii=False)
     rev = json.dumps(mind.get("revenue_learnings", []), ensure_ascii=False)
+    daily_strat = ""
+    try:
+        _da_p = __import__("pathlib").Path(__file__).resolve().parent / "memory" / "daily_analytics.json"
+        if _da_p.exists():
+            _da = json.loads(_da_p.read_text(encoding="utf-8", errors="ignore"))
+            daily_strat = str(_da.get("strategy_farsi") or _da.get("strategy") or "")[:600]
+    except Exception:
+        daily_strat = ""
     rec = json.dumps(recent, ensure_ascii=False)
     hlog = json.dumps(human_logs[-5:], ensure_ascii=False)
     tr = json.dumps(trends, ensure_ascii=False)
@@ -242,6 +250,7 @@ def decide_and_script(force_post=False, qa_feedback="", allowed_formats=None):
         f"UTC: {now_utc}. Force: {force_post}. Debut: {is_debut}.",
         f"Identity: {ident}",
         f"Revenue learnings: {rev}",
+        (f"Latest daily analytics strategy: {daily_strat}" if daily_strat else ""),
         f"Last 10 videos (NO REPEAT): {rec}",
         f"Viewer comments: {hlog}",
         "FEATURED COMMENT RULE (STRICT): NEVER invent, paraphrase, or fabricate a featured_comment. Only use an EXACT verbatim author and text from Viewer comments above; if none fits, set featured_comment to null.",
