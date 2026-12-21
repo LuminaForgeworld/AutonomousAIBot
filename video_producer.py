@@ -482,7 +482,7 @@ def render_video(plan, audio_info, work_dir):
             en_t = (ci + 1) * step_t + 0.05
             fc_parts.append(f"[{ci+1}:v]format=rgba[ov{ci}]")
             fc_parts.append(f"[v{ci}][ov{ci}]overlay=0:0:enable={q}between(t,{st_t:.3f},{en_t:.3f}){q}[v{ci+1}]")
-        show_lumina = (i == 0) or (i % 3 == 0)
+        show_lumina = (not is_short) and ((i == 0) or (i % 3 == 0))
         pose_cycle = ["smirk", "mocking", "thinking", "warning", "shocked"]
         ch_c, ch_o = _lumina_asset_pair(sc.get("character_pose") or sc.get("emotion") or pose_cycle[i % len(pose_cycle)])
         master_aud = audio_info.get("master_audio")
