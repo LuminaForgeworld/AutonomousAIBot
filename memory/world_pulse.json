@@ -1,5 +1,5 @@
 {
-  "scanned_at_utc": "2026-12-21T22:34:46.737259+00:00",
+  "scanned_at_utc": "2026-12-22T00:14:50.813591+00:00",
   "topics": [
     {
       "source": "FleetRadar",
@@ -15,31 +15,31 @@
     },
     {
       "source": "FleetRadar",
+      "title": "Opus 5.6 can't write a tokenizer"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "An Update from the GameMaker Team"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "IACR Board Statement on AI and the Future of Open Cryptographic Research"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "The unreasonable effectiveness of affine transformations"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "Meta allegedly seeded 82 TB of pirated books via Anna's Archive in largest known"
+    },
+    {
+      "source": "FleetRadar",
       "title": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open"
     },
     {
       "source": "FleetRadar",
       "title": "Starship Flight 16"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "Tell HN: Google Search syndication hearing is on live now"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "Portugal's largest bank shuts website and app after cyberattack"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "macOS Golden Gate 27.3.1 Released"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "Don't cancel your subscriptions, open-source your traces"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "GNM – Google's new open-source 3D digital human head engine"
     }
   ]
 }
