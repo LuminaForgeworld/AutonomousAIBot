@@ -43,4 +43,13 @@ jobs:
         env:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           PYTHONUNBUFFERED: "1"
-        run: python publish_tested.py downloaded_artifact
+        run: |
+          set -o pipefail
+          python publish_tested.py downloaded_artifact 2>&1 | tee -a run.log
+
+      - name: Report Failure to Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python error_reporter.py run.log

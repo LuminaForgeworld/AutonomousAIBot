@@ -30,6 +30,7 @@ jobs:
           PAUSE_BOT: ${{ vars.PAUSE_BOT }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
+          exec > >(tee -a run.log) 2>&1
           if [ "$PAUSE_BOT" = "true" ] || [ "$PAUSE_BOT" = "1" ]; then
             echo "PAUSE_BOT is active. Skipping."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
@@ -96,3 +97,10 @@ jobs:
           git add memory/
           git diff --staged --quiet || git commit -m "chore: update Lumina memory [skip ci]"
           git push
+
+      - name: Report Failure to Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python error_reporter.py run.log

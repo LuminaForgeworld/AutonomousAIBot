@@ -28,7 +28,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python qa_knowledge_updater.py
+        run: |
+          set -o pipefail
+          python qa_knowledge_updater.py 2>&1 | tee -a run.log
 
       - name: Commit updated QA knowledge
         run: |
@@ -37,3 +39,10 @@ jobs:
           git add qa_team/qa_knowledge.json
           git diff --staged --quiet || git commit -m "chore: weekly QA knowledge update"
           git push
+
+      - name: Report Failure to Telegram
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python error_reporter.py run.log
