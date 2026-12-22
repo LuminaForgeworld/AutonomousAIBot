@@ -30,7 +30,6 @@ jobs:
           PAUSE_BOT: ${{ vars.PAUSE_BOT }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
-          exec > >(tee -a run.log) 2>&1
           if [ "$PAUSE_BOT" = "true" ] || [ "$PAUSE_BOT" = "1" ]; then
             echo "PAUSE_BOT is active. Skipping."
             echo "should_run=false" >> "$GITHUB_OUTPUT"
@@ -41,7 +40,7 @@ jobs:
             echo "should_run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python check_live_channel.py --mode lumina --github-output
+          set -o pipefail; python check_live_channel.py --mode lumina --github-output 2>&1 | tee -a run.log
 
   heartbeat:
     needs: check_daily_lock
@@ -76,9 +75,9 @@ jobs:
           FORCE_FORMAT: "long"
         run: |
           if [ "$SKIP_UPLOAD" = "true" ]; then
-            python main.py --force --dry-run
+            set -o pipefail; python main.py --force --dry-run 2>&1 | tee -a run.log
           else
-            python main.py --force
+            set -o pipefail; python main.py --force 2>&1 | tee -a run.log
           fi
       - name: Upload Test Video Artifact
         if: ${{ inputs.skip_upload == true || inputs.skip_upload == 'true' }}
