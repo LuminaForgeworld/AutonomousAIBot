@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-23T01:17:22.381685+00:00",
+  "scanned_at_utc": "2026-12-23T20:38:59.822601+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "letting go of an identity"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "What made Bell Labs special? (2012) [pdf]"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "A woman who mapped the moon"
+      "source": "FleetRadar",
+      "title": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes"
     },
     {
-      "source": "HackerNews",
-      "title": "I love you, William Morris"
+      "source": "FleetRadar",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes"
     },
     {
-      "source": "HackerNews",
-      "title": "Insectothopter, a tiny robot from the 70s by the CIA"
+      "source": "FleetRadar",
+      "title": "Is the booming of 2nd hand GPU market a sign that AI demand is stalling?"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Microsoft Resolves Xbox Outage, Citing Server Issue - WSJ"
+      "source": "FleetRadar",
+      "title": "The Technobenedictine Way"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Apple releases iOS 27.4 revised beta 1 for iPhone, plus more - 9to5Mac"
+      "source": "FleetRadar",
+      "title": "Auditors Got a Peek Inside Anthropic. They Came Away Spooked"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "iPhone 18, iPhone 18e, and iPhone Air 2 Designs Revealed in Massive Leak - Gizmodo"
+      "source": "FleetRadar",
+      "title": "No human or AI has collected our security bounty yet"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Can your PC or Mac run local AI? Even a basic business laptop can cut your token bill - ZDNET"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "The Arc browser is dead. It’s also everywhere - The Verge"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Google Home brings a plethora of merry smart home upgrades right in time for the holidays - Digital Trends"
+      "source": "FleetRadar",
+      "title": "What happened to SkyMall's IP addresses?"
     }
   ]
 }
