@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-24T01:14:38.350628+00:00",
+  "scanned_at_utc": "2026-12-24T20:22:10.600228+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "Opus 5.6 passes Opus 5.5 as most condescending model"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "Neon vs. Opus: we measured what benchmarks can't tell you"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "I Stand with ASML"
+      "source": "FleetRadar",
+      "title": "An Ode to Header Files"
     },
     {
-      "source": "HackerNews",
-      "title": "Ono-Sendai Model 7"
+      "source": "FleetRadar",
+      "title": "NitroUI builds native iOS and Android apps with React and TypeScript"
     },
     {
-      "source": "HackerNews",
-      "title": "The Tragedy of WebRTC"
+      "source": "FleetRadar",
+      "title": "The App Store and the end of software scarcity"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Leaks reveal new iPhone Duo 2 and iPhone 20 Pro changes - 9to5Mac"
+      "source": "FleetRadar",
+      "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Dylan Bakalar's Top 10 Games of 2026 - Giant Bomb"
+      "source": "FleetRadar",
+      "title": "Tell HN: Merry Christmas"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Which Android Streaming Box Is The Most Similar To The Apple TV 4K? - Engadget"
+      "source": "FleetRadar",
+      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Friend’s AI pendant is now $999 per month - The Verge"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "iOS 27.3.1: Apple Pushes Unprecedented Pre-Holiday iPhone Update With 3 Key Fixes - Forbes"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Christmas Comes Early: Retroid Shows Off the Pocket Flip 3 in Four Colors - Retro Handhelds"
+      "source": "FleetRadar",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company"
     }
   ]
 }
