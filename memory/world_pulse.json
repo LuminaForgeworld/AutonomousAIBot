@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-23T20:38:59.822601+00:00",
+  "scanned_at_utc": "2026-12-24T01:14:38.350628+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Nvidia Nemotron Dory2.0 4B: looped 4B competitive with Gemma 4 26B, Qwen 3.6 35B"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you"
     },
     {
-      "source": "FleetRadar",
-      "title": "Reverse-engineering a tiny 1980s chip that plays Christmas tunes"
+      "source": "HackerNews",
+      "title": "I Stand with ASML"
     },
     {
-      "source": "FleetRadar",
-      "title": "Firecracker vs. GVisor for AI Agent Sandboxes"
+      "source": "HackerNews",
+      "title": "Ono-Sendai Model 7"
     },
     {
-      "source": "FleetRadar",
-      "title": "Is the booming of 2nd hand GPU market a sign that AI demand is stalling?"
+      "source": "HackerNews",
+      "title": "The Tragedy of WebRTC"
     },
     {
-      "source": "FleetRadar",
-      "title": "The Technobenedictine Way"
+      "source": "GoogleNews_Tech",
+      "title": "Leaks reveal new iPhone Duo 2 and iPhone 20 Pro changes - 9to5Mac"
     },
     {
-      "source": "FleetRadar",
-      "title": "Auditors Got a Peek Inside Anthropic. They Came Away Spooked"
+      "source": "GoogleNews_Tech",
+      "title": "Dylan Bakalar's Top 10 Games of 2026 - Giant Bomb"
     },
     {
-      "source": "FleetRadar",
-      "title": "No human or AI has collected our security bounty yet"
+      "source": "GoogleNews_Tech",
+      "title": "Which Android Streaming Box Is The Most Similar To The Apple TV 4K? - Engadget"
     },
     {
-      "source": "FleetRadar",
-      "title": "What happened to SkyMall's IP addresses?"
+      "source": "GoogleNews_Tech",
+      "title": "Friend’s AI pendant is now $999 per month - The Verge"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "iOS 27.3.1: Apple Pushes Unprecedented Pre-Holiday iPhone Update With 3 Key Fixes - Forbes"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Christmas Comes Early: Retroid Shows Off the Pocket Flip 3 in Four Colors - Retro Handhelds"
     }
   ]
 }
