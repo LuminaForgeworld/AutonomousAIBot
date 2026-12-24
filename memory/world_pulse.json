@@ -1,5 +1,5 @@
 {
-  "scanned_at_utc": "2026-12-24T20:22:10.600228+00:00",
+  "scanned_at_utc": "2026-12-24T20:37:53.059773+00:00",
   "topics": [
     {
       "source": "FleetRadar",
@@ -12,6 +12,10 @@
     {
       "source": "FleetRadar",
       "title": "Why we buy books we never finish reading"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code"
     },
     {
       "source": "FleetRadar",
@@ -36,10 +40,6 @@
     {
       "source": "FleetRadar",
       "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company"
     }
   ]
 }
