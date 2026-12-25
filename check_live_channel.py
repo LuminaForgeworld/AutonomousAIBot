@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from urllib import request, parse, error
 
-SHORT_MAX_SEC = 180
+SHORT_MAX_SEC = 75
 
 def parse_iso_duration(dur):
     m = re.match(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$", str(dur or ""))
