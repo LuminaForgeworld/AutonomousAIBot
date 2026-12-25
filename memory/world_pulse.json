@@ -1,53 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-25T01:16:17.367941+00:00",
+  "scanned_at_utc": "2026-12-25T16:52:19.525439+00:00",
   "topics": [
     {
       "source": "HackerNews",
-      "title": "Ombrine – a web browser written from scratch in Go"
+      "title": "Christmas HN Edition?"
     },
     {
       "source": "HackerNews",
-      "title": "Amazon Makes Its Pregnant Workers Hoist, Haul, and Strain in Violation"
+      "title": "Inference Cooperative is AI under users' control"
     },
     {
       "source": "HackerNews",
-      "title": "A full 0-click AirDrop chain from a TLS bug"
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?"
     },
     {
       "source": "HackerNews",
-      "title": "Roc is sans-io"
+      "title": "Ask HN: Cyberattacks and data breaches – what do you do?"
     },
     {
       "source": "HackerNews",
-      "title": "Backdoor in upstream anacron since Dec 2025"
+      "title": "The Grug Brained AI-Developer: An LLM Appendix (2025)"
     },
     {
       "source": "HackerNews",
-      "title": "An Ode to Header Files"
+      "title": "Found a backdoor on my NixOS laptop"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "New Leak Shows iPhone 18, 18e, and Air 2 Designs Side-by-Side - MacRumors"
+      "title": "Rumor says Google will do something unusual to the Pixel 11 line as soon as next week - PhoneArena"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Nothing officially teases cheaper Phone (4c), says it ‘won’t be for everyone’ - 9to5Google"
+      "title": "Platinum Games Suspends Project G.G. Development - Anime News Network"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "NVIDIA App screenshot bug reportedly causes high CPU usage and excessive disk writes - VideoCardz.com"
+      "title": "iPhone 20 Pro leak offers a closer look at rumored quad-curved glass - 9to5Mac"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Dan Amrich's Top 10 Games That He Played in 2026 Primarily Because They Worked Well During His Train Commute - Giant Bomb"
+      "title": "2026 EDGE awards, top 10 games of the year – Nintendo wins Publisher of the Year, more - Nintendo Everything"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "iPhone 20 May Be Thinner With Bigger Battery and Redesigned MagSafe - MacRumors"
+      "title": "This Disturbing PS5 Horror Wants to Make You Feel ILL for the Holidays - Push Square"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Editors' Picks: Our Favorite Watches Of 2026 - Hodinkee"
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap - The Hacker News"
     }
   ]
 }

@@ -250,11 +250,20 @@
       "mood": "Sarcastic",
       "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring our AI observer Lumina",
       "voice_name": "en-US-AvaNeural"
+    },
+    {
+      "date_utc": "2026-12-25 17:13 UTC",
+      "video_id": "_yUGDLBQcVY",
+      "format": "long",
+      "duration_sec": 168.6,
+      "title": "Corporate Buzzword Bingo: The Language of Doing Nothing",
+      "mood": "Sarcastic",
+      "visual_style": "Cinematic dark aesthetic with amber neon accents, fiery ember reflections, and sharp moody lighting featuring our AI observer Lumina",
+      "voice_name": "en-US-EmmaNeural"
     }
   ],
   "human_logs": [],
   "revenue_learnings": [
-    "Exposing consumer psychology traps (like buying tools as a substitute for action) hits massive universal relevance, triggering viewer confessionals in comments and maximizing high-RPM personal development ad categories.",
     "Long-form content examining workplace behavioral traps and artificial urgency generates high engagement by validating daily viewer frustrations with sharp, data-backed psychological humor.",
     "Shorts that expose intellectualized procrastination (like researching endlessly to avoid doing the actual work) achieve high completion rates and spark confession-style comments that boost engagement metrics.",
     "Long-form content examining corporate status incentives and career behavioral traps drives exceptionally high viewer engagement and comments by tapping into universal workplace frustrations.",
@@ -268,10 +277,11 @@
     "Shorts targeting consumer paradoxes like buying self-help materials as a replacement for effort trigger instant personal confession comments and high engagement from self-improvement audiences.",
     "Shorts examining the psychological friction of identity attachment and the ego's resistance to change drive high completion rates and personal reflection comments.",
     "Shorts targeting the psychological contrast between planning dopamine and execution friction generate high algorithmic distribution among self-improvement audiences and spark confessional comment sections.",
-    "Shorts exposing the psychological trap of substituting tool acquisition for actual execution generate high viewer comment engagement by triggering personal confessions about digital clutter."
+    "Shorts exposing the psychological trap of substituting tool acquisition for actual execution generate high viewer comment engagement by triggering personal confessions about digital clutter.",
+    "Long-form content dissecting corporate linguistic evasion and linguistic status signaling triggers high viewer retention and extensive comment debates by validating universal workplace frustrations."
   ],
   "signature_voice": "en-US-AvaNeural",
-  "last_voice": "en-US-AvaNeural",
+  "last_voice": "en-US-EmmaNeural",
   "signature_visual_anchor": "3D stylized Arcane-style cinematic render of Lumina, a sleek full-robotic female android with a smooth matte-glossy obsidian black metallic face and no mouth, expressive glowing warm amber-gold eyes and glowing amber eyebrows, vibrant fiery orange-red cybernetic messy bob hair, wearing a dark obsidian high-collar armored techwear jacket with glowing neon orange trim lines",
   "ai_disclosure": true,
   "lessons_and_mistakes": [],
