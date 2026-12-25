@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-25T20:31:19.593696+00:00",
+  "scanned_at_utc": "2026-12-25T20:51:29.519537+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "I Built a Ruby Compiler"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "Hy4.1 Flash"
     },
     {
-      "source": "FleetRadar",
+      "source": "HackerNews",
+      "title": "Dune: The Worm Turns"
+    },
+    {
+      "source": "HackerNews",
+      "title": "Jev 1.16"
+    },
+    {
+      "source": "HackerNews",
+      "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS"
+    },
+    {
+      "source": "GoogleNews_Tech",
       "title": "The best tech of 2026 wasn’t the stuff companies wanted me to buy - Ars Technica"
     },
     {
-      "source": "FleetRadar",
+      "source": "GoogleNews_Tech",
       "title": "iPhone 20 Pro leak offers a closer look at rumored quad-curved glass - 9to5Mac"
     },
     {
-      "source": "FleetRadar",
+      "source": "GoogleNews_Tech",
       "title": "2026 EDGE awards, top 10 games of the year – Nintendo wins Publisher of the Year, more - Nintendo Everything"
     },
     {
-      "source": "FleetRadar",
+      "source": "GoogleNews_Tech",
       "title": "Pokémon News This Week: Global Challenge III, Dolly Noire, Replica Evolution Stones and More - Pokémon GO Hub"
     },
     {
-      "source": "FleetRadar",
-      "title": "This Disturbing PS5 Horror Wants to Make You Feel ILL for the Holidays - Push Square"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "Toyota GR Celica Rally1 To Make World Debut Next Month - Motor1.com"
-    },
-    {
-      "source": "FleetRadar",
+      "source": "GoogleNews_Tech",
       "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap - The Hacker News"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Toyota GR Celica Rally1 To Make World Debut Next Month - Motor1.com"
     }
   ]
 }
