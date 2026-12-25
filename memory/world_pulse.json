@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-25T19:20:41.100500+00:00",
+  "scanned_at_utc": "2026-12-25T20:31:19.593696+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "Challenging projects every programmer should try (2019)"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "LiveWhere: What is it like to live there?"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "Freenet 1.0: Freenet is a decentralized replacement for the World Wide Web"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "What Makes a Quantum Programming Language?"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Is Your API Latin or Mandarin?"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Show HN: Rogue edits open-weight language models without using a refusal vector"
-    },
-    {
-      "source": "GoogleNews_Tech",
+      "source": "FleetRadar",
       "title": "The best tech of 2026 wasn’t the stuff companies wanted me to buy - Ars Technica"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Rumor says Google will do something unusual to the Pixel 11 line as soon as next week - PhoneArena"
-    },
-    {
-      "source": "GoogleNews_Tech",
+      "source": "FleetRadar",
       "title": "iPhone 20 Pro leak offers a closer look at rumored quad-curved glass - 9to5Mac"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Platinum Games Suspends Project G.G. Development - Anime News Network"
-    },
-    {
-      "source": "GoogleNews_Tech",
+      "source": "FleetRadar",
       "title": "2026 EDGE awards, top 10 games of the year – Nintendo wins Publisher of the Year, more - Nintendo Everything"
     },
     {
-      "source": "GoogleNews_Tech",
+      "source": "FleetRadar",
       "title": "Pokémon News This Week: Global Challenge III, Dolly Noire, Replica Evolution Stones and More - Pokémon GO Hub"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "This Disturbing PS5 Horror Wants to Make You Feel ILL for the Holidays - Push Square"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "Toyota GR Celica Rally1 To Make World Debut Next Month - Motor1.com"
+    },
+    {
+      "source": "FleetRadar",
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap - The Hacker News"
     }
   ]
 }
