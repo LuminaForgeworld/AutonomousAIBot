@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-23T18:52:23.937709+00:00",
+  "scanned_at_utc": "2026-12-24T20:37:53.059773+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "Jobs That AI Will Take over First (Is Yours on the List?)"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "What the hell happened to SkyMall's IP addresses?"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "Show HN: Tracking HN sentiment on AI labs and their models"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "Inference Engineering for Decision Models"
+      "source": "FleetRadar",
+      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code"
     },
     {
-      "source": "HackerNews",
-      "title": "Shellvetica"
+      "source": "FleetRadar",
+      "title": "An Ode to Header Files"
     },
     {
-      "source": "HackerNews",
-      "title": "OSS Scanner: Early results and updates"
+      "source": "FleetRadar",
+      "title": "NitroUI builds native iOS and Android apps with React and TypeScript"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Dylan Bakalar's Top 10 Games of 2026 - Giant Bomb"
+      "source": "FleetRadar",
+      "title": "The App Store and the end of software scarcity"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Apple just revealed how much babying its iPhone Duo needs - PhoneArena"
+      "source": "FleetRadar",
+      "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Apple says security flaw exploited in 'extremely sophisticated attack' - Reuters"
+      "source": "FleetRadar",
+      "title": "Tell HN: Merry Christmas"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Pixel Now Playing app rolling out ‘Tap to explore this song’ - 9to5Google"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "iPhone 20 Pro: Three new features coming next year - 9to5Mac"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Android phones could soon print over USB thanks to Googlebook OS - Chrome Unboxed"
+      "source": "FleetRadar",
+      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-21T14:42:01.743754Z",
-  "content_hash": "34683701ff0a119c0d40441403d60b4370c32ffe700dc98b07d6ce830d795584",
+  "last_updated": "2026-12-24T20:23:41.756641Z",
+  "content_hash": "db59a49c7ba0a1eab5c02a2365241b3d9993724c90e8f00293e82dfa8f71107a",
   "sources": {
     "monetization": "https://support.google.com/youtube/answer/1311392?hl=en",
     "spam_clickbait": "https://support.google.com/youtube/answer/2801973?hl=en",
@@ -8,34 +8,39 @@
     "made_for_kids": "https://support.google.com/youtube/answer/9528076?hl=en"
   },
   "global_qa_red_lines": [
-    "All monetized content must be original, authentic, and never mass-produced, generic, or manipulative.",
-    "Strictly prohibit AI-generated personas from delivering expert advice on sensitive topics including health, finance, legal issues, or politics.",
-    "Forbid any technical manipulation or detection evasion techniques such as horizontal mirroring, heavy filters, or speeding up audio.",
-    "Prohibit creating content solely to drive users off-platform to external sites hosting malware, phishing, or prohibited items."
+    "Content must be original and authentic; mass-produced, generic, or manipulative content is strictly ineligible for monetization.",
+    "Strictly prohibit AI personas from giving advice on sensitive topics such as health, legal matters, finances, or politics.",
+    "Prohibit technical manipulation and detection evasion tactics like horizontal flipping, pitch/speed alteration, or heavy filters designed to bypass abuse systems.",
+    "Prohibit content created exclusively to drive viewers off-platform to external sites hosting malware, adult content, or illegal services.",
+    "Do not scrape or re-upload content from other creators or platforms without significant original commentary, transformative editing, or unique perspective."
   ],
   "anti_repetition_monetization_rules": [
-    "Comply with the 'Inauthentic Content' policy by ensuring every video features materially varied substance and delivers distinct creative, educational, or entertainment value.",
-    "Prohibit interchangeable videos or template-based storylines where content feels identical or repetitive across a series.",
-    "Strictly ban image slideshows, scrolling text, or static visuals lacking narrative depth, original insights, or commentary.",
-    "Ensure AI-generated content avoids generic unoriginal templates that give the impression of mass production without authentic creator perspective."
+    "Strictly adhere to the 'Inauthentic Content' policy: each video must contain materially varied substance and deliver distinct creative or educational value.",
+    "Forbid interchangeable, templated storylines where characters repeatedly face identical scenarios with identical outcomes across multiple videos.",
+    "Ban image slideshows, templated storylines, or scrolling text that lack meaningful spoken commentary, original narrative depth, or educational insight.",
+    "Prohibit churning out automated/AI videos that use generic templates, repeated background music, and identical visual structures giving the impression of mass production.",
+    "Avoid unsatisfying or off-putting patterns, such as repetitive distress tropes, shocking unverified events, or stitching unrelated AI clips purely for shock value."
   ],
   "thumbnail_and_clickbait_rules": [
-    "Strictly prohibit malicious clickbait where thumbnails, titles, or descriptions mislead viewers into clicking content that fails to deliver.",
-    "Forbid engagement manipulation tactics, including sub-for-sub schemes, artificial bot inflation, and high-volume, low-effort repetitive polls.",
-    "Ensure video metadata accurately reflects true substance to maintain audience trust and platform integrity."
+    "Prohibit malicious clickbait where thumbnails, titles, or descriptions promise content (such as full events or major claims) that the video does not deliver.",
+    "Forbid misleading realistic imagery in thumbnails, including fake celebrity deaths, fabricated natural disasters, or false emergency situations.",
+    "Never use engagement manipulation tactics like bot inflation, coordinated sub-for-sub schemes, or spamming repetitive low-effort polls and community posts.",
+    "Ensure metadata, titles, and thumbnails accurately reflect the substantive reality of the video to preserve advertiser and platform trust."
   ],
   "ai_synthetic_disclosure_rules": [
-    "Mandatory AI disclosure is required during upload if AI makes a real person appear to say or do something they didn't, alters real event footage, or generates realistic fictitious scenes.",
-    "Disclose AI use if synthetic music is the primary focus of the video or if the visual output is photorealistic.",
-    "Disclosure is not required for production assistance like scripts, outlines, idea generation, minor aesthetic filters, or fantastical/non-realistic content."
+    "Mandatory 'Yes' disclosure under 'AI use' during upload if AI makes a real person appear to say/do something they didn't, alters real event/location footage, or generates realistic scenes that never occurred.",
+    "Disclose AI use whenever AI-generated music is the primary focus of the video or when generated visuals are photorealistic.",
+    "Disclosure is NOT required for production assistance (scripts, outlines, video ideation, titles, infographics), voice cloning of your own voice, video repair/upscaling, or beauty/color grading filters.",
+    "Disclosure is NOT required for clearly non-realistic or fantastical content (e.g., stylized animations, floating in space, fantasy worlds).",
+    "Ensure compliance before YouTube internal systems or C2PA metadata trigger automatic and permanent labeling or partner program sanctions."
   ],
   "kids_coppa_rules": [
-    "Accurately designate 'Made for Kids' content based on child-directed factors such as child actors, preschool educational themes, or stories intended for children under 13.",
-    "Prohibit 'deceptively educational' content that uses educational titles or thumbnails while providing incorrect or unhelpful information to children.",
-    "Eliminate 'hard to follow' jumbled storylines lacking a clear beginning, middle, and end, which indicate low-quality automated mass production.",
-    "Strictly forbid placing children's characters in inappropriate, bizarre, or risky situations.",
-    "Remove heavily promotional kids' content that encourages excessive buying or promotes negative behaviors like bullying and unsafe pranks."
+    "Accurately categorize videos as 'Made for Kids' (child-directed under COPPA) if targeted at under-13s or featuring children's stories, poems, characters, or preschool themes.",
+    "Strictly eliminate 'hard to follow' stories: every kids video must feature clear audio and a coherent narrative structure (clear beginning, middle, and end), banning jumbled autogenerated mass-production.",
+    "Ban 'deceptively educational' content that uses educational keywords or thumbnails while conveying inaccurate, misleading, or nonsensical information.",
+    "Prohibit bizarre, sensational, or keyword-stuffed content and never place beloved children's characters into inappropriate, confusing, or risky situations.",
+    "Forbid heavily promotional content (toy unboxing, brand flooding) and content encouraging negative behavior, wastefulness, or dangerous pranks."
   ],
-  "has_material_changes": true,
-  "changelog_fa": "بروزرسانی جامع قوانین یوتیوب شامل تغییر نام «محتوای تکراری» به «محتوای غیر اصیل»، ممنوعیت مانیتایز برای پرسوناژهای هوش مصنوعی در حوزه‌های حساس، الزام به افشای دقیق محتوای واقع‌گرایانه تولید شده با هوش مصنوعی در آپلود، و تشدید سخت‌گیرانه کیفیت محتوای کودکان و ممنوعیت آموزش‌های فریبنده."
+  "has_material_changes": false,
+  "changelog_fa": "بدون تغییرات ماهوی جدید نسبت به سند قبلی؛ سیاست‌ها همچنان بر پایه بازنویسی قانون محتوای غیراصیل (Inauthentic Content)، ممنوعیت پرسوناژهای هوش مصنوعی در موضوعات حساس (پزشکی، مالی، حقوقی)، الزام شفاف‌سازی محتوای واقع‌گرایانه هوش مصنوعی و رعایت استانداردهای کیفی ویدیوهای کودک (COPPA) استوار است."
 }
