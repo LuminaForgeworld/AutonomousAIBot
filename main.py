@@ -14,7 +14,7 @@ from free_will_director import (
     MIND_FILE,
 )
 from qa_team.policy_qa import check_script_policy
-from qa_team.creative_director import apply_creative_direction
+# [CLEANED] creative_director disabled for shorts/long flow
 from sound_engine import build_master_audio
 from video_producer import render_video
 from youtube_uploader import upload_video
@@ -66,7 +66,7 @@ def run_pipeline(force_post=False, dry_run=False):
         if not plan.get("should_post_now") and not force_post:
             print("LUMINA DECIDED TO WAIT:", plan.get("decision_rationale", ""))
             return None
-        plan = apply_creative_direction(plan, mode=normalize_format(plan.get('format', 'short')))
+        # [CLEANED] bypassed OpenLoop creative_director mutation
         qa = check_script_policy(plan, recent_titles=recent_titles, allowed_formats=allowed_formats)
         print("QA ATTEMPT", attempt, "approved=", qa.get("approved"), "value=", qa.get("value_score"), qa.get("reason"))
         if qa.get("approved"):
