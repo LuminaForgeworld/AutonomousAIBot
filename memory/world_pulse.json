@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-24T20:37:53.059773+00:00",
+  "scanned_at_utc": "2026-12-25T01:16:17.367941+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Ombrine – a web browser written from scratch in Go"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Amazon Makes Its Pregnant Workers Hoist, Haul, and Strain in Violation"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "A full 0-click AirDrop chain from a TLS bug"
     },
     {
-      "source": "FleetRadar",
-      "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code"
+      "source": "HackerNews",
+      "title": "Roc is sans-io"
     },
     {
-      "source": "FleetRadar",
+      "source": "HackerNews",
+      "title": "Backdoor in upstream anacron since Dec 2025"
+    },
+    {
+      "source": "HackerNews",
       "title": "An Ode to Header Files"
     },
     {
-      "source": "FleetRadar",
-      "title": "NitroUI builds native iOS and Android apps with React and TypeScript"
+      "source": "GoogleNews_Tech",
+      "title": "New Leak Shows iPhone 18, 18e, and Air 2 Designs Side-by-Side - MacRumors"
     },
     {
-      "source": "FleetRadar",
-      "title": "The App Store and the end of software scarcity"
+      "source": "GoogleNews_Tech",
+      "title": "Nothing officially teases cheaper Phone (4c), says it ‘won’t be for everyone’ - 9to5Google"
     },
     {
-      "source": "FleetRadar",
-      "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets"
+      "source": "GoogleNews_Tech",
+      "title": "NVIDIA App screenshot bug reportedly causes high CPU usage and excessive disk writes - VideoCardz.com"
     },
     {
-      "source": "FleetRadar",
-      "title": "Tell HN: Merry Christmas"
+      "source": "GoogleNews_Tech",
+      "title": "Dan Amrich's Top 10 Games That He Played in 2026 Primarily Because They Worked Well During His Train Commute - Giant Bomb"
     },
     {
-      "source": "FleetRadar",
-      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs"
+      "source": "GoogleNews_Tech",
+      "title": "iPhone 20 May Be Thinner With Bigger Battery and Redesigned MagSafe - MacRumors"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Editors' Picks: Our Favorite Watches Of 2026 - Hodinkee"
     }
   ]
 }
