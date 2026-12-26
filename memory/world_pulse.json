@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-26T01:13:57.469636+00:00",
+  "scanned_at_utc": "2026-12-26T19:24:36.832076+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "Evil Attractor States in LLMs"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "150 Years of the Telephone"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "End of an Era"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "Recreation of the EIM-1 wedding alignment incident"
+      "source": "FleetRadar",
+      "title": "Proxmox VE flaw lets container console users run commands as root on the host"
     },
     {
-      "source": "HackerNews",
-      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows"
+      "source": "FleetRadar",
+      "title": "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27"
     },
     {
-      "source": "HackerNews",
-      "title": "I Built a Ruby Compiler"
+      "source": "FleetRadar",
+      "title": "Ask HN: How are you hoping build a business in the AI era?"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "iPhone 20 Pro leak offers a closer look at rumored quad-curved glass - 9to5Mac"
+      "source": "FleetRadar",
+      "title": "Why doesn't the compiler do that?"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "2026 EDGE awards, top 10 games of the year – Nintendo wins Publisher of the Year, more - Nintendo Everything"
+      "source": "FleetRadar",
+      "title": "My blog does not have DNSSEC any more"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Update | 10th Epic Games Store mystery free game for Christmas Day 2026 may be an AAA hit - Notebookcheck"
+      "source": "FleetRadar",
+      "title": "Ask HN: What is with the whole stop reading code posts?"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Pokémon News This Week: Global Challenge III, Dolly Noire, Replica Evolution Stones and More - Pokémon GO Hub"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "7 of the best 2026 watches priced between US$1,000 – US$5,000 - Time+Tide Watches"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap - The Hacker News"
+      "source": "FleetRadar",
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later"
     }
   ]
 }
