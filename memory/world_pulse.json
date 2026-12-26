@@ -1,33 +1,29 @@
 {
-  "scanned_at_utc": "2026-12-25T20:51:29.519537+00:00",
+  "scanned_at_utc": "2026-12-26T01:13:57.469636+00:00",
   "topics": [
     {
       "source": "HackerNews",
+      "title": "Evil Attractor States in LLMs"
+    },
+    {
+      "source": "HackerNews",
+      "title": "150 Years of the Telephone"
+    },
+    {
+      "source": "HackerNews",
+      "title": "End of an Era"
+    },
+    {
+      "source": "HackerNews",
+      "title": "Recreation of the EIM-1 wedding alignment incident"
+    },
+    {
+      "source": "HackerNews",
+      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows"
+    },
+    {
+      "source": "HackerNews",
       "title": "I Built a Ruby Compiler"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Hy4.1 Flash"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Dune: The Worm Turns"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Jev 1.16"
-    },
-    {
-      "source": "HackerNews",
-      "title": "Astronauts conduct Christmas Eve spacewalk to repair ISS"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "The best tech of 2026 wasn’t the stuff companies wanted me to buy - Ars Technica"
     },
     {
       "source": "GoogleNews_Tech",
@@ -39,15 +35,19 @@
     },
     {
       "source": "GoogleNews_Tech",
+      "title": "Update | 10th Epic Games Store mystery free game for Christmas Day 2026 may be an AAA hit - Notebookcheck"
+    },
+    {
+      "source": "GoogleNews_Tech",
       "title": "Pokémon News This Week: Global Challenge III, Dolly Noire, Replica Evolution Stones and More - Pokémon GO Hub"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap - The Hacker News"
+      "title": "7 of the best 2026 watches priced between US$1,000 – US$5,000 - Time+Tide Watches"
     },
     {
       "source": "GoogleNews_Tech",
-      "title": "Toyota GR Celica Rally1 To Make World Debut Next Month - Motor1.com"
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap - The Hacker News"
     }
   ]
 }
