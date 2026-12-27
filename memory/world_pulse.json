@@ -1,53 +1,45 @@
 {
-  "scanned_at_utc": "2026-12-27T01:13:27.004633+00:00",
+  "scanned_at_utc": "2026-12-27T19:41:32.588779+00:00",
   "topics": [
     {
-      "source": "HackerNews",
-      "title": "US bill would require identity checks to download certain AI models"
+      "source": "FleetRadar",
+      "title": "Why people confuse busyness with real progress"
     },
     {
-      "source": "HackerNews",
-      "title": "The Art of the Holzhausen"
+      "source": "FleetRadar",
+      "title": "How constant notifications train fake urgency"
     },
     {
-      "source": "HackerNews",
-      "title": "Ask HN: What skills do you want to develop or improve in 2027?"
+      "source": "FleetRadar",
+      "title": "Why we buy books we never finish reading"
     },
     {
-      "source": "HackerNews",
-      "title": "Reflections on Gandhi (1949)"
+      "source": "FleetRadar",
+      "title": "Ask HN: What's with the AI psychosis psyop on this forum these days?"
     },
     {
-      "source": "HackerNews",
-      "title": "Is buffer overflow detection already clean in Qwen3-32B?"
+      "source": "FleetRadar",
+      "title": "New stool test detects 90% of colorectal cancer cases"
     },
     {
-      "source": "HackerNews",
-      "title": "UK Pirate Radio – Archive of British pirate radio stations"
+      "source": "FleetRadar",
+      "title": "Tell HN: Dot refuses to run sudo, lies about reason"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Apple manufacturer leaks iPhone 20 Pro - PhoneArena"
+      "source": "FleetRadar",
+      "title": "Windows 3.1 source code leaked"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "Steam Deck Sales Down an Estimated 76% in 2026 - TechPowerUp"
+      "source": "FleetRadar",
+      "title": "JSON Huang: an algorithm for parsing JSON on GPUs"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "The RPS Selection Box: Callum's bonus games of the year 2026 - Rock Paper Shotgun"
+      "source": "FleetRadar",
+      "title": "Jucheware: The Everyday Software of North Korean IT Workers [video]"
     },
     {
-      "source": "GoogleNews_Tech",
-      "title": "December 31 Is A Dark Day For Xbox Game Pass - ScreenRant"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Best modifiers to choose in Escape from Tarkov's UNTAR Control guide. Analysis of most efficient upside and downside options in second season wipe of EFT - escorenews.com"
-    },
-    {
-      "source": "GoogleNews_Tech",
-      "title": "Moore Threads to unveil new gaming GPU next week with claimed 50x ray tracing performance - VideoCardz.com"
+      "source": "FleetRadar",
+      "title": "Model_Citizens: 40th Chaos Communication Congress"
     }
   ]
 }
