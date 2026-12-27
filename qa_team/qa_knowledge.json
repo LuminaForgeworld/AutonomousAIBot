@@ -1,29 +1,34 @@
 {
-  "updated_at_utc": "2026-12-20T14:21:04.568387+00:00",
+  "updated_at_utc": "2026-12-27T05:36:03.204830+00:00",
   "rules": {
     "monetization_rules": [
-      "Compliance with the 2026 Enhanced Partner Program thresholds: 4,000 public watch hours or 12M Shorts views.",
-      "Mandatory disclosure of high-fidelity AI-generated human likenesses to maintain ad-revenue eligibility.",
-      "Strict adherence to the 'Authentic Engagement' policy, penalizing bot-driven retention spikes.",
-      "Requirement for monthly identity verification for channels utilizing fully automated content pipelines."
+      "Minimum 5,000 subscribers required for Lumina Tier 1 eligibility",
+      "Mandatory biometric identity verification for ad-revenue disbursements",
+      "AI-assisted content must pass 'Human-in-the-Loop' quality validation",
+      "12,000 public watch hours over a rolling 12-month period for mid-roll access",
+      "Content must maintain a sentiment-positivity score of 40% or higher"
     ],
     "copyright_and_ai_disclosure": [
-      "Mandatory labeling of all generative AI content via the 'Synthetic Media' toggle in Creator Studio.",
-      "Copyright claims extended to AI-cloned vocal timbres and specific melodic prompts.",
-      "Fair Use protection requires a minimum 40% manual transformative layer on AI-generated base assets.",
-      "Digital watermarking (C2PA standard) must be preserved in all uploaded metadata."
+      "Mandatory 'Synthetic Media' metadata tag for any AI-generated video or audio",
+      "Lumina Copyright ID pre-scan required for all background music tracks",
+      "Voice-cloning disclosure must be visible in the first 10 seconds of playback",
+      "Fair Use claims for AI-derived parodies must be manually reviewed",
+      "Blockchain-based digital signatures required for original source verification"
     ],
     "shorts_retention_rules": [
-      "Shorts under 15 seconds must maintain a 90% average view duration to enter the global feed.",
-      "Penalties for 'Click-Looping'—content designed to confuse the viewer into rewatching without unique value.",
-      "Engagement-to-View ratio of at least 2% required for ad-share distribution on viral vertical video.",
-      "Automatic demotion for Shorts that utilize non-licensed AI music snippets over 5 seconds."
+      "Minimum 75% average view duration for algorithmic recommendations",
+      "Swipe-away rate must remain below 25% for monetization eligibility",
+      "Looping penalty: revenue capped after the third consecutive loop by a single user",
+      "Engagement quality score: likes-to-view ratio must exceed 2%",
+      "First 1.5 seconds must contain an approved visual anchor or hook"
     ],
     "forbidden_topics_or_words": [
-      "Instructional content on bypassing AI safety filters or jailbreaking LLMs.",
-      "Promotion of unregulated synthetic biological enhancements or DIY genetic kits.",
-      "Deceptive deepfakes of public officials or non-consensual intimate imagery.",
-      "Specific 2026 restricted keywords: 'neural-bypass', 'deep-scam', 'auto-phish', and 'bio-mod-alpha'."
+      "Deepfake-political-manipulation",
+      "Unverified neural-link medical advice",
+      "Algorithmic-gaming-tutorials",
+      "Synthetic-identity-theft-prevention-bypassing",
+      "Unregulated-AI-trading-bots",
+      "Guerilla-marketing-synth-voices"
     ]
   }
 }
