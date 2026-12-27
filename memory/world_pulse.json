@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-26T19:24:36.832076+00:00",
+  "scanned_at_utc": "2026-12-27T01:13:27.004633+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "US bill would require identity checks to download certain AI models"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "The Art of the Holzhausen"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "Ask HN: What skills do you want to develop or improve in 2027?"
     },
     {
-      "source": "FleetRadar",
-      "title": "Proxmox VE flaw lets container console users run commands as root on the host"
+      "source": "HackerNews",
+      "title": "Reflections on Gandhi (1949)"
     },
     {
-      "source": "FleetRadar",
-      "title": "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27"
+      "source": "HackerNews",
+      "title": "Is buffer overflow detection already clean in Qwen3-32B?"
     },
     {
-      "source": "FleetRadar",
-      "title": "Ask HN: How are you hoping build a business in the AI era?"
+      "source": "HackerNews",
+      "title": "UK Pirate Radio – Archive of British pirate radio stations"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why doesn't the compiler do that?"
+      "source": "GoogleNews_Tech",
+      "title": "Apple manufacturer leaks iPhone 20 Pro - PhoneArena"
     },
     {
-      "source": "FleetRadar",
-      "title": "My blog does not have DNSSEC any more"
+      "source": "GoogleNews_Tech",
+      "title": "Steam Deck Sales Down an Estimated 76% in 2026 - TechPowerUp"
     },
     {
-      "source": "FleetRadar",
-      "title": "Ask HN: What is with the whole stop reading code posts?"
+      "source": "GoogleNews_Tech",
+      "title": "The RPS Selection Box: Callum's bonus games of the year 2026 - Rock Paper Shotgun"
     },
     {
-      "source": "FleetRadar",
-      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later"
+      "source": "GoogleNews_Tech",
+      "title": "December 31 Is A Dark Day For Xbox Game Pass - ScreenRant"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Best modifiers to choose in Escape from Tarkov's UNTAR Control guide. Analysis of most efficient upside and downside options in second season wipe of EFT - escorenews.com"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Moore Threads to unveil new gaming GPU next week with claimed 50x ray tracing performance - VideoCardz.com"
     }
   ]
 }
