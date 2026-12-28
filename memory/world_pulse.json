@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-27T19:41:32.588779+00:00",
+  "scanned_at_utc": "2026-12-28T01:23:04.509090+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Everything Wrong With Anubis's default configuration"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "AI debt insurance cost surges to record level"
     },
     {
-      "source": "FleetRadar",
-      "title": "Ask HN: What's with the AI psychosis psyop on this forum these days?"
+      "source": "HackerNews",
+      "title": "Multimedia patents: MPEG-1, MPEG-2 and MPEG-4 Visual"
     },
     {
-      "source": "FleetRadar",
+      "source": "HackerNews",
       "title": "New stool test detects 90% of colorectal cancer cases"
     },
     {
-      "source": "FleetRadar",
-      "title": "Tell HN: Dot refuses to run sudo, lies about reason"
-    },
-    {
-      "source": "FleetRadar",
+      "source": "HackerNews",
       "title": "Windows 3.1 source code leaked"
     },
     {
-      "source": "FleetRadar",
-      "title": "JSON Huang: an algorithm for parsing JSON on GPUs"
+      "source": "GoogleNews_Tech",
+      "title": "The latest Yoto Mini is my kid’s favorite (and only) gadget - The Verge"
     },
     {
-      "source": "FleetRadar",
-      "title": "Jucheware: The Everyday Software of North Korean IT Workers [video]"
+      "source": "GoogleNews_Tech",
+      "title": "iPhone 20 Pro Models Rumored to Be Wider With Bigger Batteries - MacRumors"
     },
     {
-      "source": "FleetRadar",
-      "title": "Model_Citizens: 40th Chaos Communication Congress"
+      "source": "GoogleNews_Tech",
+      "title": "Gmail to Lose Two Features in January - MacRumors"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "'This Is Not a Game' — American College of Emergency Physicians Calls on Rockstar to Remove Violent Hospital Missions From GTA 6 in Public Letter - IGN"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Galaxy S27 Ultra leak hints at iPhone 18 Pro-like colors, February launch [Gallery] - 9to5Google"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Tired of doomscrolling? Try these apps instead - TechCrunch"
     }
   ]
 }
