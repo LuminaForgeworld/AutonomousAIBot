@@ -1,45 +1,53 @@
 {
-  "scanned_at_utc": "2026-12-29T21:48:45.940568+00:00",
+  "scanned_at_utc": "2026-12-30T01:14:43.548753+00:00",
   "topics": [
     {
-      "source": "FleetRadar",
-      "title": "Why people confuse busyness with real progress"
+      "source": "HackerNews",
+      "title": "Oooops they did it again"
     },
     {
-      "source": "FleetRadar",
-      "title": "How constant notifications train fake urgency"
+      "source": "HackerNews",
+      "title": "Happy 17th Birthday to Krebsonsecurity.com"
     },
     {
-      "source": "FleetRadar",
-      "title": "Why we buy books we never finish reading"
+      "source": "HackerNews",
+      "title": "Why is everyone making the same game?"
     },
     {
-      "source": "FleetRadar",
+      "source": "HackerNews",
+      "title": "String operations are evil"
+    },
+    {
+      "source": "HackerNews",
       "title": "Ask HN: Best short but information dense books?"
     },
     {
-      "source": "FleetRadar",
-      "title": "BamboUI: C++20 UI Framework"
-    },
-    {
-      "source": "FleetRadar",
-      "title": "3D globe showing where 12,000 movies were filmed"
-    },
-    {
-      "source": "FleetRadar",
+      "source": "HackerNews",
       "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration"
     },
     {
-      "source": "FleetRadar",
-      "title": "5.4M Solar Panels"
+      "source": "GoogleNews_Tech",
+      "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027 - The Verge"
     },
     {
-      "source": "FleetRadar",
-      "title": "A 26-year-old glibc bug that gives you root without a password"
+      "source": "GoogleNews_Tech",
+      "title": "New details arrive for iPhone 20 Pro, iPhone Air 2, and more - 9to5Mac"
     },
     {
-      "source": "FleetRadar",
-      "title": "SBCL 2.7"
+      "source": "GoogleNews_Tech",
+      "title": "Google could soon let you chat with Gemini even when your phone is offline - Android Authority"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Apple iPhone 18 Release Date: New Design Report Sheds Light On March 2027 Launch - Forbes"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Android 18 could tell your car or watch exactly how much battery your phone has left - Android Authority"
+    },
+    {
+      "source": "GoogleNews_Tech",
+      "title": "Everything rumored about the 20th anniversary iPhone 20 - AppleInsider"
     }
   ]
 }
